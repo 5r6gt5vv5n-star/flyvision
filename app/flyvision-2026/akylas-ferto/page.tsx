@@ -34,14 +34,6 @@ export default function AkylasPage() {
         </div>
       </section>
 
-      <section className="page-section" style={{ paddingBottom: "120px" }}>
-        <h3 className="section-title-bold"><SiteText contentId="visual:text:app_flyvision-2026_akylas-ferto_page:1f1dy0n" fallback={"ВЫСТУПЛЕНИЕ"}/></h3>
-        <div className="video-wrapper">
-          <video controls className="video-player">
-            <source src="/videos/akylas-small.mp4" type="video/mp4" />
-          </video>
-        </div>
-      </section>
     </main>
   );
 }

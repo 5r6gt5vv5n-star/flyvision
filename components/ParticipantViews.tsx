@@ -12,10 +12,16 @@ import { participantHref } from "@/lib/editions";
 const coordinates:Record<string,[number,number]>={US:[39,-98],FR:[46.6,2.4],GE:[42,43.5],ES:[40,-4],CN:[35,103],BY:[53.7,27.9],RU:[55.75,37.62],GR:[39,22],NO:[62,10]};
 export default function ParticipantViews({people,slug,title,guest=false}:{people:VotePerson[];slug:string;title:string;guest?:boolean}){
   const locale=useLocale();
+  const plural = new Intl.PluralRules(locale).select(people.length);
+  const noun = locale === "en"
+    ? (guest ? "guest performance" : "contestant") + (plural === "one" ? "" : "s")
+    : guest
+      ? plural === "one" ? "гостевой номер" : plural === "few" ? "гостевых номера" : "гостевых номеров"
+      : plural === "one" ? "участник" : plural === "few" ? "участника" : "участников";
   const [view,setView]=useState<"cards"|"globe">("cards");
   const stops:GlobeStop[]=people.flatMap(p=>{const point=coordinates[p.countryCode.toUpperCase()];return point?[{id:p.id,country:p.name,countryCode:p.countryCode,lat:point[0],lon:point[1],photo:p.photoUrl??"",description:p.song,href:participantHref(slug,p.id)}]:[];});
   return <main className="groups-page china-roster-page fv-edition-china">
-    <section className="groups-hero"><div className="groups-hero-content"><h1 className="groups-hero-title">{guest?<SiteText contentId="visual:text:china.guests.title" fallback="Гости концерта"/>:<SiteText contentId="visual:text:app_china-2027_participants_page:1kzgjr" fallback="Участники"/>}</h1><p className="groups-hero-sub"><SiteText contentId="visual:text:china.roster.subtitle" fallback="FLYVISION CHINA · 2027"/></p><p className="groups-hero-stats">{people.length} {guest?(locale==="en"?"guest performances":"гостевых номеров"):(locale==="en"?"contestants":"участников")}</p></div></section>
+    <section className="groups-hero"><div className="groups-hero-content"><h1 className="groups-hero-title">{guest?<SiteText contentId="visual:text:china.guests.title" fallback="Гости концерта"/>:<SiteText contentId="visual:text:app_china-2027_participants_page:1kzgjr" fallback="Участники"/>}</h1><p className="groups-hero-sub"><SiteText contentId="visual:text:china.roster.subtitle" fallback="FLYVISION CHINA · 2027"/></p><p className="groups-hero-stats">{people.length} {noun}</p></div></section>
     <section className="groups-content">
       <nav className="groups-tabs" aria-label={locale==="en"?"Concert line-up":"Состав концерта"}>
         <Link className={`groups-tab${guest?"":" active"}`} aria-current={!guest?"page":undefined} href="/china-2027/participants"><SiteText contentId="visual:text:china.roster.contestants" fallback="Участники"/></Link>

@@ -568,3 +568,24 @@ body:has(.fv-header) .team-page{padding-top:clamp(145px,15vh,185px);padding-bott
 .china-profile .team-title{color:var(--fv-page-accent,#ffd661);background:none;-webkit-text-fill-color:initial;overflow-wrap:anywhere}
 .china-edition-home .explore-overlay{background:linear-gradient(transparent,#2a1217ee)}
 @media(max-width:550px){.china-roster-page .groups-hero{padding-block:30px}.china-roster-page .groups-tabs{max-width:100%;gap:4px;padding:5px}.china-roster-page .groups-tabs a{font-size:13px;padding:10px 12px}.china-roster-page .group-tile-arrow{width:32px;height:32px}.china-roster-page.groups-page{padding-bottom:70px}}
+
+.fv-media-slot-icon svg:only-child { position: static; background: transparent; }
+@media (max-width: 760px) {
+  .admin-shell .admin-content { overflow-wrap: anywhere; }
+  .admin-content :is(form, fieldset, label, input, select, textarea, .admin-panel-card, .admin-form-grid, .admin-field) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .admin-content :is(.admin-form-grid, .admin-field:not(.admin-field--check)) { grid-template-columns: minmax(0, 1fr); }
+  .admin-content button { max-width: 100%; white-space: normal; }
+  .fv-media-page:has(.calendar-events) { overflow-wrap: anywhere; }
+  .fv-media-page:has(.calendar-events) h1 { font-size: min(9vw, 48px); }
+  .fv-media-page .calendar-events { min-width: 0; max-width: 100%; }
+}
+@media (max-width: 760px) {
+  .admin-preview-page { padding: 16px; overflow-wrap: anywhere; }
+  .admin-preview-page > header { flex-wrap: wrap; gap: 12px; }
+  .admin-preview-page > header h1 { font-size: clamp(22px, 6vw, 32px); }
+  .admin-preview-devices { grid-template-columns: minmax(0, 1fr); }
+  .admin-preview-devices :is(.admin-preview-desktop,.admin-preview-phone) { padding: 20px; }
+}

@@ -114,7 +114,6 @@ const teams: TeamData[] = [
     country: "Греция",
     artist: "AKYLAS — FERTO",
     photo: "/images/guest-greece.jpg",
-    video: "/videos/akylas-small.mp4",
   },
   {
     id: "guest-2",
@@ -122,7 +121,6 @@ const teams: TeamData[] = [
     country: "Грузия",
     artist: "BZIKEBI — On Replay",
     photo: "/images/guest-georgia.jpg",
-    video: "/videos/bzikebi-small.mp4",
   },
   {
     id: "guest-3",
@@ -130,7 +128,6 @@ const teams: TeamData[] = [
     country: "США",
     artist: "LADY GAGA — Bad Romance",
     photo: "/images/guest-usa.jpg",
-    video: "/videos/lady-gaga-small.mp4",
   },
 ];
 

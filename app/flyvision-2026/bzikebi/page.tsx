@@ -37,14 +37,6 @@ export default function BzikebiPage() {
         </div>
       </section>
 
-      <section className="page-section" style={{ paddingBottom: "120px" }}>
-        <h3 className="section-title-bold"><SiteText contentId="visual:text:app_flyvision-2026_bzikebi_page:1f1dy0n" fallback={"ВЫСТУПЛЕНИЕ"}/></h3>
-        <div className="video-wrapper">
-          <video controls className="video-player">
-            <source src="/videos/bzikebi-small.mp4" type="video/mp4" />
-          </video>
-        </div>
-      </section>
     </main>
   );
 }
