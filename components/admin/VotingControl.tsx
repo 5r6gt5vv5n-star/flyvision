@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { votingControlData } from "@/lib/voting-control";
 import { tiedLeaders, flagForCountry } from "@/lib/vote-results";
 import { AdminNotice } from "./AdminShell";
+import ConfirmSubmitButton from "./ConfirmSubmitButton";
 
 const qrCode = require("qrcode") as {
   toDataURL: (
@@ -107,7 +108,7 @@ export default async function VotingControl({
                     Сформировать список из номеров Backstage
                   </button>
                   <small>
-                    {event.participants.length} опубликовано · гости исключаются
+                    {event.participants.length} записей в выпуске · гости исключаются
                     из голосования.
                   </small>
                 </form>
@@ -142,6 +143,12 @@ export default async function VotingControl({
                     {countdown ? "Отменить отсчёт" : "Скрыть результаты"}
                   </button>
                 )}
+              </form>
+            )}
+            {mutable && v && (
+              <form action={action.bind(null, "RESET")} className="voting-button-row voting-reset">
+                <input type="hidden" name="id" value={event.id} />
+                <ConfirmSubmitButton className="admin-danger-button" message="Обнулить голосование? Все голоса, корректировки, отсчёт и результаты этого выпуска будут удалены.">Обнулить голосование</ConfirmSubmitButton>
               </form>
             )}
             {v && rows.length > 0 && (

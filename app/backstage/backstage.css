@@ -338,3 +338,14 @@
   background: #fff;
   margin-top: 12px;
 }
+.voting-controls .admin-section-heading { align-items: flex-start; }
+.voting-controls .voting-event { padding: clamp(16px, 2.5vw, 26px); }
+.voting-controls .voting-reset { justify-content: flex-end; margin-top: 6px; }
+.vote-design-settings .admin-form-grid { align-items: end; }
+.vote-design-settings .voting-button-row { grid-column: 1 / -1; margin: 0; }
+@media (max-width: 550px) {
+  .vote-design-settings .admin-form-grid { grid-template-columns: minmax(0, 1fr); }
+  .voting-controls .voting-button-row { align-items: stretch; }
+  .voting-controls .voting-button-row .admin-field { max-width: 100%; }
+  .voting-controls .voting-reset { justify-content: flex-start; }
+}

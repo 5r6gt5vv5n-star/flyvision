@@ -5,6 +5,7 @@ import {getLocale} from "@/lib/locale";
 
 import { SiteText, SiteValue } from "@/components/VisualContent";
 import Link from "next/link";
+import { participantHref } from "@/lib/editions";
 import { getPublishedNews, getPublishedParticipants, localized } from "@/lib/site-content";
 
 export async function generateMetadata() {
@@ -18,6 +19,7 @@ const pages = [
   { href: "/about", title: "История Flyvision", kind: "О проекте" },
   { href: "/flyvision-2026/groups", title: "Отряды, команды, города и музыкальные номера 2026", kind: "Участники" },
   { href: "/flyvision-2026/map", title: "Карта первого концерта", kind: "Архив" },
+  { href: "/china-2027/guests", title: "Гости концерта 2027", kind: "Раздел" },
   { href: "/flyvision-2026/guests", title: "Гости и музыкальные номера 2026", kind: "Медиа" },
   { href: "/news", title: "Новости Flyvision", kind: "Раздел" },
   { href: "/participants", title: "Команды и участники", kind: "Раздел" },
@@ -33,8 +35,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const { q } = await searchParams;
   const query = typeof q === "string" ? q.trim().slice(0, 100) : "";
   const words = query.toLocaleLowerCase("ru").split(/\s+/).filter(Boolean);
-  const [news, participants, chinaParticipants] = query ? await Promise.all([getPublishedNews(), getPublishedParticipants(), getPublishedParticipants("china-2027")]) : [[], [], []];
-  const entries = [...pages, ...news.map(item => ({ href: `/news/${encodeURIComponent(item.slug)}`, title: localized(item.titleI18n,uiLocale), kind: "Новости" })), ...[...participants, ...chinaParticipants].map(item => ({ href: "/participants", title: `${item.name} · ${item.song}`, kind: "Участник" }))];
+  const [news, participants, chinaParticipants, chinaGuests] = query ? await Promise.all([getPublishedNews(), getPublishedParticipants(), getPublishedParticipants("china-2027"), getPublishedParticipants("china-2027", "guest")]) : [[], [], [], []];
+  const entries = [...pages, ...news.map(item => ({ href: `/news/${encodeURIComponent(item.slug)}`, title: localized(item.titleI18n,uiLocale), kind: "Новости" })), ...participants.map(item => ({ href: participantHref("flyvision-2026", item.id), title: `${item.name} · ${item.song}`, kind: "Участник" })), ...chinaParticipants.map(item => ({ href: participantHref("china-2027", item.id), title: `${item.name} · ${item.song}`, kind: "Участник" })), ...chinaGuests.map(item => ({ href: participantHref("china-2027", item.id), title: `${item.name} · ${item.song}`, kind: "Гость концерта" }))];
   const results = query ? entries.filter(item => words.every(word => `${item.title} ${item.kind} ${publicText(item.title,"en")} ${publicText(item.kind,"en")}`.toLocaleLowerCase(uiLocale).includes(word))) : [];
   return <main className="signature-page signature-container">
     <h1 className="signature-page-title"><SiteText contentId="visual:text:app_search_page:czr7rn" fallback={"Поиск по Flyvision"}/></h1>

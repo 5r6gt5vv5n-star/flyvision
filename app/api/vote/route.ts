@@ -28,7 +28,7 @@ export async function POST(request:NextRequest) {
       const saved=await tx.siteSetting.findUnique({where:{key:rosterKey(votingId)}});
       const roster=rosterSchema.safeParse(saved?.value);
       const guest=await tx.siteSetting.findUnique({where:{key:guestKey(participantId)}});
-      if(!participant||(roster.success?!roster.data.some(p=>p.id===participantId):(!participant.visible||!!participant.deletedAt||guest?.value===true||isKnownGuest(participant.name,voting.event.slug))))throw new Error("invalid");
+      if(!participant||guest?.value===true||isKnownGuest(participant.name,voting.event.slug)||(roster.success?!roster.data.some(p=>p.id===participantId):(!participant.visible||!!participant.deletedAt)))throw new Error("invalid");
       await tx.vote.upsert({where:{votingId_emailHash:{votingId,emailHash:hash}},create:{votingId,participantId,emailHash:hash,tokenHash:hash,confirmedAt:new Date()},update:{participantId,tokenHash:hash,confirmedAt:new Date()}});
     });
     return reply({ok:true});

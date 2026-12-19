@@ -140,7 +140,7 @@ export async function changeVoting(form: FormData, actor: string) {
             })
           : null;
         const parsedRoster = rosterSchema.safeParse(savedRoster?.value);
-        const roster = parsedRoster.success ? parsedRoster.data : eligible;
+        const roster = parsedRoster.success ? parsedRoster.data.filter(p => !guests.has(guestKey(p.id)) && !isKnownGuest(p.name, event.slug)) : eligible;
         const savedResult = actual
           ? await tx.siteSetting.findUnique({
               where: { key: resultKey(actual.id) },
@@ -152,7 +152,19 @@ export async function changeVoting(form: FormData, actor: string) {
           .trim()
           .slice(0, 1000);
         let details: Prisma.InputJsonObject = {};
-        if (
+        if (action === "RESET" && actual) {
+          const votes = await tx.vote.count({ where: { votingId: actual.id } });
+          await tx.siteSetting.deleteMany({ where: { OR: [
+            { key: rosterKey(actual.id) },
+            { key: adjustmentKey(actual.id) },
+            { key: resultKey(actual.id) },
+            { key: { startsWith: resultKey(actual.id) + ":version:" } },
+          ] } });
+          await tx.voting.delete({ where: { id: actual.id } });
+          const reset = await tx.voting.create({ data: { eventId: id, state: "DRAFT", verification: "BROWSER" } });
+          if (event.status === "LIVE") await tx.event.update({ where: { id }, data: { status: "UPCOMING" } });
+          details = { previousVotingId: actual.id, newVotingId: reset.id, deletedVotes: votes, previousState: actual.state };
+        } else if (
           action === "OPEN" &&
           (!actual || ["DRAFT", "SCHEDULED", "CLOSED"].includes(actual.state))
         ) {
@@ -369,7 +381,7 @@ export async function votingControlData() {
         guestSettings.filter((g) => g.value === true).map((g) => g.key),
       );
       const people = roster.success
-        ? roster.data
+        ? roster.data.filter(p => !guests.has(guestKey(p.id)) && !isKnownGuest(p.name, event.slug))
         : event.participants
             .filter(
               (p) =>

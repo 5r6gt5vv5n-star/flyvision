@@ -7,6 +7,8 @@ const routes = [
   "/calendar",
   "/china-2027",
   "/china-2027/about",
+  "/china-2027/participants",
+  "/china-2027/guests",
   "/contact",
   "/editions",
   "/flyvision-2026",

@@ -1,6 +1,7 @@
 import {publicText} from "./public-language";
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@prisma/client";
+import { guestKey, isKnownGuest } from "./vote-results";
 
 export function publishedNewsWhere(): Prisma.NewsWhereInput {
   return { published:true,deletedAt:null, AND:[{OR:[{publishedAt:null},{publishedAt:{lte:new Date()}}]},{OR:[{eventId:null},{event:{published:true,deletedAt:null}}]}] };
@@ -36,13 +37,16 @@ export async function getPublishedNews() {
   }
 }
 
-export async function getPublishedParticipants(eventSlug = "flyvision-2026") {
+export async function getPublishedParticipants(eventSlug = "flyvision-2026", kind: "contestant" | "guest" = "contestant") {
   if (!process.env.DATABASE_URL) return [];
   try {
-    return await prisma.participant.findMany({
+    const people = await prisma.participant.findMany({
       where: { visible: true, deletedAt:null, event: { slug: eventSlug, published:true, deletedAt:null } },
       orderBy: [{ sortOrder: "asc" }, { runningOrder: "asc" }],
     });
+    const settings = await prisma.siteSetting.findMany({ where: { key: { in: people.map(p => guestKey(p.id)) } } });
+    const guests = new Set(settings.filter(s => s.value === true).map(s => s.key));
+    return people.filter(p => (guests.has(guestKey(p.id)) || isKnownGuest(p.name, eventSlug)) === (kind === "guest"));
   } catch {
     return [];
   }

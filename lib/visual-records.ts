@@ -57,7 +57,7 @@ export async function getVisualRecords():Promise<{fields:VisualField[];values:Vi
     add({...base,property:"name",required:true},"text",page,"Имя участника",person.name);
     add({...base,property:"song",required:true},"text",page,"Название песни",person.song);
     add({...base,property:"bioI18n",localized:true},"text",page,"Биография",person.bioI18n);
-    add({...base,property:"photoUrl"},"image",page,`Фото · ${person.name}`,person.photoUrl,["/","/participants","/vote",`/editions/${person.event.slug}`, ...(person.event.slug==="china-2027"?["/china-2027/participants"]:[])]);
+    add({...base,property:"photoUrl"},"image",page,`Фото · ${person.name}`,person.photoUrl,["/","/participants","/vote",`/editions/${person.event.slug}`, ...(person.event.slug==="china-2027"?["/china-2027/participants","/china-2027/guests"]:[])]);
   }
   for(const video of videos)add({model:"video",id:video.id,property:"posterUrl"},"image","/media",`Обложка видео · ${localized(video.titleI18n)||"Видео"}`,video.posterUrl);
   for(const winner of winners)add({model:"winner",id:winner.id,property:"photoUrl"},"image",`/editions/${winner.event.slug}`,`Фото победителя · ${winner.name}`,winner.photoUrl,[`/${winner.event.slug}`]);

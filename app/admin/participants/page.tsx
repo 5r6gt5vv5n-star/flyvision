@@ -23,7 +23,7 @@ function ParticipantForm({ events, participant }: { events: { id: string; city: 
         <label className="admin-field admin-field--check"><input type="checkbox" name="guest" defaultChecked={participant?.guest ?? false} /><span>Гостевой номер (без голосования)</span></label>
         <label className="admin-field admin-field--check"><input type="checkbox" name="featured" defaultChecked={participant?.featured ?? false} /><span>Выделить как участника выпуска</span></label>
       </div>
-      <div className="admin-record-actions"><button className="admin-primary-button" type="submit">{participant ? "Сохранить участника" : "Добавить участника"} <span>→</span></button></div>
+      <div className="admin-record-actions"><button className="admin-primary-button" type="submit">{participant ? "Сохранить запись" : "Добавить запись"} <span>→</span></button></div>
     </form>
   );
 }
@@ -37,12 +37,13 @@ export default async function AdminParticipantsPage({ searchParams }: { searchPa
   ]);
   const guestSettings = await prisma.siteSetting.findMany({where:{key:{in:participants.map(p=>guestKey(p.id))}}});
   const guests = new Set(guestSettings.filter(s=>s.value===true).map(s=>s.key));
+  const isGuest = (participant: typeof participants[number]) => guests.has(guestKey(participant.id)) || isKnownGuest(participant.name, participant.event.slug);
   return (
     <AdminShell active="people" email={admin.email}>
-      <AdminPageHeading eyebrow="СОСТАВЫ" title="Участники и команды" description="Добавляйте исполнителей, песни, фото и порядок выступления." />
+      <AdminPageHeading eyebrow="СОСТАВЫ" title="Участники и гости" description="Добавляйте исполнителей, песни, фото и порядок выступления." />
       {saved && <AdminNotice>Данные участника сохранены.</AdminNotice>}{error && <AdminNotice type="error">Выберите выпуск и заполните имя, страну и песню.</AdminNotice>}
-      <section className="admin-panel-card"><div className="admin-section-heading"><span>＋</span><div><h2>Новый участник</h2><p>{events.length ? "Участники появятся в публичном разделе, когда выпуск будет выбран." : "Сначала создайте выпуск в соответствующем разделе."}</p></div></div>{events.length ? <ParticipantForm events={events} /> : <div className="admin-empty">Сначала создайте выпуск Flyvision.</div>}</section>
-      <section className="admin-record-list">{participants.length ? participants.map((participant) => <details className="admin-record" key={participant.id}><summary><span className="admin-pill">{participant.countryCode}</span><span className="admin-record-title"><strong>{participant.name}</strong><small>{participant.song} · {participant.event.year} · {participant.event.city}</small></span><span className={`admin-pill ${participant.visible ? "admin-pill--unread" : ""}`}>{participant.visible ? "На сайте" : "Скрыт"}</span></summary><ParticipantForm events={events} participant={{...participant,guest:guests.has(guestKey(participant.id))||isKnownGuest(participant.name,participant.event.slug)}} /><form action={deleteRecordAction} className="admin-record-actions"><input type="hidden" name="id" value={participant.id} /><input type="hidden" name="entity" value="participant" /><ConfirmSubmitButton className="admin-danger-button" message="Переместить участника в корзину?">В корзину</ConfirmSubmitButton></form></details>) : <div className="admin-empty">Участников пока нет.</div>}</section>
+      <section className="admin-panel-card"><div className="admin-section-heading"><span>＋</span><div><h2>Новый участник или гость</h2><p>{events.length ? "Участники появятся в публичном разделе, когда выпуск будет выбран." : "Сначала создайте выпуск в соответствующем разделе."}</p></div></div>{events.length ? <ParticipantForm events={events} /> : <div className="admin-empty">Сначала создайте выпуск Flyvision.</div>}</section>
+      {([false, true] as const).map(guest => <section className="admin-record-list" key={String(guest)}><h2>{guest ? "Гости концерта" : "Участники конкурса"}</h2>{participants.filter(p => isGuest(p) === guest).length ? participants.filter(p => isGuest(p) === guest).map((participant) => <details className="admin-record" key={participant.id}><summary><span className="admin-pill">{participant.countryCode}</span><span className="admin-record-title"><strong>{participant.name}</strong><small>{participant.song} · {participant.event.year} · {participant.event.city}</small></span><span className={`admin-pill ${participant.visible ? "admin-pill--unread" : ""}`}>{participant.visible ? "На сайте" : "Скрыт"}</span></summary><ParticipantForm events={events} participant={{...participant,guest:guests.has(guestKey(participant.id))||isKnownGuest(participant.name,participant.event.slug)}} /><form action={deleteRecordAction} className="admin-record-actions"><input type="hidden" name="id" value={participant.id} /><input type="hidden" name="entity" value="participant" /><ConfirmSubmitButton className="admin-danger-button" message="Переместить участника в корзину?">В корзину</ConfirmSubmitButton></form></details>) : <div className="admin-empty">{guest ? "Гостей пока нет." : "Участников пока нет."}</div>}</section>)}
     </AdminShell>
   );
 }

@@ -1,3 +1,4 @@
+import { isKnownGuest } from "@/lib/vote-results";
 import type { BackstageAct } from "@prisma/client";
 import type { Performance, StageScene } from "@/lib/show-plan";
 import { saveAct, updateActStatus } from "./actions";
@@ -55,7 +56,7 @@ function ActForm({
         <input
           type="checkbox"
           name="guest"
-          defaultChecked={act?.guest ?? false}
+          defaultChecked={!!act && (act.guest || isKnownGuest(act.title, "china-2027"))}
         />
         <span>Гостевой номер</span>
       </label>

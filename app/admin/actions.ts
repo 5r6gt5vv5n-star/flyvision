@@ -8,7 +8,7 @@ import { clearAdminSession, createAdminSession, requireAdmin } from "@/lib/admin
 import { prisma } from "@/lib/prisma";
 import { adminEnvironmentReady } from "@/lib/admin-env";
 import { HOME_DRAFT_KEY,homeFields,parseHomeDraft } from "@/lib/home-editor";
-import { guestKey } from "@/lib/vote-results";
+import { guestKey, isKnownGuest } from "@/lib/vote-results";
 
 const snapshotJson=(value:unknown):Prisma.InputJsonValue=>JSON.parse(JSON.stringify(value));
 
@@ -157,8 +157,10 @@ export async function saveParticipantAction(form: FormData) {
     const active=await tx.voting.findFirst({where:{eventId:{in:[eventId,...(old?[old.eventId]:[])]},state:{in:["OPEN","CLOSED","RESULTS"]}}});
     if(active)throw Error("Состав зафиксирован для голосования.");
     if(old)await tx.contentRevision.create({data:{entity:"participant",entityId:id,data:snapshotJson(old)}});
-    const item=id?await tx.participant.update({where:{id},data}):await tx.participant.create({data});
-    await tx.siteSetting.upsert({where:{key:guestKey(item.id)},create:{key:guestKey(item.id),value:checked(form,"guest")},update:{value:checked(form,"guest")}});
+    const event = await tx.event.findUniqueOrThrow({ where: { id: eventId } });
+    const guest = checked(form, "guest") || isKnownGuest(name, event.slug);
+    const item=id?await tx.participant.update({where:{id},data:{...data, featured: !guest && data.featured}}):await tx.participant.create({data:{...data, featured: !guest && data.featured}});
+    await tx.siteSetting.upsert({where:{key:guestKey(item.id)},create:{key:guestKey(item.id),value:guest},update:{value:guest}});
     return item;
   });
   await audit(admin.email, id ? "updated" : "created", "participant", participant.id);

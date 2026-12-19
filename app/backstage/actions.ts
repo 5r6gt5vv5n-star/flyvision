@@ -1,6 +1,7 @@
 "use server";
 import argon2 from "argon2";
 import { prisma } from "@/lib/prisma";
+import { isKnownGuest } from "@/lib/vote-results";
 import { backstageSession, lookup, setBackstageSession } from "@/lib/backstage";
 import {
   initialShowPlan,
@@ -84,7 +85,7 @@ export async function saveAct(f: FormData) {
     people: str(f, "people", 2000),
     description: str(f, "description", 2000),
     showPerformanceId,
-    guest: f.get("guest") === "on",
+    guest: f.get("guest") === "on" || isKnownGuest(str(f, "title"), "china-2027"),
     countryCode: str(f, "countryCode", 2).toUpperCase() || null,
   };
   if (!data.title || (data.countryCode && !/^[A-Z]{2}$/.test(data.countryCode)))
