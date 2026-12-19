@@ -1,3 +1,4 @@
+import LinkArrow from "@/components/LinkArrow";
 import { loginAction } from "@/app/admin/actions";
 import { adminEnvironmentReady } from "@/lib/admin-env";
 
@@ -23,7 +24,7 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
           <div className="admin-setup-note">
             <strong>Нужна первичная настройка</strong>
             <p>Добавьте в локальный <code>.env</code> адрес PostgreSQL и секрет сессии, затем создайте первого администратора командой <code>npm run admin:create</code>.</p>
-            <a href="/">Вернуться на сайт <span>↗</span></a>
+            <a href="/">Вернуться на сайт <span><LinkArrow/></span></a>
           </div>
         ) : (
           <form action={loginAction} className="admin-login-form">

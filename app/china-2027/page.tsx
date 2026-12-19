@@ -1,3 +1,4 @@
+import LinkArrow from "@/components/LinkArrow";
 import {localizePublicMetadata} from "@/lib/public-metadata";
 import {getLocale} from "@/lib/locale";
 
@@ -14,7 +15,7 @@ export async function generateMetadata() {
 export default function China2027Page() {
   return <main className="page-2026-new china-edition-home fv-edition-china">
     <SiteBox as="section" contentId="visual:image:china.home.hero" className="hero-2026" style={{backgroundImage:'linear-gradient(180deg,rgba(49,12,16,.12),rgba(36,9,15,.72)),url("/images/hero-bg-china.jpg")'}}>
-      <div className="hero-2026-inner"><SiteImage contentId="visual:image:app_china-2027_page:oooj99" src="/images/china-2027-logo.png" alt="Flyvision China" className="hero-2026-logo"/><h1 className="hero-2026-title"><SiteText contentId="visual:text:app_china-2027_page:iuxmee" fallback="ПЕКИН · 2027"/></h1><p className="hero-2026-date"><SiteText contentId="visual:text:app_china-2027_page:70k7mh" fallback="СЛЕДУЮЩИЙ ВЫПУСК"/></p><Link className="hero-2026-btn" href="/china-2027/about"><SiteText contentId="visual:text:app_china-2027_page:1wkyo9q" fallback="О выпуске"/> ↗</Link></div>
+      <div className="hero-2026-inner"><SiteImage contentId="visual:image:app_china-2027_page:oooj99" src="/images/china-2027-logo.png" alt="Flyvision China" className="hero-2026-logo"/><h1 className="hero-2026-title"><SiteText contentId="visual:text:app_china-2027_page:iuxmee" fallback="ПЕКИН · 2027"/></h1><p className="hero-2026-date"><SiteText contentId="visual:text:app_china-2027_page:70k7mh" fallback="СЛЕДУЮЩИЙ ВЫПУСК"/></p><Link className="hero-2026-btn" href="/china-2027/about"><SiteText contentId="visual:text:app_china-2027_page:1wkyo9q" fallback="О выпуске"/> <LinkArrow/></Link></div>
     </SiteBox>
     <nav className="fv-archive-nav"><a href="#story"><SiteText contentId="visual:text:app_china-2027_page:1wkyo9q" fallback="О выпуске"/></a><Link href="/china-2027/participants"><SiteText contentId="visual:text:china.roster.contestants" fallback="Участники"/></Link><Link href="/china-2027/guests"><SiteText contentId="visual:text:china.roster.guests" fallback="Гости концерта"/></Link><Link href="/china-2027/calendar"><SiteText contentId="visual:text:china.home.calendar" fallback="Календарь"/></Link><Link href="/china-2027/news"><SiteText contentId="visual:text:china.home.news" fallback="Новости"/></Link></nav>
     <section id="story" className="fv-archive-story fv-container"><h2><SiteText contentId="visual:text:china.home.story" fallback="Flyvision China 2027"/></h2><p><SiteText contentId="visual:text:app_china-2027_page:1kijn6b" fallback="Пекин — тема оформления следующего выпуска. Фактическое место проведения, программа и состав появятся после подтверждения."/></p></section>

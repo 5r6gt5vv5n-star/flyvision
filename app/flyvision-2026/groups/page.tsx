@@ -1,4 +1,5 @@
 "use client";
+import LinkArrow from "@/components/LinkArrow";
 import {publicText} from "@/lib/public-language";
 import {useLocale} from "@/components/LocaleProvider";
 
@@ -190,7 +191,7 @@ export default function GroupsPage() {
                 </div>
               </div>
             </Link>
-            <a className="archive-card-vk" href={archiveTeamVkUrl(g.num)} target="_blank" rel="noopener noreferrer"><SiteText contentId="visual:text:archive:watch-vk" fallback="Смотреть в VK"/> <span aria-hidden="true">↗</span></a>
+            <a className="archive-card-vk" href={archiveTeamVkUrl(g.num)} target="_blank" rel="noopener noreferrer"><SiteText contentId="visual:text:archive:watch-vk" fallback="Смотреть в VK"/> <span aria-hidden="true"><LinkArrow/></span></a>
             </div>
           ))}
         </div>}

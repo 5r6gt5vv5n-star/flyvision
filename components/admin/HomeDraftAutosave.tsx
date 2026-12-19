@@ -1,4 +1,5 @@
 "use client";
+import LinkArrow from "@/components/LinkArrow";
 import {useEffect,useRef,useState} from "react";
 import Link from "next/link";
 import {saveHomeDraftAction} from "@/app/admin/actions";
@@ -20,5 +21,5 @@ export default function HomeDraftAutosave({initialRevision}:{initialRevision:num
    form.addEventListener("input",onInput);form.addEventListener("change",onInput);
    return()=>{clearTimeout(timer);form.removeEventListener("input",onInput);form.removeEventListener("change",onInput);};
  },[]);
- return <div ref={container} className="admin-record-actions"><input type="hidden" name="draftRevision" value={currentRevision}/><span role="status">{status}</span><Link href="/admin/preview" target="_blank">Предпросмотр черновика ↗</Link></div>;
+ return <div ref={container} className="admin-record-actions"><input type="hidden" name="draftRevision" value={currentRevision}/><span role="status">{status}</span><Link href="/admin/preview" target="_blank">Предпросмотр черновика <LinkArrow/></Link></div>;
 }

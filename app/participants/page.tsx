@@ -1,3 +1,4 @@
+import LinkArrow from "@/components/LinkArrow";
 import {localizePublicMetadata} from "@/lib/public-metadata";
 import {getLocale} from "@/lib/locale";
 
@@ -27,7 +28,7 @@ export default async function ParticipantsPage() {
             <p className="participants-edition-label"><SiteText contentId="visual:text:app_participants_page:1suoao2" fallback={"ПЕРВЫЙ КОНЦЕРТ · 2026"}/></p>
             <h2><SiteText contentId="visual:text:app_participants_page:tv2f3e" fallback={"9 отрядов · 9 городов"}/></h2>
             <p><SiteText contentId="visual:text:app_participants_page:k4efu9" fallback={"Команды и музыкальные номера первого концерта."}/></p>
-            <Link href="/flyvision-2026/groups" className="participants-link"><SiteText contentId="visual:text:app_participants_page:oobx9i" fallback={"Открыть команды "}/><span aria-hidden="true">↗</span>
+            <Link href="/flyvision-2026/groups" className="participants-link"><SiteText contentId="visual:text:app_participants_page:oobx9i" fallback={"Открыть команды "}/><span aria-hidden="true"><LinkArrow/></span>
             </Link>
             {participants.length > 0 && <div className="participants-inline-list">{participants.map((participant) => <article key={participant.id} className="participants-inline-item">{participant.photoUrl && <SiteImage src={participant.photoUrl} alt="" />}<span><strong><SiteValue scope="app_participants_page" value={participant.name}/></strong><small><SiteValue scope="app_participants_page" value={participant.song}/> · {participant.countryCode}</small></span></article>)}</div>}
           </section>
@@ -36,7 +37,7 @@ export default async function ParticipantsPage() {
             <p className="participants-edition-label"><SiteText contentId="visual:text:app_participants_page:iuxmee" fallback={"ПЕКИН · 2027"}/></p>
             <h2><SiteText contentId="visual:text:app_participants_page:191rab3" fallback={"Flyvision China"}/></h2>
             <p><SiteText contentId="visual:text:app_participants_page:1g57ojq" fallback={"Состав появится после подтверждения участников."}/></p>
-            <Link href="/china-2027/participants" className="participants-link"><SiteText contentId="visual:text:app_participants_page:1kzgjr" fallback={"Участники "}/><span aria-hidden="true">↗</span>
+            <Link href="/china-2027/participants" className="participants-link"><SiteText contentId="visual:text:app_participants_page:1kzgjr" fallback={"Участники "}/><span aria-hidden="true"><LinkArrow/></span>
             </Link>
           </section>
         </div>

@@ -1,3 +1,4 @@
+import LinkArrow from "@/components/LinkArrow";
 import {localizePublicMetadata} from "@/lib/public-metadata";
 import {getLocale} from "@/lib/locale";
 
@@ -27,7 +28,7 @@ export default function TermsPage() {
         <p className="privacy-text"><SiteText contentId="visual:text:app_terms_page:6kw62y" fallback={"Некоторые ссылки ведут на сторонние платформы. После перехода на них действуют правила и политика конфиденциальности соответствующего сервиса."}/></p>
 
         <p className="privacy-text terms-contact">
-          <Link href="/contact"><SiteText contentId="visual:text:app_terms_page:1tb1tz6" fallback={"Связаться с организаторами "}/><span aria-hidden="true">↗</span></Link>
+          <Link href="/contact"><SiteText contentId="visual:text:app_terms_page:1tb1tz6" fallback={"Связаться с организаторами "}/><span aria-hidden="true"><LinkArrow/></span></Link>
         </p>
       </article>
     </main>

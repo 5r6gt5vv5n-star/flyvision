@@ -1,3 +1,4 @@
+import LinkArrow from "@/components/LinkArrow";
 import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import { lookup } from "@/lib/backstage";
@@ -192,7 +193,7 @@ export default async function AdminBackstage() {
           {acts.filter((a) => a.archived).length} в архиве
         </p>
         <Link className="admin-primary-button" href="/backstage?section=acts">
-          Управлять номерами ↗
+          Управлять номерами <LinkArrow/>
         </Link>
       </section>
       <section className="admin-panel-card">

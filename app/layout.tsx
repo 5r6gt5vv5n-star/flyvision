@@ -16,6 +16,7 @@ import "./globals.css";
 import "./signature.css";
 import "./design-3.css";
 import "./interface.css";
+import "./typography.css";
 import { getLocale } from "@/lib/locale";
 import { LocaleProvider } from "@/components/LocaleProvider";
 import Header from "@/components/Header";
@@ -24,6 +25,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 
 export async function generateMetadata() {
   return localizePublicMetadata({
+  icons: { icon: "/images/heart-logo.png" },
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.flyvision-song.ru"),
   title: {
     default: "Flyvision — музыкальное шоу",

@@ -1,9 +1,16 @@
 "use client";
+import { ThumbsUp, Heart, Smiley, Confetti, Fire } from "@phosphor-icons/react";
 import { useCallback,useEffect,useRef,useState } from "react";
 
 type Message={id:string;own:boolean;author:string;text:string;deleted:boolean;createdAt:string;edited:boolean;reply:{author:string;text:string}|null;reactions:{emoji:string;own:boolean}[];delivered:number;read:number};
 type Chat={messages:Message[];typing:string[];unread:number;more:boolean};
-const emojis=["👍","❤️","😂","🎉","🔥"];
+const reactions = [
+  ["👍", ThumbsUp, "Нравится", "#f7ca78"],
+  ["❤️", Heart, "Сердце", "#ff839b"],
+  ["😂", Smiley, "Смешно", "#ffda79"],
+  ["🎉", Confetti, "Поздравляю", "#c5a5ff"],
+  ["🔥", Fire, "Огонь", "#ff9866"],
+] as const;
 export default function TeamChat(){
   const [chat,setChat]=useState<Chat>({messages:[],typing:[],unread:0,more:false});
   const [old,setOld]=useState<Message[]>([]);
@@ -72,7 +79,7 @@ export default function TeamChat(){
       {messages.map(m=><article className={`backstage-message${m.own?" team-message-own":""}`} data-message-id={!m.own?m.id:undefined} key={m.id}><div><strong>{m.author}</strong><small>{new Date(m.createdAt).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}</small></div>
         {m.reply&&!m.deleted&&<blockquote><strong>{m.reply.author}</strong> {m.reply.text.slice(0,200)}</blockquote>}
         <p>{m.deleted?"Сообщение удалено":m.text}</p>
-        {!m.deleted&&<div className="team-message-actions"><button onClick={()=>{setReply(m);setEditing(null);}}>Ответить</button>{m.own&&<><button onClick={()=>{setEditing(m);setReply(null);setText(m.text);}}>Изменить</button><button onClick={()=>{if(confirm("Удалить сообщение?"))void action({action:"delete",id:m.id});}}>Удалить</button></>}<details><summary>Реакции</summary><div>{emojis.map(emoji=><button key={emoji} aria-pressed={m.reactions.some(r=>r.emoji===emoji&&r.own)} onClick={()=>action({action:"react",id:m.id,emoji,active:!m.reactions.some(r=>r.emoji===emoji&&r.own)})}>{emoji} {m.reactions.filter(r=>r.emoji===emoji).length||""}</button>)}</div></details></div>}
+        {!m.deleted&&<div className="team-message-actions"><button onClick={()=>{setReply(m);setEditing(null);}}>Ответить</button>{m.own&&<><button onClick={()=>{setEditing(m);setReply(null);setText(m.text);}}>Изменить</button><button onClick={()=>{if(confirm("Удалить сообщение?"))void action({action:"delete",id:m.id});}}>Удалить</button></>}<details><summary>Реакции</summary><div>{reactions.map(([emoji,Icon,label,color])=><button key={emoji} title={label} aria-label={label} aria-pressed={m.reactions.some(r=>r.emoji===emoji&&r.own)} onClick={()=>action({action:"react",id:m.id,emoji,active:!m.reactions.some(r=>r.emoji===emoji&&r.own)})}><Icon size={20} color={color} weight="fill" aria-hidden="true"/> {m.reactions.filter(r=>r.emoji===emoji).length||""}</button>)}</div></details></div>}
         {m.own&&!m.deleted&&<small>{m.edited?"Изменено · ":""}{m.read?`Прочитано: ${m.read}`:m.delivered?`Доставлено: ${m.delivered}`:"Отправлено"}</small>}
       </article>)}
     </div>

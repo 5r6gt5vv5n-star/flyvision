@@ -1,3 +1,4 @@
+import LinkArrow from "@/components/LinkArrow";
 import {localizePublicMetadata} from "@/lib/public-metadata";
 import {getLocale} from "@/lib/locale";
 
@@ -62,7 +63,7 @@ export default function ChinaAboutPage() {
                 <span className="china-about-card-eyebrow"><SiteValue scope="app_china-2027_about_page" value={section.eyebrow}/></span>
                 <span className="china-about-card-title"><SiteValue scope="app_china-2027_about_page" value={section.title}/></span>
                 <span className="china-about-card-description"><SiteValue scope="app_china-2027_about_page" value={section.description}/></span>
-                <span className="china-about-card-link"><SiteText contentId="visual:text:app_china-2027_about_page:h0pmw4" fallback={"Открыть "}/><span aria-hidden="true">↗</span></span>
+                <span className="china-about-card-link"><SiteText contentId="visual:text:app_china-2027_about_page:h0pmw4" fallback={"Открыть "}/><span aria-hidden="true"><LinkArrow/></span></span>
               </span>
             </Link>
           ))}

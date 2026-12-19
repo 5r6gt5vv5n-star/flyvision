@@ -1,0 +1,86 @@
+/* One type scale for both editions, with smaller headings in workspaces. */
+:root {
+  --type-cover: clamp(1.875rem, 1.15rem + 3.2vw, 3.625rem);
+  --type-page: clamp(1.625rem, 1.1rem + 2.4vw, 3rem);
+  --type-section: clamp(1.375rem, 1rem + 1.55vw, 2.125rem);
+  --type-card: clamp(1.125rem, 1rem + .55vw, 1.5rem);
+  --type-work: clamp(1.5rem, 1.2rem + 1.25vw, 2rem);
+}
+body { font-variant-emoji: text; }
+body svg.fv-link-arrow {
+  display:inline-block; width:.95em; height:.95em; flex:none;
+  vertical-align:-.1em; color:inherit; pointer-events:none;
+}
+body:has(.fv-header) main:not(.vote-screen) h1,
+body:has(.fv-header) .fv-origins .page-hero-2026 .section-title-bold,
+body:has(.fv-header) .fv-media-page:has(.calendar-events) h1 {
+  font-size:var(--type-page);
+  line-height:1.13;
+  letter-spacing:-.025em;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+}
+body:has(.fv-header) .fv-home .fv-hero h1,
+body:has(.fv-header) .page-2026-new .hero-2026-title {
+  font-size:var(--type-cover);
+  line-height:1.1;
+  letter-spacing:-.03em;
+  max-width:22ch;
+}
+body:has(.fv-header) main .team-text-side h1 { font-size:var(--type-section); }
+body:has(.fv-header) main :is(.fv-section-head h2,.fv-home-intro h2,.fv-archive h2,.fv-city h2,
+  .fv-archive-story h2,.about-title,.section-title-bold,.explore-title,.fv-history-card strong,.fv-feature-card strong,
+  .participants-edition-card h2,.journey-intro h2),
+body:has(.fv-header) .fv-media-page > h2 {
+  font-size:var(--type-section);
+  line-height:1.2;
+  letter-spacing:-.02em;
+  text-wrap:balance;
+}
+body:has(.fv-header) main :is(.fv-media-card h2,.fv-news-item h3,.china-about-card-title,.guest-tile-name,
+  .privacy-card h2,.team-artist,.fv-archive-people h3,.beijing-news-text h2) {
+  font-size:var(--type-card);
+  letter-spacing:-.012em;
+  line-height:1.28;
+  text-wrap:pretty;
+}
+body:has(.fv-header) main :is(.team-description,.privacy-card p,.fv-archive-story p:not(.fv-eyebrow),
+  .beijing-news-text p:not(.beijing-news-kicker),.managed-news-copy p:not(.fv-eyebrow),
+  .fv-media-intro,.guests-disclosure,.china-about-card-description) {
+  font-size:clamp(1rem,.95rem + .2vw,1.125rem);
+  line-height:1.62;
+  letter-spacing:normal;
+  text-wrap:pretty;
+}
+body:has(.fv-header) .groups-page .groups-hero { padding-block:clamp(24px,3vw,44px); }
+body:has(.fv-header) .groups-hero .groups-hero-sub,
+body:has(.fv-header) .hero-2026 .hero-2026-date { font-size:clamp(.8125rem,1.3vw,1rem); line-height:1.55; letter-spacing:.085em; }
+body .vote-screen .vote-heading h1 { font-size:var(--type-section); line-height:1.18; }
+body .vote-screen[data-title-size="large"] .vote-heading h1 { font-size:var(--type-page); }
+body .vote-screen :is(.vote-waiting,.vote-results) h2 { font-size:var(--type-card); }
+body .admin-shell .admin-page-heading h1,
+body :is(.admin-shell,.admin-login-card,.backstage-signin,.admin-preview-page,.show-heading) h1 {
+  font-size:var(--type-work); line-height:1.2; letter-spacing:-.02em;
+  overflow-wrap:anywhere; text-wrap:balance;
+}
+body .admin-shell :is(.admin-content,.backstage-content) h2,
+body .show-heading h2 {
+  font-size:clamp(1.125rem,1rem + .35vw,1.3125rem);
+  line-height:1.32; letter-spacing:-.012em; text-wrap:pretty;
+}
+body .admin-shell .admin-content h3 { font-size:1.0625rem; line-height:1.4; }
+body .admin-shell :is(.admin-panel-card,.admin-page-heading,.admin-welcome-card) > p,
+body .admin-shell .admin-section-heading p { font-size:.9375rem; line-height:1.55; }
+body .admin-shell .admin-field { font-size:.875rem; line-height:1.45; }
+body .admin-shell .admin-nav a { font-size:.9375rem; line-height:1.35; }
+body .team-chat .team-message-actions details > div { flex-wrap:wrap; }
+body .team-chat .team-message-actions details button {
+  display:inline-flex; align-items:center; justify-content:center;
+  gap:4px; min-height:36px; min-width:36px; background:#282331;
+}
+body .team-chat .team-message-actions details button[aria-pressed=true] { box-shadow:inset 0 0 0 2px #c5a5ff; }
+@media(max-width:760px) {
+  body :is(.admin-shell,.admin-login-card,.backstage-signin) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file]),textarea,select) { font-size:1rem; }
+  body:has(.fv-header) .fv-section-head { flex-wrap:wrap; gap:12px; }
+  body:has(.fv-header) .groups-page .groups-hero-title { font-size:min(var(--type-page),7.3vw); }
+}

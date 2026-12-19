@@ -1,4 +1,5 @@
 "use client";
+import LinkArrow from "@/components/LinkArrow";
 import CountryFlag from "@/components/CountryFlag";
 
 
@@ -76,7 +77,7 @@ export default function ShowWorkspace({initialPlan,backstageActs}:{initialPlan:S
   return <div className="show-workspace">
     <div className="show-heading"><div><p>Flyvision China · 2027</p><h1>Управление концертом</h1></div><div className="show-actions"><span>{saving?"Сохранение…":dirty?"Есть изменения":"План сохранён"}</span><button className="show-primary" onClick={save} disabled={!dirty||saving}>Сохранить</button></div></div>
     {message&&<p role="status" className="show-notice">{message}</p>}
-    <nav className="show-tabs" aria-label="Управление концертом">{tabs.map(t=><button key={t} aria-current={tab===t?"page":undefined} onClick={()=>setTab(t)}>{t}</button>)}<Link href="/backstage?section=voting">Голосование ↗</Link></nav>
+    <nav className="show-tabs" aria-label="Управление концертом">{tabs.map(t=><button key={t} aria-current={tab===t?"page":undefined} onClick={()=>setTab(t)}>{t}</button>)}<Link href="/backstage?section=voting">Голосование <LinkArrow/></Link></nav>
     {tab==="Обзор"&&<>
       <div className="show-metrics">{metrics.map(([title,value])=><div key={title}><span>{title}</span><strong>{value}</strong></div>)}</div>
       <p className={summary.overrun>0?"show-warning":"show-notice"}>{summary.overrun>0?`Выход за плановый слот на ${durationLabel(summary.overrun)}.`:"Концерт укладывается в плановый слот."} {summary.minimum!==null&&`Минимальный известный перерыв ${durationLabel(summary.minimum)}.`} Неизвестные составы могут изменить расчёт.</p>

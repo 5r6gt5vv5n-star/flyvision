@@ -1,5 +1,6 @@
 "use client";
 import { createContext,useContext,useEffect,useState,type ReactNode,type ComponentProps,type CSSProperties } from "react";
+import LinkArrow from "./LinkArrow";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {VisualLayout} from "./VisualLayout";
@@ -53,7 +54,12 @@ export function VisualContentProvider({content,children,pages,canPreview=false}:
 }
 export function useVisualContent(){return useContext(Context);}
 
-/** Text stays a text node, so existing typography/layout and native controls keep their structure. */
+function linkLabel(value: ReactNode) {
+  if (typeof value !== "string" || !value.includes("↗")) return value;
+  return value.split(/↗[\uFE0E\uFE0F]?/).map((part, index) =>
+    index === 0 ? part : <span key={index}><LinkArrow/>{part}</span>
+  );
+}
 export function SiteText({contentId,fallback}:{contentId:string;fallback:ReactNode}){
   const content=useVisualContent(),locale=useLocale();
   const localized=locale==="en"?content[contentId+":en"]:undefined;
@@ -61,7 +67,7 @@ export function SiteText({contentId,fallback}:{contentId:string;fallback:ReactNo
   const text=value===undefined?fallback:typeof fallback==="string"?(fallback.match(/^\s*/)?.[0]??"")+value+(fallback.match(/\s*$/)?.[0]??""):value;
   const display=typeof text==="string"?publicText(text,locale):text;
   const color=content[fieldColorId(contentId)];
-  return color?<span style={{color,WebkitTextFillColor:color}}>{display}</span>:<>{display}</>;
+  return color?<span style={{color,WebkitTextFillColor:color}}>{linkLabel(display)}</span>:<>{linkLabel(display)}</>;
 }
 export function SiteValue({scope,value}:{scope:string;value:ReactNode}){
   const content=useVisualContent(),locale=useLocale();
@@ -69,7 +75,7 @@ export function SiteValue({scope,value}:{scope:string;value:ReactNode}){
   const id=valueId(scope,value);
   const display=publicText((locale==="en"?content[id+":en"]:undefined)??content[id]??value,locale);
   const color=content[fieldColorId(id)];
-  return color?<span style={{color,WebkitTextFillColor:color}}>{display}</span>:<>{display}</>;
+  return color?<span style={{color,WebkitTextFillColor:color}}>{linkLabel(display)}</span>:<>{linkLabel(display)}</>;
 }
 
 export function useSiteImage(src:string|null|undefined,contentId?:string){

@@ -1,3 +1,4 @@
+import LinkArrow from "@/components/LinkArrow";
 import CountryFlag from "@/components/CountryFlag";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
@@ -54,7 +55,7 @@ export default async function VotingControl({
           появляются автоматически после публикации.
         </p>
         <Link className="admin-primary-button" href="/vote" target="_blank">
-          Открыть страницу голосования ↗
+          Открыть страницу голосования <LinkArrow/>
         </Link>
         <details className="voting-adjustment">
           <summary>QR-код для зрителей</summary>

@@ -1,3 +1,4 @@
+import LinkArrow from "@/components/LinkArrow";
 import Link from "next/link";
 import { backstageSession } from "@/lib/backstage";
 import { prisma } from "@/lib/prisma";
@@ -144,7 +145,7 @@ export default async function Backstage({
         <div className="admin-sidebar-bottom">
           {session.number === 0 ? (
             <Link href="/admin" className="admin-view-site">
-              ↗ Админка
+              <LinkArrow/> Админка
             </Link>
           ) : (
             <form action={logout}>
@@ -152,7 +153,7 @@ export default async function Backstage({
             </form>
           )}
           <Link className="admin-view-site" href="/">
-            ↗ Открыть сайт
+            <LinkArrow/> Открыть сайт
           </Link>
         </div>
       </aside>

@@ -1,3 +1,4 @@
+import LinkArrow from "@/components/LinkArrow";
 import { requireAdmin } from "@/lib/admin-auth";
 import { AdminShell, AdminPageHeading, AdminNotice } from "@/components/admin/AdminShell";
 import Link from "next/link";
@@ -33,7 +34,7 @@ export default async function Live({
           <div className="voting-button-row"><button className="admin-primary-button">Сохранить дизайн</button><button formAction={saveVoteDesign.bind(null, true)} className="admin-secondary-button">Вернуть стандартный</button></div>
         </form>
       </section>
-      <section className="admin-panel-card"><Link href="/backstage?section=voting" className="admin-secondary-button">Управление голосованием в Backstage ↗</Link></section>
+      <section className="admin-panel-card"><Link href="/backstage?section=voting" className="admin-secondary-button">Управление голосованием в Backstage <LinkArrow/></Link></section>
       <SiteEditor fields={fields} initialValues={{...values,...editor.recordValues}} initialPage="/vote" />
     </AdminShell>
   );

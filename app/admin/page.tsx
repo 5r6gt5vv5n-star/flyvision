@@ -1,3 +1,4 @@
+import LinkArrow from "@/components/LinkArrow";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
@@ -27,7 +28,7 @@ export default async function AdminDashboard() {
         {stats.map(([label, count, href, number]) => (
           <Link href={String(href)} className="admin-stat-card" key={String(number)}>
             <span className="admin-stat-number">{String(number)}</span>
-            <strong>{String(count)}</strong><span>{String(label)}</span><i aria-hidden="true">↗</i>
+            <strong>{String(count)}</strong><span>{String(label)}</span><i aria-hidden="true"><LinkArrow/></i>
           </Link>
         ))}
       </div>

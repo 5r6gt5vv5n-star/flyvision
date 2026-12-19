@@ -1,3 +1,4 @@
+import LinkArrow from "@/components/LinkArrow";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
@@ -82,7 +83,7 @@ export default async function Materials({
           <h2>
             {page.startsWith("/") ? (
               <Link href={page} target="_blank">
-                {page === "/" ? "Главная страница" : page} ↗
+                {page === "/" ? "Главная страница" : page} <LinkArrow/>
               </Link>
             ) : (
               page

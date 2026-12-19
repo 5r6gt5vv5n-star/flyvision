@@ -1,3 +1,4 @@
+import LinkArrow from "@/components/LinkArrow";
 import ImageField from "./ImageField";
 import Link from "next/link";
 import { logoutAction } from "@/app/admin/actions";
@@ -64,8 +65,8 @@ export function AdminShell({
           ))}
         </nav>
         <div className="admin-sidebar-bottom">
-          <Link href="/backstage" className="admin-view-site">↗ <span>Войти в Backstage</span></Link>
-          <Link href="/" className="admin-view-site">↗ <span>Открыть сайт</span></Link>
+          <Link href="/backstage" className="admin-view-site"><LinkArrow/> <span>Войти в Backstage</span></Link>
+          <Link href="/" className="admin-view-site"><LinkArrow/> <span>Открыть сайт</span></Link>
           <form action={logoutAction}>
             <button type="submit" className="admin-logout">⇥ <span>Выйти</span></button>
           </form>

@@ -1,3 +1,4 @@
+import LinkArrow from "@/components/LinkArrow";
 import Link from "next/link";
 import { saveSiteContentAction } from "@/app/admin/actions";
 import { AdminField, AdminNotice, AdminPageHeading, AdminShell } from "@/components/admin/AdminShell";
@@ -31,7 +32,7 @@ export default async function AdminContentPage({ searchParams }: { searchParams:
   return (
     <AdminShell active="content" email={admin.email}>
       <AdminPageHeading eyebrow="ВИЗУАЛЬНЫЙ РЕДАКТОР" title="Главная и первый концерт" description="Тексты и изображения главных экранов. Для изображений указывайте путь из папки public, например /images/hero-bg-beijing.jpg." />
-      <p><Link className="admin-primary-button" href="/admin/site">Редактировать весь сайт ↗</Link></p>
+      <p><Link className="admin-primary-button" href="/admin/site">Редактировать весь сайт <LinkArrow/></Link></p>
       {saved && <AdminNotice>Изменения сохранены и опубликованы.</AdminNotice>}
       {error && <AdminNotice type="error">Путь к изображению должен вести в папку public и содержать только буквы, цифры, дефис или слеш.</AdminNotice>}
       <form action={saveSiteContentAction} className="admin-editor-form">

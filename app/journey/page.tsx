@@ -1,3 +1,4 @@
+import LinkArrow from "@/components/LinkArrow";
 import {localizePublicMetadata} from "@/lib/public-metadata";
 
 import {publicText} from "@/lib/public-language";
@@ -57,6 +58,6 @@ export default async function JourneyPage() {
     </div>
     <div className="journey-stats">{[["Конкурсов",done.length],["Городов",new Set(done.map(e=>e.city)).size],["Стран",new Set(done.map(e=>e.country)).size],["Расстояние",Math.round(total).toLocaleString(uiLocale)+" "+publicText("км",uiLocale)]].map(([label,value])=><div key={label}><strong>{value}</strong><span><SiteValue scope="app_journey_page" value={label}/></span></div>)}</div>
     <p className="journey-caption"><SiteText contentId="visual:text:app_journey_page:sxthay" fallback={"Расстояние — сумма кратчайших географических дуг между городами завершённых выпусков. Города отражают айдентику конкурсов."}/><SiteValue scope="app_journey_page" value={known.length<done.length?" Для части выпусков координаты ещё не добавлены.":""}/></p>
-    <section className="journey-history"><h2><SiteText contentId="visual:text:app_journey_page:uxih9q" fallback={"Хронология"}/></h2>{editions.map(e=><Link key={e.slug} href={editionHref(e.slug)}><span>{e.year}</span><strong><SiteValue scope="app_journey_page" value={e.city}/></strong><small>{publicText(e.status==="PAST"?"Завершён":e.status==="LIVE"?"Проходит сейчас":"Предстоящий",uiLocale)}</small><span aria-hidden="true">↗</span></Link>)}</section>
+    <section className="journey-history"><h2><SiteText contentId="visual:text:app_journey_page:uxih9q" fallback={"Хронология"}/></h2>{editions.map(e=><Link key={e.slug} href={editionHref(e.slug)}><span>{e.year}</span><strong><SiteValue scope="app_journey_page" value={e.city}/></strong><small>{publicText(e.status==="PAST"?"Завершён":e.status==="LIVE"?"Проходит сейчас":"Предстоящий",uiLocale)}</small><span aria-hidden="true"><LinkArrow/></span></Link>)}</section>
   </main>;
 }
