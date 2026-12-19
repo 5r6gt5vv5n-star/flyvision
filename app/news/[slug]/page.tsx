@@ -12,11 +12,13 @@ import { localized, localImagePath } from "@/lib/site-content";
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const uiLocale=await getLocale();
+
   const { slug } = await params;
   if (!process.env.DATABASE_URL) return { title: "Материал не найден" };
   try {
     const item = await prisma.news.findFirst({ where: { ...publishedNewsWhere(), slug } });
-    return item ? { title: localized(item.titleI18n), description: localized(item.excerptI18n) || undefined } : { title: "Материал не найден" };
+    return item ? { title: localized(item.titleI18n,uiLocale), description: localized(item.excerptI18n,uiLocale) || undefined } : { title: "Материал не найден" };
   } catch {
     return { title: "Материал не найден" };
   }

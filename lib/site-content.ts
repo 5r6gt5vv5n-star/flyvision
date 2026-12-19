@@ -1,3 +1,4 @@
+import {publicText} from "./public-language";
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@prisma/client";
 
@@ -93,11 +94,11 @@ export async function getUpcomingEvents() {
 }
 
 export function localized(value: unknown, locale = "ru") {
-  if (typeof value === "string") return value;
+  if (typeof value === "string") return publicText(value,locale === "en" ? "en" : "ru");
   if (value && typeof value === "object" && !Array.isArray(value)) {
     const record = value as Record<string, unknown>;
     const preferred = [record[locale],record.ru,record.en].find(item=>typeof item === "string" && item.trim());
-    return typeof preferred === "string" ? preferred : "";
+    return typeof preferred === "string" ? publicText(preferred,locale === "en" ? "en" : "ru") : "";
   }
   return "";
 }

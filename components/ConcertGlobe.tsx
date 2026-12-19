@@ -1,4 +1,7 @@
 "use client";
+import {publicText} from "@/lib/public-language";
+import {useLocale} from "@/components/LocaleProvider";
+
 import { SiteText, SiteValue } from "@/components/VisualContent";
 
 import MediaSlot from "@/components/MediaSlot";
@@ -17,6 +20,8 @@ const samples = land.map(([lon, lat]) => [lon * rad, Math.cos(lat * rad), Math.s
 export default function ConcertGlobe({ stops, title, intro, route = false }: {
   stops: GlobeStop[]; title: string; intro: string; route?: boolean;
 }) {
+  const uiLocale=useLocale();
+
   const router=useRouter();
   const [selectedId,setSelectedId]=useState<string|null>(null);
   const selected=stops.find(stop=>stop.id===selectedId);
@@ -97,18 +102,18 @@ export default function ConcertGlobe({ stops, title, intro, route = false }: {
   }
   if(!stops.length)return <p><SiteText contentId="visual:text:components_ConcertGlobe:1swp5xn" fallback={"Нет точек для выбранного фильтра."}/></p>;
   return <section className={`orbit-layout${selected?" orbit-layout--selected":""}${title.includes("2027")?" orbit-layout--china":""}`}>
-    <div className="orbit-intro"><h1><SiteValue scope="components_ConcertGlobe" value={title}/></h1><p>{intro}</p></div>
+    <div className="orbit-intro"><h1><SiteValue scope="components_ConcertGlobe" value={title}/></h1><p>{publicText(intro,uiLocale)}</p></div>
     <div className="orbit-stage">
       <div className="orbit-sphere">
-        <canvas width={600} height={600} ref={canvas} aria-label="Вращающийся земной шар" onPointerDown={e=>{drag.current=e.clientX;target.current=null;velocity.current=0;e.currentTarget.setPointerCapture(e.pointerId);}}
+        <canvas width={600} height={600} ref={canvas} aria-label={publicText("Вращающийся земной шар",uiLocale)} onPointerDown={e=>{drag.current=e.clientX;target.current=null;velocity.current=0;e.currentTarget.setPointerCapture(e.pointerId);}}
           onPointerMove={e=>{if(drag.current!==null){const delta=-(e.clientX-drag.current)*.5;angle.current+=delta;velocity.current=delta;drag.current=e.clientX;}}}
           onPointerUp={()=>{drag.current=null;if(matchMedia("(prefers-reduced-motion: reduce)").matches)velocity.current=0;try{sessionStorage.setItem(orientationKey,String(angle.current));}catch{}}} onPointerCancel={()=>{drag.current=null;velocity.current=0;}} onLostPointerCapture={()=>{drag.current=null;}}/>
-        {stops.map((p,i)=><button key={p.id} ref={el=>{markers.current[i]=el;}} className="orbit-pin" aria-label={p.country} title={p.country} aria-pressed={p.id===selectedId} onClick={()=>choose(p)} />)}
+        {stops.map((p,i)=><button key={p.id} ref={el=>{markers.current[i]=el;}} className="orbit-pin" aria-label={publicText(p.country,uiLocale)} title={publicText(p.country,uiLocale)} aria-pressed={p.id===selectedId} onClick={()=>choose(p)} />)}
       </div>
       <button className="orbit-play" onClick={()=>setPaused(!paused)}><SiteValue scope="components_ConcertGlobe" value={paused?"Вращать глобус":"Остановить вращение"}/></button>
     </div>
-    <label className="orbit-picker"><SiteText contentId="visual:text:components_ConcertGlobe:14ood89" fallback={"Выберите точку"}/><select value={selectedId??""} onChange={e=>{const stop=stops.find(p=>p.id===e.target.value);if(stop)choose(stop);else setSelectedId(null);}}><option value="">Все участники</option>{stops.map(p=><option key={p.id} value={p.id}><SiteValue scope="components_ConcertGlobe" value={p.country}/></option>)}</select></label>
-    {selected&&<div className="orbit-detail"><button className="orbit-close" type="button" aria-label="Закрыть сведения" onClick={()=>{setSelectedId(null);setPaused(false);}}>×</button>
+    <label className="orbit-picker"><SiteText contentId="visual:text:components_ConcertGlobe:14ood89" fallback={"Выберите точку"}/><select value={selectedId??""} onChange={e=>{const stop=stops.find(p=>p.id===e.target.value);if(stop)choose(stop);else setSelectedId(null);}}><option value="">{publicText("Все участники",uiLocale)}</option>{stops.map(p=><option key={p.id} value={p.id}><SiteValue scope="components_ConcertGlobe" value={p.country}/></option>)}</select></label>
+    {selected&&<div className="orbit-detail"><button className="orbit-close" type="button" aria-label={publicText("Закрыть сведения",uiLocale)} onClick={()=>{setSelectedId(null);setPaused(false);}}>×</button>
       <article key={selected.id}><MediaSlot src={selected.photo} ratio="3 / 2" className="orbit-detail-photo"/><div className="orbit-detail-copy">{selected.number && <small><SiteValue scope="components_ConcertGlobe" value={selected.number}/></small>}<h2><SiteValue scope="components_ConcertGlobe" value={selected.country}/></h2><p><SiteValue scope="components_ConcertGlobe" value={selected.description}/></p><Link href={selected.href}><SiteText contentId="visual:text:components_ConcertGlobe:1qf7mea" fallback={"Подробнее →"}/></Link></div></article>
     </div>}
   </section>;

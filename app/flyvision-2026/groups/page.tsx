@@ -1,4 +1,7 @@
 "use client";
+import {publicText} from "@/lib/public-language";
+import {useLocale} from "@/components/LocaleProvider";
+
 import { SiteImage, SiteText, SiteValue } from "@/components/VisualContent";
 
 
@@ -105,6 +108,8 @@ const groups: Group[] = [
 type Tab = "all" | "russia" | "europe";
 
 export default function GroupsPage() {
+  const uiLocale=useLocale();
+
   const [tab, setTab] = useState<Tab>("all");
   const [view, setView] = useState<"cards" | "globe">("cards");
 
@@ -130,7 +135,7 @@ export default function GroupsPage() {
       </section>
 
       <section className="groups-content">
-        <div className="groups-tabs" role="tablist" aria-label="Фильтр отрядов">
+        <div className="groups-tabs" role="tablist" aria-label={publicText("Фильтр отрядов",uiLocale)}>
           <button
             role="tab"
             aria-selected={tab === "all"}
@@ -151,8 +156,8 @@ export default function GroupsPage() {
           ><SiteText contentId="visual:text:app_flyvision-2026_groups_page:4d6g9d" fallback={"Европа"}/></button>
         </div>
 
-        <div className="groups-view-switch" role="group" aria-label="Вид участников"><button type="button" aria-pressed={view === "cards"} onClick={() => setView("cards")}><SiteText contentId="visual:text:app_flyvision-2026_groups_page:apvzh6" fallback={"Карточки"}/></button><button type="button" aria-pressed={view === "globe"} onClick={() => setView("globe")}><SiteText contentId="visual:text:app_flyvision-2026_groups_page:10w3bmc" fallback={"Глобус"}/></button></div>
-        {view === "globe" ? <ConcertGlobe title="География участников" intro="Девять отрядов первого концерта Flyvision" stops={filtered.map(g => ({ id: `team-${g.num}`, country: g.city, lat: [55.75,59.93,62,55,55.79,68.97,43.12,53.7,54.99][g.num-1], lon: [37.62,30.32,10,82.92,49.12,33.08,131.89,27.9,73.37][g.num-1], photo: g.photo, description: `Отряд ${g.num} · ${g.country}`, href: archiveTeamHref(g.num) }))} /> : <div className="groups-cards-grid">
+        <div className="groups-view-switch" role="group" aria-label={publicText("Вид участников",uiLocale)}><button type="button" aria-pressed={view === "cards"} onClick={() => setView("cards")}><SiteText contentId="visual:text:app_flyvision-2026_groups_page:apvzh6" fallback={"Карточки"}/></button><button type="button" aria-pressed={view === "globe"} onClick={() => setView("globe")}><SiteText contentId="visual:text:app_flyvision-2026_groups_page:10w3bmc" fallback={"Глобус"}/></button></div>
+        {view === "globe" ? <ConcertGlobe title={publicText("География участников",uiLocale)} intro={publicText("Девять отрядов первого концерта Flyvision",uiLocale)} stops={filtered.map(g => ({ id: `team-${g.num}`, country: g.city, lat: [55.75,59.93,62,55,55.79,68.97,43.12,53.7,54.99][g.num-1], lon: [37.62,30.32,10,82.92,49.12,33.08,131.89,27.9,73.37][g.num-1], photo: g.photo, description: `Отряд ${g.num} · ${g.country}`, href: archiveTeamHref(g.num) }))} /> : <div className="groups-cards-grid">
           {filtered.map((g) => (
             <div key={g.num} className="group-entry">
             <Link href={archiveTeamHref(g.num)} className="group-tile" style={{ ["--accent" as string]: "rgba(56,36,95,.65)" }}>

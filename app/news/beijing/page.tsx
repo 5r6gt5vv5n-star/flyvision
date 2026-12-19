@@ -1,14 +1,21 @@
+import {localizePublicMetadata} from "@/lib/public-metadata";
+
+import {publicText} from "@/lib/public-language";
+import {getLocale} from "@/lib/locale";
 
 import { SiteBox, SiteText } from "@/components/VisualContent";
-import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export async function generateMetadata() {
+  return localizePublicMetadata({
   title: "Flyvision China — Пекин 2027",
   description: "Следующий выпуск Flyvision оформлен в теме China · Пекин 2027.",
-};
+}, await getLocale());
+}
 
-export default function BeijingNewsPage() {
+export default async function BeijingNewsPage() {
+  const uiLocale=await getLocale();
+
   return (
     <main className="beijing-news-page">
       <div className="beijing-news-container">
@@ -23,7 +30,7 @@ export default function BeijingNewsPage() {
           <SiteBox contentId="visual:image:app_news_beijing_page:wxujab" as="div"
             className="beijing-news-photo"
             role="img"
-            aria-label="Вид на архитектуру Пекина"
+            aria-label={publicText("Вид на архитектуру Пекина",uiLocale)}
             style={{ backgroundImage: 'url("/images/china-venue-1.jpg")' }}
           />
         </section>
@@ -37,7 +44,7 @@ export default function BeijingNewsPage() {
           <SiteBox contentId="visual:image:app_news_beijing_page:1pcf86u" as="div"
             className="beijing-news-photo"
             role="img"
-            aria-label="Городской пейзаж Пекина"
+            aria-label={publicText("Городской пейзаж Пекина",uiLocale)}
             style={{ backgroundImage: 'url("/images/china-section-2.jpg")' }}
           />
         </section>

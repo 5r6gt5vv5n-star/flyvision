@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import {useSiteImage} from './VisualContent';
 import { useLocale } from './LocaleProvider';
+import { publicText } from '@/lib/public-language';
 import { usePathname } from 'next/navigation';
 import { ImageSquare, Plus, VideoCamera } from '@phosphor-icons/react';
 
@@ -16,6 +17,6 @@ export default function MediaSlot({ src, alt = '', kind = 'photo', ratio = '4 / 
   const label = language === 'en' ? (kind === 'photo' ? 'Add photo' : 'Add video') : (kind === 'photo' ? 'Добавить фото' : 'Добавить видео');
   const Icon = kind === 'photo' ? ImageSquare : VideoCamera;
   return <div className={`fv-media-slot ${missing ? 'fv-media-slot--placeholder' : ''} ${className}`} style={{ aspectRatio: ratio }} data-media-state={!actual ? 'missing' : missing ? 'failed' : 'available'}>
-    {missing ? <div className="fv-media-slot-label" role="img" aria-label={label}><span className="fv-media-slot-icon"><Icon size={36} weight="thin" aria-hidden="true"/><Plus size={16} weight="light" aria-hidden="true"/></span><span>{label}</span></div> : <img src={actual} alt={alt} loading="lazy" onError={() => setFailedSource(actual)} />}
+    {missing ? <div className="fv-media-slot-label" role="img" aria-label={label}><span className="fv-media-slot-icon"><Icon size={36} weight="thin" aria-hidden="true"/><Plus size={16} weight="light" aria-hidden="true"/></span><span>{label}</span></div> : <img src={actual} alt={publicText(alt,language)} loading="lazy" onError={() => setFailedSource(actual)} />}
   </div>;
 }

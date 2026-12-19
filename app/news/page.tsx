@@ -1,13 +1,15 @@
+import {localizePublicMetadata} from "@/lib/public-metadata";
 
 import { SiteText } from "@/components/VisualContent";
 import { getLocale } from "@/lib/locale";
 import Link from "next/link";
 import MediaSlot from "@/components/MediaSlot";
-import type { Metadata } from "next";
 import { getPublishedNews, localized, localImagePath } from "@/lib/site-content";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Новости", description: "Опубликованные новости Flyvision." };
+export async function generateMetadata() {
+  return localizePublicMetadata({ title: "Новости", description: "Опубликованные новости Flyvision." }, await getLocale());
+}
 
 export default async function NewsPage() {
   const locale=await getLocale();

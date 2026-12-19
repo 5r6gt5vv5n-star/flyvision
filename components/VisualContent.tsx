@@ -4,6 +4,7 @@ import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {VisualLayout} from "./VisualLayout";
 import {useLocale} from "./LocaleProvider";
+import {publicText} from "@/lib/public-language";
 import {resolveVisualImage,replaceBackgroundUrls,valueId,pageAppearance,pageAppearanceId,pageBackgroundId,visualPage,fieldColorId,type VisualContent} from "@/lib/visual-content";
 
 const Context=createContext<VisualContent>({});
@@ -57,7 +58,8 @@ export function SiteText({contentId,fallback}:{contentId:string;fallback:ReactNo
   const content=useVisualContent(),locale=useLocale();
   const localized=locale==="en"?content[contentId+":en"]:undefined;
   const value=localized??content[contentId];
-  const display=value===undefined?fallback:typeof fallback==="string"?(fallback.match(/^\s*/)?.[0]??"")+value+(fallback.match(/\s*$/)?.[0]??""):value;
+  const text=value===undefined?fallback:typeof fallback==="string"?(fallback.match(/^\s*/)?.[0]??"")+value+(fallback.match(/\s*$/)?.[0]??""):value;
+  const display=typeof text==="string"?publicText(text,locale):text;
   const color=content[fieldColorId(contentId)];
   return color?<span style={{color,WebkitTextFillColor:color}}>{display}</span>:<>{display}</>;
 }
@@ -65,7 +67,7 @@ export function SiteValue({scope,value}:{scope:string;value:ReactNode}){
   const content=useVisualContent(),locale=useLocale();
   if(typeof value!=="string")return <>{value}</>;
   const id=valueId(scope,value);
-  const display=(locale==="en"?content[id+":en"]:undefined)??content[id]??value;
+  const display=publicText((locale==="en"?content[id+":en"]:undefined)??content[id]??value,locale);
   const color=content[fieldColorId(id)];
   return color?<span style={{color,WebkitTextFillColor:color}}>{display}</span>:<>{display}</>;
 }
@@ -76,7 +78,8 @@ export function useSiteImage(src:string|null|undefined,contentId?:string){
 
 export function SiteImage({src,contentId,...props}:ComponentProps<"img">&{contentId?:string}){
   const actual=useSiteImage(typeof src==="string"?src:undefined,contentId);
-  return actual||src instanceof Blob?<img {...props} src={actual||src}/>:null;
+  const locale=useLocale();
+  return actual||src instanceof Blob?<img {...props} alt={props.alt?publicText(props.alt,locale):props.alt} src={actual||src}/>:null;
 }
 
 function useBackground(style:CSSProperties|undefined,contentId?:string,colorId?:string):CSSProperties|undefined{

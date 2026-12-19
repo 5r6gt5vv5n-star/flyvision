@@ -1,12 +1,15 @@
+import {localizePublicMetadata} from "@/lib/public-metadata";
+import {getLocale} from "@/lib/locale";
 
 import { SiteText } from "@/components/VisualContent";
-import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export async function generateMetadata() {
+  return localizePublicMetadata({
   title: "Условия использования",
   description: "Информация об использовании публичного сайта Flyvision.",
-};
+}, await getLocale());
+}
 
 export default function TermsPage() {
   return (

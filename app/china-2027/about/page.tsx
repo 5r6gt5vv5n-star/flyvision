@@ -1,13 +1,16 @@
+import {localizePublicMetadata} from "@/lib/public-metadata";
+import {getLocale} from "@/lib/locale";
 
 import { SiteText, SiteValue } from "@/components/VisualContent";
-import type { Metadata } from "next";
 import Link from "next/link";
 import MediaSlot from "@/components/MediaSlot";
 
-export const metadata: Metadata = {
+export async function generateMetadata() {
+  return localizePublicMetadata({
   title: "О выпуске Flyvision China",
   description: "Подтверждённая информация о выпуске Flyvision China в Пекине.",
-};
+}, await getLocale());
+}
 
 const sections = [
   {

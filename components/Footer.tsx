@@ -31,7 +31,7 @@ export default function Footer() {
     <footer className={`site-footer signature-footer${china ? " signature-footer--china" : ""}`}>
       <div className="signature-container signature-footer-grid">
         <div className={`signature-footer-brand${china||archive?" signature-footer-brand--edition":""}`}>
-          <Link href="/" aria-label="Flyvision — главная"><SiteImage src={china ? "/images/china-2027-logo.png" : archive ? "/images/flyvision-2026-logo.png" : "/images/flyvision-logo.png"} alt="Flyvision Song Contest" /></Link>
+          <Link href="/" aria-label={locale === "en" ? "Flyvision home" : "Flyvision — главная"}><SiteImage src={china ? "/images/china-2027-logo.png" : archive ? "/images/flyvision-2026-logo.png" : "/images/flyvision-logo.png"} alt="Flyvision Song Contest" /></Link>
           <p><SiteValue scope="components_Footer" value={locale==="en"?"Flyvision is an original music project.":"Flyvision — авторский музыкальный проект."}/></p>
         </div>
         {currentGroups.map(group => <div key={group.title} className="signature-footer-group">

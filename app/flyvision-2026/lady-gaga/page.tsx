@@ -1,13 +1,15 @@
+import {localizePublicMetadata} from "@/lib/public-metadata";
+import {getLocale} from "@/lib/locale";
 
 import { SiteText } from "@/components/VisualContent";
 import MediaSlot from "@/components/MediaSlot";
 import Link from "next/link";
-import type { Metadata } from "next";
-
-export const metadata: Metadata = {
+export async function generateMetadata() {
+  return localizePublicMetadata({
   title: "Lady Gaga · Bad Romance",
   description: "Пародийный музыкальный номер первого концерта Flyvision.",
-};
+}, await getLocale());
+}
 
 export default function LadyGagaPage() {
   return (

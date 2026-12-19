@@ -1,13 +1,15 @@
+import {localizePublicMetadata} from "@/lib/public-metadata";
+import {getLocale} from "@/lib/locale";
 
 import { SiteText, SiteValue } from "@/components/VisualContent";
 import MediaSlot from "@/components/MediaSlot";
 import Link from "next/link";
-import type { Metadata } from "next";
-
-export const metadata: Metadata = {
+export async function generateMetadata() {
+  return localizePublicMetadata({
   title: "Пародийные номера",
   description: "Музыкальные номера первого концерта Flyvision, вдохновлённые артистами из разных стран.",
-};
+}, await getLocale());
+}
 
 const guests = [
   {

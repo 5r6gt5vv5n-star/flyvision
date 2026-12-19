@@ -1,11 +1,13 @@
+import {localizePublicMetadata} from "@/lib/public-metadata";
+import {getLocale} from "@/lib/locale";
 
 import { SiteText } from "@/components/VisualContent";
-import type { Metadata } from "next";
-
-export const metadata: Metadata = {
+export async function generateMetadata() {
+  return localizePublicMetadata({
   title: "Политика конфиденциальности",
   description: "Как публичный сайт Flyvision обращается с данными и внешними ссылками.",
-};
+}, await getLocale());
+}
 
 export default function PrivacyPage() {
   return (

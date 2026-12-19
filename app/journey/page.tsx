@@ -1,12 +1,17 @@
+import {localizePublicMetadata} from "@/lib/public-metadata";
+
+import {publicText} from "@/lib/public-language";
+import {getLocale} from "@/lib/locale";
 
 import { SiteBox, SiteText, SiteValue } from "@/components/VisualContent";
 import Link from "next/link";
-import type { Metadata } from "next";
 import { editionHref } from "@/lib/editions";
 import { prisma } from "@/lib/prisma";
 import "./journey.css";
 
-export const metadata: Metadata = { title:"Путешествие Flyvision", description:"Города и история выпусков Flyvision." };
+export async function generateMetadata() {
+  return localizePublicMetadata({ title:"Путешествие Flyvision", description:"Города и история выпусков Flyvision." }, await getLocale());
+}
 export const dynamic = "force-dynamic";
 type Edition = { slug:string; city:string; country:string; year:number; status:string; coordinate?:[number,number] };
 const coordinates: Record<string,[number,number]> = { "ульяновск":[48.4031,54.3142], "ulyanovsk":[48.4031,54.3142], "пекин":[116.4074,39.9042], "beijing":[116.4074,39.9042] };
@@ -17,6 +22,8 @@ function distance(a:[number,number],b:[number,number]) {
   return 6371*2*Math.asin(Math.min(1,Math.sqrt(h)));
 }
 export default async function JourneyPage() {
+  const uiLocale=await getLocale();
+
   let editions=initial;
   if(process.env.DATABASE_URL) {
     try {
@@ -35,7 +42,7 @@ export default async function JourneyPage() {
   return <main className="journey-page fv-container"><header className="journey-intro"><h1><SiteText contentId="visual:text:app_journey_page:1aoo1ao" fallback={"Путешествие Flyvision"}/></h1><p><SiteText contentId="visual:text:app_journey_page:dngknf" fallback={"История конкурса, рассказанная через города его выпусков."}/></p></header>
     <div className="journey-map">
       <SiteBox as="div" className="journey-scene" contentId="visual:image:journey:earth" style={{backgroundImage:'linear-gradient(180deg,#07122210,#05091824),url("/images/history-bg-earth.jpg")'}}>
-        <svg viewBox="0 0 1000 562" aria-label="Географическая карта городов Flyvision" role="img">
+        <svg viewBox="0 0 1000 562" aria-label={publicText("Географическая карта городов Flyvision",uiLocale)} role="img">
           <defs>
             <filter id="journey-light"><feGaussianBlur stdDeviation="5" /></filter>
             <linearGradient id="journey-flight-gradient"><stop stopColor="#b5a5f8" stopOpacity="0.25"/><stop offset=".65" stopColor="#dce7ff"/><stop offset="1" stopColor="#fff"/></linearGradient>
@@ -43,13 +50,13 @@ export default async function JourneyPage() {
           </defs>
           <g className="journey-shooting-stars" aria-hidden="true">{[[100,55],[410,25],[765,70],[935,14]].map(([x,y],i)=><g key={i} className={`journey-star journey-star--${i+1}`} transform={`translate(${x} ${y})`}><path d="M -76 -44 L 0 0" stroke="url(#journey-star-gradient)" strokeWidth="1.7" strokeLinecap="round"/><circle r="2" fill="#fff"/></g>)}</g>
           {[...segments.map(pair=>({pair,future:false})),...proposed.map(pair=>({pair,future:true}))].map(({pair:[a,b],future},i)=>{const [x,y]=project(a),[xx,yy]=project(b);const path=`M ${x} ${y} Q ${(x+xx)/2} ${Math.min(y,yy)-82} ${xx} ${yy}`;return <g key={i}><path className={`journey-route${future?" journey-route--future":""}`} d={path}/><path className="journey-route-glow" d={path} pathLength="100"/><path className="journey-route-core" d={path} pathLength="100"/></g>})}
-          {mapped.map(e=>{const [x,y]=project(e.coordinate);return <Link key={e.slug} href={editionHref(e.slug)} aria-label={`${e.city}, ${e.year}`} className={`journey-dot ${e.status==="PAST"?"journey-dot--complete":"journey-dot--future"}`}><circle cx={x} cy={y} r="15" className="journey-halo"/><circle cx={x} cy={y} r="6"/><text x={x+12} y={y-10}>{e.city}</text><text x={x+12} y={y+13} className="journey-year">{e.year}</text></Link>})}
+          {mapped.map(e=>{const [x,y]=project(e.coordinate);return <Link key={e.slug} href={editionHref(e.slug)} aria-label={`${publicText(e.city,uiLocale)}, ${e.year}`} className={`journey-dot ${e.status==="PAST"?"journey-dot--complete":"journey-dot--future"}`}><circle cx={x} cy={y} r="15" className="journey-halo"/><circle cx={x} cy={y} r="6"/><text x={x+12} y={y-10}>{publicText(e.city,uiLocale)}</text><text x={x+12} y={y+13} className="journey-year">{e.year}</text></Link>})}
         </svg>
       </SiteBox>
       <div className="journey-key"><span><SiteText contentId="visual:text:app_journey_page:1wpwzff" fallback={"● Завершённый выпуск"}/></span><span><SiteText contentId="visual:text:app_journey_page:i2a44z" fallback={"○ Будущий выпуск"}/></span></div>
     </div>
-    <div className="journey-stats">{[["Конкурсов",done.length],["Городов",new Set(done.map(e=>e.city)).size],["Стран",new Set(done.map(e=>e.country)).size],["Расстояние",Math.round(total).toLocaleString("ru-RU")+" км"]].map(([label,value])=><div key={label}><strong>{value}</strong><span><SiteValue scope="app_journey_page" value={label}/></span></div>)}</div>
+    <div className="journey-stats">{[["Конкурсов",done.length],["Городов",new Set(done.map(e=>e.city)).size],["Стран",new Set(done.map(e=>e.country)).size],["Расстояние",Math.round(total).toLocaleString(uiLocale)+" "+publicText("км",uiLocale)]].map(([label,value])=><div key={label}><strong>{value}</strong><span><SiteValue scope="app_journey_page" value={label}/></span></div>)}</div>
     <p className="journey-caption"><SiteText contentId="visual:text:app_journey_page:sxthay" fallback={"Расстояние — сумма кратчайших географических дуг между городами завершённых выпусков. Города отражают айдентику конкурсов."}/><SiteValue scope="app_journey_page" value={known.length<done.length?" Для части выпусков координаты ещё не добавлены.":""}/></p>
-    <section className="journey-history"><h2><SiteText contentId="visual:text:app_journey_page:uxih9q" fallback={"Хронология"}/></h2>{editions.map(e=><Link key={e.slug} href={editionHref(e.slug)}><span>{e.year}</span><strong><SiteValue scope="app_journey_page" value={e.city}/></strong><small>{e.status==="PAST"?"Завершён":e.status==="LIVE"?"Проходит сейчас":"Предстоящий"}</small><span aria-hidden="true">↗</span></Link>)}</section>
+    <section className="journey-history"><h2><SiteText contentId="visual:text:app_journey_page:uxih9q" fallback={"Хронология"}/></h2>{editions.map(e=><Link key={e.slug} href={editionHref(e.slug)}><span>{e.year}</span><strong><SiteValue scope="app_journey_page" value={e.city}/></strong><small>{publicText(e.status==="PAST"?"Завершён":e.status==="LIVE"?"Проходит сейчас":"Предстоящий",uiLocale)}</small><span aria-hidden="true">↗</span></Link>)}</section>
   </main>;
 }

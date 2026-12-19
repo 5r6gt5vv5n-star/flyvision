@@ -1,12 +1,15 @@
+import {localizePublicMetadata} from "@/lib/public-metadata";
+import {getLocale} from "@/lib/locale";
 
 import { SiteImage, SiteText } from "@/components/VisualContent";
-import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export async function generateMetadata() {
+  return localizePublicMetadata({
   title: "Flyvision China · Пекин 2027",
   description: "Информация о следующем выпуске Flyvision China · Пекин 2027.",
-};
+}, await getLocale());
+}
 
 export default function China2027Page() {
   return (

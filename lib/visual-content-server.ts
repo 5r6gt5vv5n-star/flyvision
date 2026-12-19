@@ -3,6 +3,7 @@ import {prisma} from "@/lib/prisma";
 import {assetVariable,pageAppearance,pageAppearanceId,pageBackgroundId,fieldColorId,visualPage,type VisualContent,type VisualField} from "./visual-content";
 import {layoutPrefix,isPublicLayoutPage,parseLayout} from "./visual-layout";
 import fields from "./visual-catalog.json";
+import {publicText} from "./public-language";
 import {getVisualRecords} from "./visual-records";
 
 const editableHeroFields:VisualField[]=[
@@ -20,7 +21,11 @@ const settingAliases=new Map(editableHeroFields.flatMap(field=>{
  return field.kind==="text"?[[field.id,key],[field.id+":en",key+".en"]] as const:[[field.id,key]] as const;
 }));
 export const visualStorageKey=(id:string)=>settingAliases.get(id)??id;
-const catalog=[...(fields as VisualField[]),...editableHeroFields];
+const catalog=[...(fields as VisualField[]),...editableHeroFields].map(field => {
+  if(field.kind!=="text" || field.english) return field;
+  const english=publicText(field.initial,"en");
+  return english===field.initial?field:{...field,english};
+});
 export const visualPages=[...new Set(catalog.flatMap(field=>[field.page,...(field.pages??[])]))].filter(page=>page.startsWith("/"));
 const makeAppearanceFields=(page:string):VisualField[]=>[
   ...pageAppearance.map(item=>({id:pageAppearanceId(page,item.key),kind:"color" as const,page,label:item.label,initial:(page.startsWith("/china-2027")||page.startsWith("/editions/china-2027"))?({background:"#201013",text:"#fff3ef",accent:"#ffd661",glass:"#909198"}[item.key]):(page.startsWith("/flyvision-2026")||page.startsWith("/editions/flyvision-2026"))?({background:"#191c37",text:"#f7f5fa",accent:"#bbc8ff",glass:"#909198"}[item.key]):item.initial})),

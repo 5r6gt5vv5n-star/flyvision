@@ -1,7 +1,7 @@
+import {localizePublicMetadata} from "@/lib/public-metadata";
 import type { CSSProperties } from "react";
 import { VisualContentProvider } from "@/components/VisualContent";
 import { getVisualContent, visualCssVariables, visualPages } from "@/lib/visual-content-server";
-import type { Metadata } from "next";
 import {getAdminSession} from "@/lib/admin-auth";
 import {prisma} from "@/lib/prisma";
 import "@fontsource/inter/latin-400.css";
@@ -22,7 +22,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata() {
+  return localizePublicMetadata({
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.flyvision-song.ru"),
   title: {
     default: "Flyvision — музыкальное шоу",
@@ -43,7 +44,8 @@ export const metadata: Metadata = {
     description: "Первый концерт Flyvision и новые выпуски проекта.",
     images: ["/images/hero-bg-beijing.jpg"],
   },
-};
+}, await getLocale());
+}
 
 export default async function RootLayout({
   children,

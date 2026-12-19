@@ -1,13 +1,15 @@
+import {localizePublicMetadata} from "@/lib/public-metadata";
+import {getLocale} from "@/lib/locale";
 
 import { SiteBox, SiteImage, SiteText, SiteValue } from "@/components/VisualContent";
 import Link from "next/link";
 import MediaSlot from "@/components/MediaSlot";
-import type { Metadata } from "next";
-
-export const metadata: Metadata = {
+export async function generateMetadata() {
+  return localizePublicMetadata({
   title: "История проекта",
   description: "Как появилась идея Flyvision, прошёл первый концерт и сформировался новый выпуск.",
-};
+}, await getLocale());
+}
 
 export default function AboutPage() {
   return (

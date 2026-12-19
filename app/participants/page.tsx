@@ -1,15 +1,18 @@
+import {localizePublicMetadata} from "@/lib/public-metadata";
+import {getLocale} from "@/lib/locale";
 
 import { SiteImage, SiteText, SiteValue } from "@/components/VisualContent";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { getPublishedParticipants } from "@/lib/site-content";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export async function generateMetadata() {
+  return localizePublicMetadata({
   title: "Участники и команды",
   description: "Команды первого концерта Flyvision и информация о следующем составе.",
-};
+}, await getLocale());
+}
 
 export default async function ParticipantsPage() {
   const participants = await getPublishedParticipants();

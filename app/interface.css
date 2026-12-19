@@ -479,3 +479,57 @@ body:has(.fv-header) .team-page{padding-top:clamp(145px,15vh,185px);padding-bott
 
 .fv-home .fv-hero h1{font-size:clamp(38px,5.8vw,82px);max-width:900px;line-height:1.04;}
 @media(max-width:540px){.fv-home .fv-hero h1{font-size:clamp(33px,8.5vw,47px);}}
+
+/* Compact touch navigation: all controls share the header surface. */
+.fv-mobile-menu-language { display: none; }
+@media (max-width: 850px) {
+  .fv-header { inset: max(10px, env(safe-area-inset-top)) 12px auto; border-radius: 26px; }
+  .fv-header .fv-header-inner, .fv-header.fv-header--compact .fv-header-inner {
+    height: 66px; padding-inline: 14px; gap: 8px;
+  }
+  .fv-header .fv-header-logo { flex: 0 1 auto; min-width: 0; height: 54px; }
+  .fv-header .fv-header-logo img, .fv-header .fv-header-logo--base img { max-width: min(42vw, 150px); height: 43px; }
+  .fv-header-divider { margin-left: 4px; width: 1px; height: 24px; }
+  .fv-header .fv-menu-toggle, .fv-header .fv-search-icon {
+    flex: 0 0 44px; width: 44px; height: 44px; padding: 10px;
+    border: 0; border-radius: 50%; background: transparent; box-shadow: none;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .fv-header .fv-menu-toggle { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
+  .fv-header .fv-menu-toggle span { display: block; width: 23px; height: 2px; margin: 0; border-radius: 3px; background: currentColor; }
+  .fv-header .fv-menu-toggle[aria-expanded=true] span:first-child { transform: translateY(7px) rotate(45deg); }
+  .fv-header .fv-menu-toggle[aria-expanded=true] span:nth-child(2) { opacity: 0; }
+  .fv-header .fv-menu-toggle[aria-expanded=true] span:last-child { transform: translateY(-7px) rotate(-45deg); }
+  .fv-header .fv-menu-toggle:focus-visible, .fv-header .fv-search-icon:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+  .fv-header .fv-menu-toggle:hover, .fv-header .fv-menu-toggle:active, .fv-header .fv-search-icon:hover, .fv-header .fv-search-icon:active { background: transparent; transform: none; }
+  .fv-menu-expansion[aria-hidden=true] { pointer-events: none; visibility: hidden; }
+  .fv-mobile-menu-tabs { display: flex; align-items: center; gap: 5px; padding: 5px 12px 0; flex-wrap: wrap; }
+  .fv-mobile-menu-tabs :is(a,button) { color: #fff; font: 600 14px/1.2 var(--font); padding: 10px 12px; min-height: 44px; border: 0; border-radius: 999px; background: transparent; display: inline-flex; align-items: center; white-space: nowrap; }
+  .fv-header .fv-mobile-menu-tabs :is([aria-pressed=true],[aria-current=page]) { background: #ffffff24; }
+  .fv-header .fv-mega { max-height: min(54svh, 380px); padding: 14px 22px 18px; gap: 18px; overscroll-behavior: contain; }
+  .fv-header .fv-mega > div { gap: 4px; }
+  .fv-header .fv-mega a { min-height: 44px; display: flex; align-items: center; line-height: 1.3; overflow-wrap: anywhere; }
+  .fv-mobile-menu-language { display: flex; padding: 0 22px 14px; }
+  .fv-mobile-menu-language .fv-language-switch { display: flex; gap: 6px; }
+  .fv-mobile-menu-language .fv-language-switch button { min-width: 44px; min-height: 40px; }
+  .fv-archive-nav { top: calc(max(10px, env(safe-area-inset-top)) + 74px); }
+  main :is(h1,h2,h3) { overflow-wrap: break-word; }
+  .fv-home .fv-hero { padding-top: 114px; padding-bottom: 62px; min-height: max(620px, 85svh); }
+  .fv-home .fv-hero-content { max-width: 100%; }
+  .fv-home .fv-hero-caption { left: var(--gutter); right: var(--gutter); bottom: 20px; }
+  .fv-section-head { flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
+  .fv-section-head > * { min-width: 0; }
+  .fv-section-head a { text-align: left; }
+  .fv-participant-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fv-participant-card { min-width: 0; }
+  .fv-participant-card h3, .fv-participant-card p { overflow-wrap: anywhere; }
+  .signature-search-form > div { flex-wrap: wrap; }
+  .signature-search-form input { min-width: 0; max-width: 100%; }
+  .journey-map { max-width: 100%; }
+}
+@media (max-width: 350px) {
+  .fv-header .fv-header-inner, .fv-header.fv-header--compact .fv-header-inner { padding-inline: 10px; gap: 4px; }
+  .fv-header-divider { display: none; }
+  .fv-mobile-menu-tabs :is(a,button) { padding-inline: 9px; }
+  .fv-home .fv-hero h1 { font-size: 32px; }
+}

@@ -1,4 +1,7 @@
 
+import {publicText} from "@/lib/public-language";
+import {getLocale} from "@/lib/locale";
+
 import { SiteText } from "@/components/VisualContent";
 import MediaSlot from "@/components/MediaSlot";
 import ConcertGlobe from "@/components/ConcertGlobe";
@@ -20,9 +23,11 @@ const points = [
 ];
 
 const stops = points.map(p => ({...p, description: p.type === "venue" ? p.artist : `Номер по мотивам: ${p.artist}`, href: `/flyvision-2026/team/${p.id}`}));
-export default function MapPage() {
+export default async function MapPage() {
+  const uiLocale=await getLocale();
+
   return <>
-    <main className="concert-orbit"><ConcertGlobe stops={stops} title="География первого концерта" intro="16 июня 2026 года в Ульяновске девять отрядов представили музыкальные номера. Выберите точку, чтобы познакомиться с её историей." />
+    <main className="concert-orbit"><ConcertGlobe stops={stops} title={publicText("География первого концерта",uiLocale)} intro={publicText("16 июня 2026 года в Ульяновске девять отрядов представили музыкальные номера. Выберите точку, чтобы познакомиться с её историей.",uiLocale)} />
     <p className="orbit-credit"><SiteText contentId="visual:text:app_flyvision-2026_map_page:rh268z" fallback={"Авторы проекта — Екатерина Тарасова и Михаил Бабаев. Образы гостей из Греции, Грузии и США исполнили участники Flyvision."}/></p></main>
       <section className="after-map">
         <div className="hosts-section">
