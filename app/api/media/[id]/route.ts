@@ -16,6 +16,7 @@ export async function GET(_request:Request,{params}:{params:Promise<{id:string}>
    const references=await Promise.all([
      prisma.siteSetting.findFirst({where:{OR:[{key:{in:["home.hero.image","home.hero.logo","home.card.2026.image","concert.2026.image"]}},{key:{startsWith:"visual:image:"}}],value:{equals:url}},select:{key:true}}),
      prisma.event.findFirst({where:{published:true,deletedAt:null,OR:[{heroUrl:url},{logoUrl:url}]},select:{id:true}}),
+     prisma.winner.findFirst({where:{photoUrl:url,event:{published:true,deletedAt:null}},select:{id:true}}),
      prisma.participant.findFirst({where:{visible:true,deletedAt:null,photoUrl:url,event:{published:true,deletedAt:null}},select:{id:true}}),
      prisma.news.findFirst({where:{...publishedNewsWhere(),coverUrl:url},select:{id:true}}),
      prisma.video.findFirst({where:{published:true,deletedAt:null,posterUrl:url,OR:[{eventId:null},{event:{published:true,deletedAt:null}}]},select:{id:true}}),

@@ -107,6 +107,7 @@ export default async function Materials({
                   />
                   <ImageField
                     name="image"
+                    autoSave
                     label="Фотография"
                     defaultValue={missing ? "" : source}
                   />
