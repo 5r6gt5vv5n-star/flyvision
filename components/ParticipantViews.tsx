@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { SiteText, SiteValue } from "@/components/VisualContent";
+import { SiteText } from "@/components/VisualContent";
 import { publicText } from "@/lib/public-language";
 import { useLocale } from "@/components/LocaleProvider";
 import MediaSlot from "./MediaSlot";
@@ -25,7 +25,7 @@ export default function ParticipantViews({people,slug,title,guest=false}:{people
         <div className="groups-view-switch"><button aria-pressed={view==="cards"} onClick={()=>setView("cards")}><SiteText contentId="visual:text:components_ParticipantViews:apvzh6" fallback="Карточки"/></button><button aria-pressed={view==="globe"} disabled={!stops.length} onClick={()=>setView("globe")}><SiteText contentId="visual:text:components_ParticipantViews:10w3bmc" fallback="Глобус"/></button></div>
         {view==="globe"?<ConcertGlobe stops={stops} title={title} intro={publicText("География стран, представленных участниками.",locale)}/>:<div className="groups-cards-grid">{people.map((p,i)=><div className="group-entry" key={p.id}><Link className="group-tile" href={participantHref(slug,p.id)}>
           <MediaSlot contentId={`visual:record:participant:${p.id}:photoUrl`} src={p.photoUrl} alt={p.name} ratio="5 / 4" className="group-tile-bg"/>
-          <div className="group-tile-overlay"/><div className="group-tile-content"><div className="group-tile-num">{guest?null:String(i+1).padStart(2,"0")}</div><div className="group-tile-bottom"><div className="group-tile-info"><div className="group-tile-city-row"><CountryFlag code={p.countryCode}/><span className="group-tile-city"><SiteValue scope="components_ParticipantViews" value={p.name}/></span></div><span className="group-tile-label"><SiteValue scope="components_ParticipantViews" value={p.song}/></span></div><span className="group-tile-arrow" aria-hidden="true">→</span></div></div>
+          <div className="group-tile-overlay"/><div className="group-tile-content"><div className="group-tile-num">{guest?null:String(i+1).padStart(2,"0")}</div><div className="group-tile-bottom"><div className="group-tile-info"><div className="group-tile-city-row"><CountryFlag code={p.countryCode}/><span className="group-tile-city"><SiteText contentId={`visual:record:participant:${p.id}:name`} fallback={p.name}/></span></div><span className="group-tile-label"><SiteText contentId={`visual:record:participant:${p.id}:song`} fallback={p.song}/></span></div><span className="group-tile-arrow" aria-hidden="true">→</span></div></div>
         </Link></div>)}</div>}
       </>}
     </section>

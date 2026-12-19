@@ -2,6 +2,7 @@ import "server-only";
 import {Prisma} from "@prisma/client";
 import {prisma} from "@/lib/prisma";
 import {publishedNewsWhere, localized} from "@/lib/site-content";
+import {guestKey,isKnownGuest} from "./vote-results";
 import {recordVisualId,type VisualContent,type VisualField,type VisualRecord} from "./visual-content";
 
 function recordValue(value:unknown,language?:"ru"|"en"):string|null{
@@ -51,13 +52,17 @@ export async function getVisualRecords():Promise<{fields:VisualField[];values:Vi
     add({...base,property:"category"},"text",page,"Категория",item.category,related);
     add({...base,property:"coverUrl"},"image",page,`Обложка · ${localized(item.titleI18n)}`,item.coverUrl,["/","/news",...(related??[]),...(item.event?.slug==="china-2027"?["/china-2027/news"]:[])]);
   }
+  const guestSettings=await prisma.siteSetting.findMany({where:{key:{in:people.map(p=>guestKey(p.id))}}}).catch(()=>[]);
+  const guests=new Set(guestSettings.filter(s=>s.value===true).map(s=>s.key));
   for(const person of people){
     const page="/editions/"+encodeURIComponent(person.event.slug)+"/participants/"+encodeURIComponent(person.id);
     const base={model:"participant" as const,id:person.id};
-    add({...base,property:"name",required:true},"text",page,"Имя участника",person.name);
-    add({...base,property:"song",required:true},"text",page,"Название песни",person.song);
+    const guest=guests.has(guestKey(person.id))||isKnownGuest(person.name,person.event.slug);
+    const rosterPage=person.event.slug==="china-2027"?[guest?"/china-2027/guests":"/china-2027/participants"]:[];
+    add({...base,property:"name",required:true},"text",page,`${guest?"Имя гостя":"Имя участника"} · ${person.name}`,person.name,rosterPage);
+    add({...base,property:"song",required:true},"text",page,`Песня · ${person.name}`,person.song,rosterPage);
     add({...base,property:"bioI18n",localized:true},"text",page,"Биография",person.bioI18n);
-    add({...base,property:"photoUrl"},"image",page,`Фото · ${person.name}`,person.photoUrl,["/","/participants","/vote",`/editions/${person.event.slug}`, ...(person.event.slug==="china-2027"?["/china-2027/participants","/china-2027/guests"]:[])]);
+    add({...base,property:"photoUrl"},"image",page,`Фото · ${person.name}`,person.photoUrl,guest?rosterPage:["/","/participants","/vote",`/editions/${person.event.slug}`,...rosterPage]);
   }
   for(const video of videos)add({model:"video",id:video.id,property:"posterUrl"},"image","/media",`Обложка видео · ${localized(video.titleI18n)||"Видео"}`,video.posterUrl);
   for(const winner of winners)add({model:"winner",id:winner.id,property:"photoUrl"},"image",`/editions/${winner.event.slug}`,`Фото победителя · ${winner.name}`,winner.photoUrl,[`/${winner.event.slug}`]);

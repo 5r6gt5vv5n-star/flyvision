@@ -21,11 +21,12 @@ const settingAliases=new Map(editableHeroFields.flatMap(field=>{
  return field.kind==="text"?[[field.id,key],[field.id+":en",key+".en"]] as const:[[field.id,key]] as const;
 }));
 export const visualStorageKey=(id:string)=>settingAliases.get(id)??id;
+const additionalHomeFields:VisualField[]=[{id:"visual:text:china.home.calendar",kind:"text",page:"/china-2027",label:"Навигация · календарь",initial:"Календарь",english:"Calendar"},{id:"visual:text:china.home.news",kind:"text",page:"/china-2027",label:"Навигация · новости",initial:"Новости",english:"News"}];
 const voteAppearanceFields:VisualField[]=[
   ["card","Цвет карточек участников","#2a2433"], ["border","Границы карточек","#64536d"], ["button","Цвет кнопок голосования","#8969dc"], ["buttonText","Текст кнопок","#ffffff"],
   ["dialog","Фон окна подтверждения и ожидания","#241d2a"], ["results","Фон строк результатов","#2a2433"], ["countdown","Цифры обратного отсчёта","#f7f5fa"], ["muted","Второстепенный текст","#c0b9cb"],
 ].map(([key,label,initial])=>({id:`visual:color:vote:${key}`,kind:"color",page:"/vote",label,initial}));
-const catalog=[...(fields as VisualField[]),...editableHeroFields,...voteAppearanceFields].map(field => {
+const catalog=[...(fields as VisualField[]),...editableHeroFields,...additionalHomeFields,...voteAppearanceFields].map(field => {
   if(field.kind!=="text" || field.english) return field;
   const english=publicText(field.initial,"en");
   return english===field.initial?field:{...field,english};
