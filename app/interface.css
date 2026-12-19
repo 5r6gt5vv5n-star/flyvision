@@ -589,3 +589,68 @@ body:has(.fv-header) .team-page{padding-top:clamp(145px,15vh,185px);padding-bott
   .admin-preview-devices { grid-template-columns: minmax(0, 1fr); }
   .admin-preview-devices :is(.admin-preview-desktop,.admin-preview-phone) { padding: 20px; }
 }
+
+/* Shared concert pages */
+.page-2026-new .hero-2026-title { text-wrap: balance; }
+.groups-page .groups-hero-title {
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: normal;
+  font-size: clamp(26px, 7.3vw, 100px);
+  line-height: 1.04;
+}
+.groups-page .group-tile-city {
+  white-space: normal;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  line-height: 1.15;
+}
+.groups-page .group-tile-info { min-width: 0; }
+.groups-page .group-tile-bg.fv-media-slot { aspect-ratio:auto!important; }
+.groups-page .group-tile-bg .fv-media-slot-label { transform: translateY(-12%); }
+.groups-page .group-tile-bg .fv-media-slot-label > span + span,
+.guest-tile-bg .fv-media-slot-label > span + span { display:none; }
+.guest-tile--china { --tile-accent:var(--fv-page-accent,#ffd661); }
+.guest-tile--china .guest-tile-line { background:var(--tile-accent); }
+.guest-tile .guest-tile-name { overflow-wrap:anywhere; text-transform:uppercase; }
+.guest-tile .guest-tile-content { background:linear-gradient(180deg,#100b19a6,transparent 58%); }
+.team-page.china-profile { padding-inline:var(--gutter); }
+.team-page .team-text-side { min-width:0; }
+.team-page .team-title { overflow-wrap:anywhere; text-wrap:balance; }
+.team-page .team-number { display:flex; align-items:center; gap:10px; }
+.team-page .team-number img { flex:none; }
+.edition-overview .edition-intro { margin-bottom:32px; }
+.edition-overview .china-about-grid { width:100%; }
+.edition-overview .china-about-media { width:100%; height:auto; aspect-ratio:16/9; }
+@media(max-width:850px) {
+  .team-page .team-number { justify-content:center; }
+  .groups-page .groups-hero { padding-block:30px 40px; }
+  .groups-page .groups-hero-title { font-size:clamp(28px,8.35vw,64px); }
+  .groups-page .groups-hero-sub { letter-spacing:.12em; }
+  .groups-page .group-tile-city { font-size:clamp(12px,3.35vw,18px); }
+  .groups-page .group-tile-city-row { flex-wrap:wrap; gap:5px; }
+  .groups-page .group-tile-content { padding:12px; }
+  .edition-overview .china-about-grid { grid-template-columns: minmax(0,1fr); }
+}
+.archive-guests .guests-disclosure { text-align:left; padding:0; margin-inline:0; }
+.groups-page .groups-hero { grid-template-columns:minmax(0,1fr); }
+.groups-page .groups-hero-side { display:none; }
+.groups-page .groups-hero-content { min-width:0; }
+.edition-overview .china-about-card {
+  aspect-ratio:auto;
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  height:auto;
+  padding:0;
+  justify-content:flex-start;
+}
+.edition-overview .china-about-card .china-about-media { flex:none; position:relative; height:auto; }
+.edition-overview .china-about-card-content { flex:1; display:flex; flex-direction:column; }
+.edition-overview .china-about-card-link { margin-top:auto; }
+@media(max-width:600px) {
+  .fv-edition-china .fv-media-page h1 { font-size:clamp(26px,8.5vw,46px); text-wrap:balance; }
+  .china-edition-home .hero-2026-title { font-size:7.6vw; }
+  .groups-page .group-tile-bg .fv-media-slot-label { transform:translateY(-42%); }
+  .groups-page .group-tile-city { hyphens:auto; }
+}

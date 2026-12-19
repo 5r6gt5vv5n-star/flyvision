@@ -41,12 +41,12 @@ const sections = [
 
 export default function ChinaAboutPage() {
   return (
-    <main className="china-about-page">
-      <div className="china-about-content">
-        <header className="china-about-intro">
-          <p className="china-about-kicker"><SiteText contentId="visual:text:app_china-2027_about_page:1fk5ugc" fallback={"FLYVISION CHINA · ПЕКИН 2027"}/></p>
+    <main className="fv-media-page fv-container">
+      <div className="edition-overview">
+        <header className="edition-intro">
+          <p className="fv-eyebrow"><SiteText contentId="visual:text:app_china-2027_about_page:1fk5ugc" fallback={"FLYVISION CHINA · ПЕКИН 2027"}/></p>
           <h1><SiteText contentId="visual:text:app_china-2027_about_page:ujjg8u" fallback={"Информация о выпуске"}/></h1>
-          <p><SiteText contentId="visual:text:app_china-2027_about_page:2e849m" fallback={"Даты, программа и участники появятся после подтверждения."}/></p>
+          <p className="fv-media-intro"><SiteText contentId="visual:text:app_china-2027_about_page:2e849m" fallback={"Даты, программа и участники появятся после подтверждения."}/></p>
         </header>
 
         <div className="china-about-grid">

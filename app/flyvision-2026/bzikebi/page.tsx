@@ -1,7 +1,7 @@
 import {localizePublicMetadata} from "@/lib/public-metadata";
 import {getLocale} from "@/lib/locale";
 
-import { SiteBox, SiteText } from "@/components/VisualContent";
+import { SiteText } from "@/components/VisualContent";
 import MediaSlot from "@/components/MediaSlot";
 import Link from "next/link";
 export async function generateMetadata() {
@@ -14,24 +14,24 @@ export async function generateMetadata() {
 export default function BzikebiPage() {
   return (
     <main className="team-page team-page--bzikebi">
-      <section className="page-section" style={{ paddingTop: "160px" }}>
-        <div className="artist-layout">
+      <section className="edition-artist">
+        <div className="team-layout">
           {/* Фото артиста слева — вертикально */}
-          <div className="artist-photo-side">
-            <SiteBox contentId="visual:image:app_flyvision-2026_bzikebi_page:47k5cj" as="div"
-              className="artist-photo artist-photo--bzikebi"
-              style={{ backgroundImage: 'url("/images/guest-georgia-1.jpg")' }}
-            />
+          <div className="team-photo-side">
+            <MediaSlot contentId="visual:image:app_flyvision-2026_bzikebi_page:47k5cj" src="/images/guest-georgia-1.jpg" ratio="3 / 4" className="team-photo"/>
           </div>
 
           {/* Текст справа — в стеклянной карточке */}
-          <div className="artist-text-side">
-            <span className="artist-country"><SiteText contentId="visual:text:app_flyvision-2026_bzikebi_page:1ia9str" fallback={"ГРУЗИЯ"}/></span>
-            <h1 className="artist-name"><SiteText contentId="visual:text:app_flyvision-2026_bzikebi_page:m8lpmn" fallback={"BZIKEBI — ON REPLAY"}/></h1>
+          <div className="team-text-side">
+            <span className="team-number"><SiteText contentId="visual:text:app_flyvision-2026_bzikebi_page:1ia9str" fallback={"ГРУЗИЯ"}/></span>
+            <h1 className="team-title"><SiteText contentId="visual:text:app_flyvision-2026_bzikebi_page:m8lpmn" fallback={"BZIKEBI — ON REPLAY"}/></h1>
 
-            <div className="artist-description">
-              <p><SiteText contentId="visual:text:app_flyvision-2026_bzikebi_page:14wi00b" fallback={"В программе первого Flyvision был пародийный номер «On Replay», вдохновлённый сценическим образом Bzikebi. Его исполнили участники проекта; группа Bzikebi на концерте не выступала."}/></p>
-              <p><SiteText contentId="visual:text:app_flyvision-2026_bzikebi_page:1t888vo" fallback={"На этой странице собраны материалы номера из архива выпуска."}/></p>
+            <div className="team-description-block">
+              <p className="team-description"><SiteText contentId="visual:text:app_flyvision-2026_bzikebi_page:14wi00b" fallback={"В программе первого Flyvision был пародийный номер «On Replay», вдохновлённый сценическим образом Bzikebi. Его исполнили участники проекта; группа Bzikebi на концерте не выступала."}/></p>
+              <p className="team-description"><SiteText contentId="visual:text:app_flyvision-2026_bzikebi_page:1t888vo" fallback={"На этой странице собраны материалы номера из архива выпуска."}/></p>
+            </div>
+            <div className="team-buttons">
+              <Link className="team-back-btn" href="/flyvision-2026/guests">← <SiteText contentId="visual:text:archive.guest.back" fallback="Гости концерта"/></Link>
             </div>
           </div>
         </div>
