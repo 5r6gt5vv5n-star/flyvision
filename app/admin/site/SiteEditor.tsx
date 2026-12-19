@@ -2,6 +2,7 @@
 import {useEffect,useMemo,useRef,useState} from "react";
 import Link from "next/link";
 import LayoutEditor from "./LayoutEditor";
+import {uploadFile} from "@/lib/upload-file";
 import {publishVisualChanges} from "./actions";
 import type {VisualField,VisualContent} from "@/lib/visual-content";
 
@@ -14,9 +15,7 @@ function Field({field,current,draft,language,onChange}:{field:VisualField;curren
   async function upload(file:File){
     setBusy(true);setMessage("Загрузка…");
     try{
-      const form=new FormData();form.append("file",file);
-      const response=await fetch("/api/admin/media",{method:"POST",body:form});const result=await response.json();
-      if(!response.ok)throw Error(result.error||"Ошибка загрузки");
+      const result=await uploadFile("/api/admin/media",file);
       onChange(result.url);setMessage("Фото добавлено в черновик");
     }catch(error){setMessage(error instanceof Error?error.message:"Не удалось загрузить");}finally{setBusy(false);}
   }

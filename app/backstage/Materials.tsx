@@ -1,5 +1,6 @@
 "use client";
 import {useState} from "react";
+import {uploadFile} from "@/lib/upload-file";
 import {useRouter} from "next/navigation";
 type Material={id:string;name:string;bytes:number};
 export default function Materials({actId,items,archived}:{actId:string;items:Material[];archived:boolean}){
@@ -8,7 +9,7 @@ export default function Materials({actId,items,archived}:{actId:string;items:Mat
   const router=useRouter();
   async function send(form:HTMLFormElement){
     setBusy(true);setMessage("");
-    try{const response=await fetch("/api/backstage/material",{method:"POST",body:new FormData(form)});const result=await response.json();if(!response.ok)throw Error(result.error);form.reset();router.refresh();}
+    try{const file=new FormData(form).get("file");if(!(file instanceof File)||!file.size)throw Error("Выберите файл");await uploadFile("/api/backstage/material",file,actId);form.reset();router.refresh();}
     catch(error){setMessage(error instanceof Error?error.message:"Ошибка загрузки");}
     finally{setBusy(false);}
   }

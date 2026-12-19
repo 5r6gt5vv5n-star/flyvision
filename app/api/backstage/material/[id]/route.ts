@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { readFile,unlink } from "node:fs/promises";
 import { materialAccess,materialPath } from "@/lib/private-material";
 import { prisma } from "@/lib/prisma";
+import {deleteCloudFile,getCloudFile,isCloudStorageKey} from "@/lib/object-storage";
 
 const response=(body:object,status=200)=>NextResponse.json(body,{status,headers:{"Cache-Control":"private, no-store"}});
 export async function GET(_request:NextRequest,{params}:{params:Promise<{id:string}>}){
@@ -11,8 +12,8 @@ export async function GET(_request:NextRequest,{params}:{params:Promise<{id:stri
   const material=await prisma.backstageMaterial.findUnique({where:{id}});
   if(!material)return response({error:"Файл не найден"},404);
   try{
-    const bytes=await readFile(materialPath(material.storageKey));
-    return new NextResponse(new Uint8Array(bytes),{headers:{"Content-Type":"application/octet-stream","Content-Disposition":"attachment; filename*=UTF-8''"+encodeURIComponent(material.name),"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff","Content-Length":String(bytes.length)}});
+    const bytes=isCloudStorageKey(material.storageKey)?await getCloudFile("material",material.storageKey):new Uint8Array(await readFile(materialPath(material.storageKey)));
+    return new NextResponse(bytes,{headers:{"Content-Type":"application/octet-stream","Content-Disposition":"attachment; filename*=UTF-8''"+encodeURIComponent(material.name),"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff","Content-Length":String(material.bytes)}});
   }catch{return response({error:"Файл не найден"},404);}
 }
 export async function DELETE(request:NextRequest,{params}:{params:Promise<{id:string}>}){
@@ -28,7 +29,8 @@ export async function DELETE(request:NextRequest,{params}:{params:Promise<{id:st
       if(!await tx.backstageAct.findFirst({where:{id:item.actId,archived:false}}))throw Error();
       return tx.backstageMaterial.delete({where:{id}});
     });
-    await unlink(materialPath(material.storageKey)).catch(()=>{});
+    if(isCloudStorageKey(material.storageKey))await deleteCloudFile("material",material.storageKey).catch(()=>{});
+    else await unlink(materialPath(material.storageKey)).catch(()=>{});
     return response({ok:true});
   }catch{return response({error:"Файл не найден или номер в архиве"},409);}
 }

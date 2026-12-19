@@ -4,11 +4,12 @@ import {getAdminSession} from "@/lib/admin-auth";
 import {publishedNewsWhere} from "@/lib/site-content";
 import {readFile} from "node:fs/promises";
 import path from "node:path";
+import {getCloudFile,isCloudStorageKey} from "@/lib/object-storage";
 export async function GET(_request:Request,{params}:{params:Promise<{id:string}>}){
  const {id}=await params;
  const url="/api/media/"+id;
  const asset=await prisma.mediaAsset.findUnique({where:{id}}).catch(()=>null);
- if(!asset||! /^[a-f0-9-]{36}$/.test(asset.storageKey))return new NextResponse(null,{status:404});
+ if(!asset||!isCloudStorageKey(asset.storageKey)&&! /^[a-f0-9-]{36}$/.test(asset.storageKey))return new NextResponse(null,{status:404});
  const session=await getAdminSession();
  const admin=session&&await prisma.adminUser.findFirst({where:{id:session.id,role:"ADMIN"},select:{id:true}});
  if(!admin){
@@ -22,5 +23,5 @@ export async function GET(_request:Request,{params}:{params:Promise<{id:string}>
    ]);
    if(!references.some(Boolean))return new NextResponse(null,{status:404});
  }
- try{const content=await readFile(path.join(process.env.PUBLIC_MEDIA_DIR||path.join(process.cwd(),".flyvision-media"),asset.storageKey));return new NextResponse(new Uint8Array(content),{headers:{"Content-Type":asset.mimeType,"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff"}});}catch{return new NextResponse(null,{status:404});}
+ try{const content=isCloudStorageKey(asset.storageKey)?await getCloudFile("media",asset.storageKey):new Uint8Array(await readFile(path.join(process.env.PUBLIC_MEDIA_DIR||path.join(process.cwd(),".flyvision-media"),asset.storageKey)));return new NextResponse(content,{headers:{"Content-Type":asset.mimeType,"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff"}});}catch{return new NextResponse(null,{status:404});}
 }
