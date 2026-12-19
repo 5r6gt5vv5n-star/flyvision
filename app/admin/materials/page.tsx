@@ -1,0 +1,8 @@
+import Link from 'next/link';
+import {requireAdmin} from '@/lib/admin-auth';
+import {prisma} from '@/lib/prisma';
+import {AdminShell,AdminPageHeading} from '@/components/admin/AdminShell';
+import MediaSlot from '@/components/MediaSlot';
+import {localized} from '@/lib/site-content';
+export const dynamic='force-dynamic';
+export default async function Materials(){const admin=await requireAdmin();const [participants,news,videos]=await Promise.all([prisma.participant.findMany({where:{photoUrl:null},include:{event:true}}),prisma.news.findMany({where:{coverUrl:null},include:{event:true}}),prisma.video.findMany({where:{posterUrl:null},include:{event:true}})]);return <AdminShell email={admin.email} active="materials"><AdminPageHeading title="Недостающие материалы" description="Фотографии и обложки, для которых ещё не выбран файл."/><div className="admin-material-grid">{participants.map(p=><Link className="admin-material-item" href="/admin/participants" key={p.id}><MediaSlot ratio="3 / 4"/><strong>{p.name}</strong><span>Участники · {p.event.year}</span></Link>)}{news.map(n=><Link className="admin-material-item" href="/admin/news" key={n.id}><MediaSlot ratio="16 / 9"/><strong>{localized(n.titleI18n)}</strong><span>Новости · {n.event?.year||'Flyvision'}</span></Link>)}{videos.map(v=><Link className="admin-material-item" href="/admin/media" key={v.id}><MediaSlot ratio="16 / 9" kind="video"/><strong>{localized(v.titleI18n)||'Видео'}</strong><span>Медиа · {v.event?.year||'Flyvision'}</span></Link>)}</div>{!participants.length&&!news.length&&!videos.length&&<p>Для добавленных материалов нет незаполненных фото или обложек.</p>}</AdminShell>}

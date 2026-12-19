@@ -1,6 +1,13 @@
-"use client";
 
+import { SiteBox, SiteText } from "@/components/VisualContent";
+import MediaSlot from "@/components/MediaSlot";
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Bzikebi · On Replay",
+  description: "Пародийный музыкальный номер первого концерта Flyvision.",
+};
 
 export default function BzikebiPage() {
   return (
@@ -9,7 +16,7 @@ export default function BzikebiPage() {
         <div className="artist-layout">
           {/* Фото артиста слева — вертикально */}
           <div className="artist-photo-side">
-            <div
+            <SiteBox contentId="visual:image:app_flyvision-2026_bzikebi_page:47k5cj" as="div"
               className="artist-photo artist-photo--bzikebi"
               style={{ backgroundImage: 'url("/images/guest-georgia-1.jpg")' }}
             />
@@ -17,27 +24,19 @@ export default function BzikebiPage() {
 
           {/* Текст справа — в стеклянной карточке */}
           <div className="artist-text-side">
-            <span className="artist-country">ГРУЗИЯ</span>
-            <h1 className="artist-name">BZIKEBI — ON REPLAY</h1>
+            <span className="artist-country"><SiteText contentId="visual:text:app_flyvision-2026_bzikebi_page:1ia9str" fallback={"ГРУЗИЯ"}/></span>
+            <h1 className="artist-name"><SiteText contentId="visual:text:app_flyvision-2026_bzikebi_page:m8lpmn" fallback={"BZIKEBI — ON REPLAY"}/></h1>
 
             <div className="artist-description">
-              <p>
-                Грузия выступила на концерте Flyvision с номером «on Replay».
-                Зрителям очень понравился характер данной группы. Их сюжет длится
-                ещё с 2007 года — на их первом выступлении они взяли тематику
-                пчёл, которую продолжают уже почти 20 лет.
-              </p>
-              <p>
-                На концерте Flyvision они продемонстрировали свой номер
-                в характере техно-необычного звучания.
-              </p>
+              <p><SiteText contentId="visual:text:app_flyvision-2026_bzikebi_page:14wi00b" fallback={"В программе первого Flyvision был пародийный номер «On Replay», вдохновлённый сценическим образом Bzikebi. Его исполнили участники проекта; группа Bzikebi на концерте не выступала."}/></p>
+              <p><SiteText contentId="visual:text:app_flyvision-2026_bzikebi_page:1t888vo" fallback={"На этой странице собраны материалы номера из архива выпуска."}/></p>
             </div>
           </div>
         </div>
       </section>
 
       <section className="page-section" style={{ paddingBottom: "120px" }}>
-        <h3 className="section-title-bold">ВЫСТУПЛЕНИЕ</h3>
+        <h3 className="section-title-bold"><SiteText contentId="visual:text:app_flyvision-2026_bzikebi_page:1f1dy0n" fallback={"ВЫСТУПЛЕНИЕ"}/></h3>
         <div className="video-wrapper">
           <video controls className="video-player">
             <source src="/videos/bzikebi-small.mp4" type="video/mp4" />

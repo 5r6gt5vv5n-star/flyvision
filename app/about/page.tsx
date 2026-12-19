@@ -1,47 +1,30 @@
-"use client";
+
+import { SiteBox, SiteImage, SiteText, SiteValue } from "@/components/VisualContent";
+import Link from "next/link";
+import MediaSlot from "@/components/MediaSlot";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "История проекта",
+  description: "Как появилась идея Flyvision, прошёл первый концерт и сформировался новый выпуск.",
+};
 
 export default function AboutPage() {
   return (
-    <main className="page-2026">
-      <section className="page-hero-2026" style={{ padding: "140px 20px 40px" }}>
-        <h1 className="section-title-bold">О НАС</h1>
+    <main className="page-2026 fv-origins">
+      <section className="page-hero-2026">
+        <h1 className="section-title-bold"><SiteText contentId="visual:text:app_about_page:tj9z5b" fallback={"О НАС"}/></h1>
       </section>
 
       {/* Блок 1 */}
       <section className="page-section">
         <div className="about-block">
           <div className="about-text">
-            <h2 className="about-title">Всё началось с идеи</h2>
-            <p>
-              История Flyvision началась не с большого проекта, не с команды из
-              десятков людей и даже не с готового сценария.
-            </p>
-            <p>Всё началось с одной идеи.</p>
-            <p>
-              В лагере «Огонёк», во время подготовки музыкальной смены,
-              Екатерине Тарасовой пришла мысль создать необычный пародийный
-              концерт. Необычное музыкальное шоу, в котором можно было бы
-              соединить музыку, юмор, танцы, сценические образы и творчество
-              детей.
-            </p>
-            <p>На тот момент это была всего лишь идея.</p>
-            <p>
-              Екатерина предложила Михаилу Бабаеву поработать над ней вместе.
-              И именно тогда началось самое интересное: первоначальная задумка
-              постепенно стала приобретать собственный характер, масштаб и
-              название.
-            </p>
-            <p>Михаил развил идею и сформировал концепцию Flyvision.</p>
-            <p>
-              Название появилось не случайно. Fly — «лететь», от названия
-              вожатского отряда «Лететь», а vision — «видение». В дальнейшем
-              проект получил формат телевизионного музыкального шоу,
-              вдохновлённого атмосферой и масштабом «Евровидения», но со своей
-              собственной концепцией.
-            </p>
-            <p>Так простая идея пародийного концерта начала превращаться в отдельную вселенную.</p>
+            <h2 className="about-title"><SiteText contentId="visual:text:app_about_page:wiwmln" fallback={"Всё началось с идеи"}/></h2>
+            <p><SiteText contentId="visual:text:app_about_page:xcw0v4" fallback={"В лагере «Огонёк» Екатерина Тарасова предложила создать пародийное музыкальное шоу, где соединятся музыка, юмор и танец. Михаил Бабаев развил идею и сформировал концепцию Flyvision."}/></p>
+            <p><SiteText contentId="visual:text:app_about_page:18r182t" fallback={"Fly — от названия вожатского отряда «Лететь», vision — «видение». Так идея концерта выросла в собственный формат музыкального шоу."}/></p>
           </div>
-          <div className="about-image" style={{ backgroundImage: 'url("/images/about-1.jpg")' }} />
+          <SiteBox contentId="visual:image:app_about_page:1dnohjb" as="div" className="about-image" style={{ backgroundImage: 'url("/images/about-1.jpg")' }} />
         </div>
       </section>
 
@@ -49,70 +32,25 @@ export default function AboutPage() {
       <section className="page-section">
         <div className="about-block about-reverse">
           <div className="about-text">
-            <h2 className="about-title">Как появилась первая сцена Flyvision</h2>
-            <p>Полноценная работа над проектом началась в середине апреля 2026 года.</p>
-            <p>
-              Времени было не так много: от начала работы до первого концерта
-              прошло около двух месяцев.
-            </p>
-            <p>
-              За это время идея превратилась в полноценное сценическое шоу.
-              Появились ведущие, музыкальные номера, танцевальные постановки,
-              собственные выступления детей и номера вожатского отряда «Лететь».
-            </p>
-            <p>
-              Первый Flyvision состоялся 16 июня 2026 года в лагере «Компас»,
-              ЦДТ №2.
-            </p>
-            <p>
-              В создании проекта приняли участие около 150 детей. Они не были
-              просто участниками готовой программы — дети сами придумывали
-              свои номера, танцевали и выходили на сцену, становясь частью
-              создания шоу.
-            </p>
-            <p>
-              Важную роль сыграла и команда проекта. Михаил Бабаев выступил
-              генеральным продюсером и автором развития концепции. Екатерина
-              Тарасова и Владимир Геннадьевич Косяков стали соавторами проекта.
-              В постановке принимали участие Татьяна Андреевна Гуркова, Ксения
-              Солдатова и Арина Шарипова.
-            </p>
-            <p>
-              Отдельное место занял вожатский отряд «Лететь». Вожатые не
-              остались за пределами сцены: они придумывали собственные номера
-              и непосредственно участвовали в концерте.
-            </p>
+            <h2 className="about-title"><SiteText contentId="visual:text:app_about_page:1jwdpqo" fallback={"Как появилась первая сцена Flyvision"}/></h2>
+            <p><SiteText contentId="visual:text:app_about_page:kmnxk7" fallback={"Подготовка началась в апреле. Первый концерт прошёл 16 июня 2026 года в лагере «Компас» (ЦДТ №2)."}/></p>
+            <p><SiteText contentId="visual:text:app_about_page:1338e29" fallback={"Вожатые девяти отрядов готовили и исполняли музыкальные номера. Дети стали зрителями первого концерта."}/></p>
+            <p><SiteText contentId="visual:text:app_about_page:1lf17dl" fallback={"Михаил Бабаев стал генеральным продюсером, Екатерина Тарасова и Владимир Геннадьевич Косяков — соавторами. В постановке помогали Татьяна Андреевна Гуркова, Ксения Солдатова и Арина Шарипова."}/></p>
           </div>
-          <div className="about-image" style={{ backgroundImage: 'url("/images/about-2.jpg")' }} />
+          <SiteBox contentId="visual:image:app_about_page:1al0zka" as="div" className="about-image" style={{ backgroundImage: 'url("/images/about-2.jpg")' }} />
         </div>
       </section>
 
+      <section className="fv-origin-team fv-container"><h2><SiteText contentId="visual:text:app_about_page:1az5l53" fallback={"Люди Flyvision"}/></h2><div className="fv-origin-team-grid">{[["Михаил Бабаев","Создатель и генеральный продюсер"],["Екатерина Тарасова","Соавтор"],["Владимир Геннадьевич Косяков","Соавтор"],["Татьяна Андреевна Гуркова","Постановка"],["Ксения Солдатова","Постановка"],["Арина Шарипова","Постановка"]].map(([name,role])=><article key={name}><MediaSlot contentId={"visual:image:about:"+({"Михаил Бабаев":"creator","Екатерина Тарасова":"tarasova","Владимир Геннадьевич Косяков":"kosyakov","Татьяна Андреевна Гуркова":"gurkova","Ксения Солдатова":"soldatova","Арина Шарипова":"sharipova"} as Record<string,string>)[name]} alt={name} ratio="3 / 4"/><h3><SiteValue scope="app_about_page" value={name}/></h3><p><SiteValue scope="app_about_page" value={role}/></p></article>)}</div></section>
       {/* Блок 3 */}
       <section className="page-section">
         <div className="about-block">
           <div className="about-text">
-            <h2 className="about-title">Первый Flyvision</h2>
-            <p>16 июня стало моментом, когда идея впервые стала реальностью.</p>
-            <p>
-              Flyvision оказался не похож на привычный концертный формат
-              лагеря. Это было уже не просто выступление детей перед
-              зрителями, а целое шоу со своей атмосферой, персонажами, номерами
-              и правилами.
-            </p>
-            <p>
-              Проект смог изменить привычное представление о лагерном концерте
-              — сделать его более масштабным, неожиданным и вовлекающим.
-            </p>
-            <p>Но главным показателем успеха стала реакция самих детей.</p>
-            <p>Им понравилось.</p>
-            <p>
-              Настолько, что после первого концерта стало понятно: Flyvision
-              не должен закончиться вместе с финальными аплодисментами.
-            </p>
-            <p>Людям захотелось продолжения.</p>
-            <p>И именно тогда Flyvision начал становиться чем-то большим, чем один концерт.</p>
+            <h2 className="about-title"><SiteText contentId="visual:text:app_about_page:ma8inw" fallback={"Первый Flyvision"}/></h2>
+            <p><SiteText contentId="visual:text:app_about_page:2lkd1k" fallback={"Девять отрядов представили музыкальные номера, вдохновлённые разными странами. В шоу соединились музыка, танцевальные постановки и сценические образы."}/></p>
+            <p><SiteText contentId="visual:text:app_about_page:1ig28s6" fallback={"После премьеры команда решила продолжить проект и готовить новые выпуски."}/></p>
           </div>
-          <div className="about-image" style={{ backgroundImage: 'url("/images/about-5.jpg")' }} />
+          <SiteBox contentId="visual:image:app_about_page:d2oycz" as="div" className="about-image" style={{ backgroundImage: 'url("/images/about-5.jpg")' }} />
         </div>
       </section>
 
@@ -120,19 +58,10 @@ export default function AboutPage() {
       <section className="page-section">
         <div className="about-block about-reverse">
           <div className="about-text">
-            <h2 className="about-title">Вожатский отряд «Лететь»</h2>
-            <p>
-              Отдельное место в истории Flyvision занимает вожатский отряд
-              «Лететь». Именно от его названия появилось слово «Fly» в
-              названии проекта.
-            </p>
-            <p>
-              Вожатые не остались за пределами сцены: они придумывали
-              собственные номера, участвовали в постановках и непосредственно
-              выходили на сцену вместе с детьми.
-            </p>
+            <h2 className="about-title"><SiteText contentId="visual:text:app_about_page:187l2ut" fallback={"Вожатский отряд «Лететь»"}/></h2>
+            <p><SiteText contentId="visual:text:app_about_page:15jq0uk" fallback={"Отряд участвовал в постановке и подготовил собственные номера. Вожатые выступали на сцене для детей."}/></p>
           </div>
-          <div className="about-image" style={{ backgroundImage: 'url("/images/about-4.jpg")' }} />
+          <SiteBox contentId="visual:image:app_about_page:11hcdrc" as="div" className="about-image" style={{ backgroundImage: 'url("/images/about-4.jpg")' }} />
         </div>
       </section>
 
@@ -140,32 +69,11 @@ export default function AboutPage() {
       <section className="page-section">
         <div className="about-block">
           <div className="about-text">
-            <h2 className="about-title">От концерта — к вселенной</h2>
-            <p>Постепенно вокруг первоначальной идеи начали появляться новые истории.</p>
-            <p>Другой частью этой истории стала «Эпоха».</p>
-            <p>
-              «Эпоха» появилась в конце июля 2026 года и была представлена в
-              третьей смене. Этот концерт можно назвать своеобразным приквелом
-              Flyvision.
-            </p>
-            <p>
-              Если Flyvision смотрит на современную музыку и показывает,
-              насколько разной она может быть в разных странах, то «Эпоха»
-              отправляется назад — в путешествие по развитию музыки.
-            </p>
-            <p>
-              Она рассказывает о том, какой музыка была раньше, как менялась
-              с течением времени и как постепенно пришла к тому, что мы слышим
-              сегодня.
-            </p>
-            <p>Получается своеобразный диалог двух проектов:</p>
-            <p>
-              <strong>«Эпоха»</strong> — откуда пришла музыка.
-              <br />
-              <strong>Flyvision</strong> — какой она стала.
-            </p>
+            <h2 className="about-title"><SiteText contentId="visual:text:app_about_page:1y80wts" fallback={"От концерта — к вселенной"}/></h2>
+            <p><SiteText contentId="visual:text:app_about_page:r0fl38" fallback={"В конце июля 2026 года на третьей смене появилась «Эпоха» — музыкальное путешествие по истории музыки и предыстория Flyvision."}/></p>
+            <p><SiteText contentId="visual:text:app_about_page:1h08iln" fallback={"«Эпоха» рассказывает, откуда пришла музыка; Flyvision — какой она стала."}/></p>
           </div>
-          <div className="about-image" style={{ backgroundImage: 'url("/images/about-3.jpg")' }} />
+          <SiteBox contentId="visual:image:app_about_page:zao63h" as="div" className="about-image" style={{ backgroundImage: 'url("/images/about-3.jpg")' }} />
         </div>
       </section>
 
@@ -173,37 +81,14 @@ export default function AboutPage() {
       <section className="page-section" style={{ paddingBottom: "120px" }}>
         <div className="about-block about-reverse">
           <div className="about-text">
-            <h2 className="about-title">И это только начало</h2>
-            <p>Сегодня Flyvision — это не история одного концерта.</p>
-            <p>
-              Это проект, который продолжает расти, меняться и собирать вокруг
-              себя новых людей.
-            </p>
-            <p>
-              Его особенность в том, что изначально над идеей работало совсем
-              небольшое количество людей. Но постепенно в неё начали входить
-              дети, вожатые, постановщики, авторы и целые команды.
-            </p>
-            <p>Каждый новый участник добавляет в эту историю что-то своё.</p>
-            <p>И именно поэтому Flyvision хочется не просто посмотреть.</p>
-            <p>
-              <strong>В него хочется погрузиться.</strong>
-            </p>
-            <p>
-              Узнать, что будет дальше. Увидеть следующую сцену, следующий
-              концерт, следующую страну, следующую историю.
-            </p>
-            <p>
-              Потому что Flyvision — это большая вселенная, которая началась
-              с маленькой идеи.
-            </p>
-            <p>
-              <strong>И эта идея всё ещё продолжает лететь.</strong>
-            </p>
+            <h2 className="about-title"><SiteText contentId="visual:text:app_about_page:sx3es0" fallback={"И это только начало"}/></h2>
+            <p><SiteText contentId="visual:text:app_about_page:1qbf0ov" fallback={"Flyvision продолжает расти: каждый новый выпуск открывает сцену для новых участников и музыкальных историй."}/></p>
+            <p><SiteText contentId="visual:text:app_about_page:12a18lx" fallback={"Следующий выпуск получит творческую айдентику Flyvision China · Пекин 2027. Это тема оформления, а не место проведения концерта."}/></p>
           </div>
-          <div className="about-image" style={{ backgroundImage: 'url("/images/about-7.jpg")' }} />
+          <SiteBox contentId="visual:image:app_about_page:1azwobt" as="div" className="about-image" style={{ backgroundImage: 'url("/images/about-7.jpg")' }} />
         </div>
       </section>
+      <section className="fv-origin-end fv-container"><SiteImage contentId="visual:image:app_about_page:d232e7" src="/images/flyvision-header-logo.png" alt="Flyvision"/><Link className="fv-button" href="/history-concerts"><SiteText contentId="visual:text:app_about_page:1ku962v" fallback={"История конкурсов ↗"}/></Link></section>
     </main>
   );
 }

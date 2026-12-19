@@ -1,0 +1,68 @@
+import "server-only";
+import {prisma} from "@/lib/prisma";
+import {assetVariable,pageAppearance,pageAppearanceId,pageBackgroundId,fieldColorId,visualPage,type VisualContent,type VisualField} from "./visual-content";
+import {layoutPrefix,isPublicLayoutPage,parseLayout} from "./visual-layout";
+import fields from "./visual-catalog.json";
+import {getVisualRecords} from "./visual-records";
+
+const editableHeroFields:VisualField[]=[
+ {id:"visual:text:home.hero.title",kind:"text",page:"/",label:"Главный экран · заголовок",initial:"У Китая есть новая песня для Flyvision",english:"China has a new song for Flyvision"},
+ {id:"visual:text:home.hero.subtitle",kind:"text",page:"/",label:"Главный экран · описание",initial:"Добро пожаловать в Азию",english:"Welcome to Asia"},
+ {id:"visual:image:home.hero.image",kind:"background",page:"/",label:"Главный экран · фотография",initial:"/images/hero-bg-beijing.jpg"},
+ {id:"visual:image:home.hero.logo",kind:"image",page:"/",label:"Главный экран · логотип",initial:"/images/china-2027-logo.png"},
+ {id:"visual:text:concert.2026.title",kind:"text",page:"/flyvision-2026",label:"Первый экран · заголовок",initial:"ПЕРВЫЙ КОНЦЕРТ"},
+ {id:"visual:text:concert.2026.date",kind:"text",page:"/flyvision-2026",label:"Первый экран · дата и место",initial:"16 ИЮНЯ 2026 · УЛЬЯНОВСК · «КОМПАС»"},
+ {id:"visual:text:concert.2026.button",kind:"text",page:"/flyvision-2026",label:"Первый экран · кнопка",initial:"ОТКРЫТЬ КАРТУ"},
+ {id:"visual:image:concert.2026.image",kind:"background",page:"/flyvision-2026",label:"Первый экран · фотография",initial:"/images/flyvision-bg-purple.jpg"},
+];
+const settingAliases=new Map(editableHeroFields.flatMap(field=>{
+ const key=field.id.split(":").at(-1)!;
+ return field.kind==="text"?[[field.id,key],[field.id+":en",key+".en"]] as const:[[field.id,key]] as const;
+}));
+export const visualStorageKey=(id:string)=>settingAliases.get(id)??id;
+const catalog=[...(fields as VisualField[]),...editableHeroFields];
+export const visualPages=[...new Set(catalog.flatMap(field=>[field.page,...(field.pages??[])]))].filter(page=>page.startsWith("/"));
+const makeAppearanceFields=(page:string):VisualField[]=>[
+  ...pageAppearance.map(item=>({id:pageAppearanceId(page,item.key),kind:"color" as const,page,label:item.label,initial:(page.startsWith("/china-2027")||page.startsWith("/editions/china-2027"))?({background:"#201013",text:"#fff3ef",accent:"#ffd661",glass:"#909198"}[item.key]):(page.startsWith("/flyvision-2026")||page.startsWith("/editions/flyvision-2026"))?({background:"#191c37",text:"#f7f5fa",accent:"#bbc8ff",glass:"#909198"}[item.key]):item.initial})),
+  {id:pageBackgroundId(page),kind:"background" as const,page,label:"Фотография общего фона страницы",initial:""},
+];
+const appearanceFields=visualPages.flatMap(makeAppearanceFields);
+const elementColors:VisualField[]=catalog.filter(field=>field.kind==="text"||field.kind==="background"&&!field.id.startsWith("visual:image:asset:")).map(field=>({id:fieldColorId(field.id),kind:"color",page:field.page,pages:field.pages,label:`Цвет · ${field.label}`,initial:field.kind==="text"?"#f7f5fa":"#17121d"}));
+const sharedColors:VisualField[]=[
+ {id:pageAppearanceId("@header","glass"),kind:"color",page:"@header",label:"Цвет стекла Header",initial:"#909198"},
+ {id:pageAppearanceId("@footer","background"),kind:"color",page:"@footer",label:"Фон футера",initial:"#101010"},
+ {id:pageAppearanceId("@footer","text"),kind:"color",page:"@footer",label:"Текст футера",initial:"#f7f5fa"},
+];
+export const visualFields=[...catalog,...appearanceFields,...elementColors,...sharedColors];
+export const visualFieldById=new Map(visualFields.map(item=>[item.id,item]));
+function isPageAppearance(id:string){
+  const match= /^visual:color:(\/[^:]*):(background|text|accent|glass)$/.exec(id)??/^visual:image:page:(\/[^:]*)$/.exec(id);
+  if(!match||!/^\/[A-Za-z0-9_./%\-]*$/.test(match[1]))return false;
+  return visualPages.includes(visualPage(match[1],visualPages));
+}
+export async function getVisualEditorFields(){
+  const records=await getVisualRecords();
+  const pages=[...new Set(records.fields.flatMap(field=>[field.page,...(field.pages??[])]))].filter(page=>!visualPages.includes(page));
+  return {fields:[...visualFields,...records.fields,...pages.flatMap(makeAppearanceFields)],recordValues:records.values};
+}
+
+export async function getVisualContent():Promise<VisualContent>{
+  if(!process.env.DATABASE_URL)return {};
+  try{
+    const rows=await prisma.siteSetting.findMany({where:{OR:[{key:{startsWith:"visual:"}},{key:{in:[...settingAliases.values()]}}]},select:{key:true,value:true}});
+    const aliasesByStorage=new Map([...settingAliases].map(([id,key])=>[key,id]));
+    const values:VisualContent={};
+    for(const row of rows){const id=aliasesByStorage.get(row.key)??row.key;if(typeof row.value==="string"&&(visualFieldById.has(id)||isPageAppearance(id)||id.startsWith(layoutPrefix)&&isPublicLayoutPage(id.slice(layoutPrefix.length))&&parseLayout(row.value)!==null||id.endsWith(":en")&&visualFieldById.has(id.slice(0,-3))))values[id]=row.value;}
+    return values;
+  }catch{return {};}
+}
+
+export function visualCssVariables(content:VisualContent){
+  const variables:Record<string,string>={};
+  for(const field of visualFields){
+    if(!field.id.startsWith("visual:image:asset:"))continue;
+    const value=content[field.id];
+    if(value!==undefined)variables[assetVariable(field.initial)]=value?`url("${value.replaceAll('"','%22')}")`:"none";
+  }
+  return variables;
+}

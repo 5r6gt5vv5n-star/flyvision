@@ -1,6 +1,13 @@
-"use client";
 
+import { SiteText } from "@/components/VisualContent";
+import MediaSlot from "@/components/MediaSlot";
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Akylas · Ferto",
+  description: "Пародийный музыкальный номер первого концерта Flyvision.",
+};
 
 export default function AkylasPage() {
   return (
@@ -9,35 +16,24 @@ export default function AkylasPage() {
         <div className="artist-layout">
           {/* Фото артиста слева — вертикально */}
           <div className="artist-photo-side">
-            <div
-              className="artist-photo"
-              style={{ backgroundImage: 'url("/images/guest-greece-card.jpg")' }}
-            />
+            <MediaSlot contentId="visual:image:app_flyvision-2026_akylas-ferto_page:qsinap" src="/images/guest-greece-card.jpg" ratio="3 / 4" className="artist-photo"/>
           </div>
 
           {/* Текст справа — в стеклянной карточке */}
           <div className="artist-text-side">
-            <span className="artist-country">ГРЕЦИЯ</span>
-            <h1 className="artist-name">AKYLAS — FERTO</h1>
+            <span className="artist-country"><SiteText contentId="visual:text:app_flyvision-2026_akylas-ferto_page:wuxhsa" fallback={"ГРЕЦИЯ"}/></span>
+            <h1 className="artist-name"><SiteText contentId="visual:text:app_flyvision-2026_akylas-ferto_page:1pq7o4i" fallback={"AKYLAS — FERTO"}/></h1>
 
             <div className="artist-description">
-              <p>
-                Греция представила на концерте Flyvision номер «Ferto» в исполнении
-                артиста Akylas. Выступление стало ярким представлением
-                греческого музыкального колорита, объединив характер артиста,
-                необычное звучание и атмосферу современной Греции.
-              </p>
-              <p>
-                Номер сразу привлёк внимание зрителей своей энергетикой и стал
-                одним из запоминающихся международных выступлений вечера.
-              </p>
+              <p><SiteText contentId="visual:text:app_flyvision-2026_akylas-ferto_page:vmt13k" fallback={"В программе первого Flyvision прозвучал пародийный номер «Ferto», вдохновлённый образом и музыкой Akylas. Его исполнили участники проекта; сам артист на концерте не выступал."}/></p>
+              <p><SiteText contentId="visual:text:app_flyvision-2026_akylas-ferto_page:1t888vo" fallback={"На этой странице собраны материалы номера из архива выпуска."}/></p>
             </div>
           </div>
         </div>
       </section>
 
       <section className="page-section" style={{ paddingBottom: "120px" }}>
-        <h3 className="section-title-bold">ВЫСТУПЛЕНИЕ</h3>
+        <h3 className="section-title-bold"><SiteText contentId="visual:text:app_flyvision-2026_akylas-ferto_page:1f1dy0n" fallback={"ВЫСТУПЛЕНИЕ"}/></h3>
         <div className="video-wrapper">
           <video controls className="video-player">
             <source src="/videos/akylas-small.mp4" type="video/mp4" />

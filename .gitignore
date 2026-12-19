@@ -25,3 +25,14 @@ pnpm-debug.log*
 
 # Большие видео храним отдельно от GitHub
 /public/videos/*.mp4
+
+.flyvision-db/
+.local-admin-password
+
+.flyvision-private/
+
+.flyvision-media/
+.flyvision-backups/
+.local-backstage-passwords.txt
+
+Flyvision-access-private.txt

@@ -1,0 +1,127 @@
+import { z } from "zod";
+
+export const SHOW_PLAN_KEY = "private:china-2027:show-plan";
+const seconds = z.number().int().min(0).max(86400);
+const id = z.string().regex(/^[a-z0-9-]+$/).max(80);
+const name = z.string().trim().min(1).max(120);
+const settingsSchema = z.object({
+  start: seconds.max(86399), targetEnd: seconds.max(86399),
+  delay: seconds.max(900), opening: seconds.min(120).max(360),
+  gagaInterview: seconds.min(60).max(300), officialOpening: seconds.min(120).max(300),
+  introduction: seconds.min(30).max(240), audienceInterview: seconds.min(120).max(480),
+  voting: seconds.min(180).max(600), results: seconds.min(60).max(300),
+  closing: seconds.min(60).max(300), minimumChange: seconds.min(180).max(900),
+  audienceAfter: id,
+});
+const artistSchema = z.object({ id, name, minimumChange: seconds.min(180).max(900).nullable(), preparation: seconds.max(900) });
+const performanceSchema = z.object({
+  id, country: name, flag: z.string().max(12), title: name, guest: z.boolean(),
+  duration: seconds.min(90).max(420), castComplete: z.boolean(), unknownRoles: z.string().max(500),
+  roles: z.array(z.object({ artistId: id, role: name })).max(50),
+});
+const cueCommandsSchema = z.object({ light: z.string().max(500), audio: z.string().max(500), screen: z.string().max(500), trigger: z.enum(["auto","manual"]), color: z.string().regex(/^#[0-9a-f]{6}$/i) });
+export const showPlanSchema = z.object({
+  revision: z.number().int().nonnegative(),
+  settings: settingsSchema,
+  artists: z.array(artistSchema).min(1).max(80),
+  performances: z.array(performanceSchema).length(9),
+  overrides: z.record(id, seconds.min(30).max(240)),
+  commands: z.record(id, cueCommandsSchema),
+}).superRefine((plan, ctx) => {
+  const fail = (message: string) => ctx.addIssue({ code: "custom", message });
+  const artistIds = new Set(plan.artists.map(artist => artist.id));
+  const performanceIds = new Set(plan.performances.map(performance => performance.id));
+  if (artistIds.size !== plan.artists.length || performanceIds.size !== 9) fail("Повторяющиеся идентификаторы.");
+  if (plan.performances[0]?.id !== "gaga" || !plan.performances[0]?.guest) fail("Lady Gaga должна оставаться первой и гостем.");
+  if (plan.performances.filter(p => p.guest).length !== 2) fail("Необходимо два гостевых номера.");
+  if (!plan.performances.some(p => p.id === "ariana" && p.guest)) fail("Ariana Grande — гостевой номер.");
+  if (!performanceIds.has(plan.settings.audienceAfter) || plan.settings.audienceAfter === "gaga") fail("Выберите номер для интервью в зале.");
+  for (const p of plan.performances) {
+    if (new Set(p.roles.map(r => r.artistId)).size !== p.roles.length || p.roles.some(r => !artistIds.has(r.artistId))) fail("Проверьте состав номера " + p.title);
+    if (!p.castComplete && !p.unknownRoles.trim()) fail("Укажите неизвестные роли: " + p.title);
+  }
+  if (plan.settings.targetEnd <= plan.settings.start) fail("Конец слота должен быть позже начала.");
+});
+export type ShowPlan = z.infer<typeof showPlanSchema>;
+export type Performance = ShowPlan["performances"][number];
+export type Commands = z.infer<typeof cueCommandsSchema>;
+export type CueKind = "opening" | "performance" | "host" | "interview" | "voting" | "results" | "closing";
+export type Cue = Commands & { id: string; title: string; kind: CueKind; duration: number; start: number; end: number; number: number; performance?: Performance };
+
+const role = (artistId: string, role = "Артист") => ({ artistId, role });
+export function initialShowPlan(): ShowPlan {
+  return {
+    revision: 0,
+    settings: { start: 48600, targetEnd: 52200, delay: 0, opening: 180, gagaInterview: 120, officialOpening: 180, introduction: 90, audienceInterview: 240, voting: 300, results: 120, closing: 120, minimumChange: 420, audienceAfter: "spain" },
+    artists: [["arina","Арина"],["yana","Яна"],["polina","Полина"],["madina","Мадина"],["juliana","Юлиана"],["daryana","Дарьяна"],["ksusha","Ксюша"],["alya","Аля"],["tanya","Таня"],["angelina","Ангелина"],["dima","Дима"]].map(([id,name]) => ({id,name,minimumChange:null,preparation:0})),
+    performances: [
+      {id:"gaga",country:"США",flag:"🇺🇸",title:"Lady Gaga — Poker Face",guest:true,duration:240,castComplete:true,unknownRoles:"",roles:[role("arina","Главная"),role("yana"),role("polina")]},
+      {id:"france",country:"Франция",flag:"🇫🇷",title:"La Seine",guest:false,duration:180,castComplete:true,unknownRoles:"",roles:[role("alya"),role("tanya"),role("angelina"),role("juliana"),role("daryana")]},
+      {id:"georgia",country:"Грузия",flag:"🇬🇪",title:"Bzikebi — Zabuzei",guest:false,duration:270,castComplete:false,unknownRoles:"Два основных артиста, два чёрных ниндзя — TBD",roles:[role("ksusha")]},
+      {id:"spain",country:"Испания",flag:"🇪🇸",title:"Supercreativa",guest:false,duration:240,castComplete:true,unknownRoles:"",roles:[role("tanya","Главная"),role("alya"),role("dima")]},
+      {id:"britney",country:"США",flag:"🇺🇸",title:"Britney Spears — Oops!",guest:false,duration:210,castComplete:true,unknownRoles:"",roles:[role("madina","Главная"),role("juliana"),role("daryana")]},
+      {id:"china",country:"Китай",flag:"🇨🇳",title:"LeXie — GANMA",guest:false,duration:180,castComplete:true,unknownRoles:"",roles:[role("ksusha","Главная"),role("yana")]},
+      {id:"ariana",country:"США",flag:"🇺🇸",title:"Ariana Grande — 7 Rings",guest:true,duration:180,castComplete:true,unknownRoles:"",roles:[role("alya","Главная"),role("tanya"),role("angelina")]},
+      {id:"belarus",country:"Беларусь",flag:"🇧🇾",title:"Завируха",guest:false,duration:180,castComplete:false,unknownRoles:"Состав TBD",roles:[]},
+      {id:"russia",country:"Россия",flag:"🇷🇺",title:"Лететь",guest:false,duration:180,castComplete:false,unknownRoles:"Вожатский отряд — состав TBD",roles:[]},
+    ],
+    overrides: {}, commands: {},
+  };
+}
+const performanceLights: Record<string, [string,string]> = {
+  gaga:["Синий, фиолетовый","#7950e8"],france:["Голубой, белый","#72bde8"],georgia:["Жёлтый, янтарный","#e5b337"],
+  spain:["Красный, оранжевый","#e65e34"],britney:["Красный, холодный белый","#ef5350"],china:["Красный, холодный белый","#ef4444"],
+  ariana:["Розовый, фиолетовый","#d06bd1"],belarus:["Белый, зелёный (предложение)","#76c68d"],russia:["Синий, голубой","#4a90e2"],
+};
+export function buildSchedule(plan: ShowPlan): Cue[] {
+  const s = plan.settings;
+  const cues: Cue[] = [];
+  let cursor = s.start + s.delay;
+  const add = (id: string, title: string, kind: CueKind, duration: number, commands: Commands, performance?: Performance) => {
+    cues.push({id,title,kind,duration,start:cursor,end:cursor+duration,number:cues.length+1,performance,...(plan.commands[id] ?? commands)});
+    cursor += duration;
+  };
+  const host: Commands = {light:"Свет лиц, приглушённый задний",audio:"Микрофоны ведущих",screen:"Фирменная графика",trigger:"manual",color:"#c8bfaa"};
+  add("opening","Blackout сцены, музыка и видеозаставка","opening",s.opening-30,{light:"Blackout сценических приборов",audio:"Музыка",screen:"Видеозаставка",trigger:"auto",color:"#222222"});
+  add("countdown","Отсчёт","opening",30,{light:"Blackout, безопасные акценты",audio:"Звуковой эффект",screen:"Красный фон, чёрные цифры 30–0",trigger:"auto",color:"#ab2020"});
+  for (const [index,p] of plan.performances.entries()) {
+    if (index > 1) add("intro-"+p.id,"Подводка ведущих","host",plan.overrides["intro-"+p.id] ?? s.introduction,host);
+    const [light,color] = performanceLights[p.id] ?? ["Уточнить","#777777"];
+    add("act-"+p.id,p.title,"performance",p.duration,{light,color,audio:"Фонограмма",screen:"Графика номера",trigger:index===0?"auto":"manual"},p);
+    if (index===0) {
+      add("gaga-interview","Интервью с Lady Gaga","interview",s.gagaInterview,host);
+      add("official-opening","Официальное открытие ведущими","host",s.officialOpening,host);
+    }
+    if (p.id===s.audienceAfter) add("audience","Интервью в зрительном зале","interview",s.audienceInterview,{light:"Приглушить сцену, включить свет зала",audio:"Микрофон корреспондента",screen:"Фирменная графика",trigger:"manual",color:"#b9c9b0"});
+  }
+  add("voting","Голосование, QR-код","voting",s.voting,{...host,audio:"Фоновая музыка",screen:"QR-код"});
+  add("results","Результаты и победитель","results",s.results,{...host,screen:"Результаты"});
+  add("closing","Празднование и закрытие","closing",s.closing,{...host,light:"Праздничный свет",audio:"Музыка победителя — уточнить"});
+  return cues;
+}
+export function artistIntervals(plan: ShowPlan, schedule = buildSchedule(plan)) {
+  return plan.artists.map(artist => {
+    const acts = schedule.filter(cue => cue.performance?.roles.some(r => r.artistId === artist.id));
+    const intervals = schedule.filter(cue => acts.includes(cue) || (cue.id==="gaga-interview" && plan.performances[0].roles.some(r=>r.artistId===artist.id&&r.role==="Главная")));
+    return { artist, acts, intervals, total: intervals.reduce((sum,cue)=>sum+cue.duration,0), changes: acts.slice(1).map((next,index) => {
+      const previous = acts[index];
+      const available = next.start-previous.end;
+      const required = (artist.minimumChange ?? plan.settings.minimumChange) + artist.preparation;
+      return {artist,previous,next,available,required,conflict:available<required};
+    }) };
+  }).sort((a,b)=>b.total-a.total);
+}
+export function getShowSummary(plan: ShowPlan) {
+  const schedule = buildSchedule(plan);
+  const artists = artistIntervals(plan,schedule);
+  const changes = artists.flatMap(item=>item.changes).sort((a,b)=>a.available-b.available);
+  const start = schedule[0].start, end = schedule[schedule.length-1].end;
+  return {schedule,artists,changes,start,end,duration:end-start,music:plan.performances.reduce((sum,p)=>sum+p.duration,0),overrun:end-plan.settings.targetEnd,conflicts:changes.filter(c=>c.conflict).length,minimum:changes[0]?.available ?? null};
+}
+export function durationLabel(value: number) {
+  const absolute = Math.abs(value);
+  return (value<0?"−":"")+Math.floor(absolute/60)+":"+String(absolute%60).padStart(2,"0");
+}
+export function clockLabel(value: number) {
+  return [Math.floor(value/3600)%24,Math.floor(value/60)%60,value%60].map(n=>String(n).padStart(2,"0")).join(":");
+}

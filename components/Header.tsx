@@ -1,130 +1,56 @@
 "use client";
+import { SiteImage, SiteText } from "@/components/VisualContent";
+
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useTranslate } from "./LocaleProvider";
+import { usePathname } from "next/navigation";
+import { useEffect, useState, useRef } from "react";
+
+type Menu = "contests" | "learn" | null;
 
 export default function Header() {
-  const [menuPekin, setMenuPekin] = useState(false);
-  const [menuLearn, setMenuLearn] = useState(false);
-  const [user, setUser] = useState<string | null>(null);
-
-  const closeAll = () => {
-    setMenuPekin(false);
-    setMenuLearn(false);
-  };
-
-  const isOpen = menuPekin || menuLearn;
-
+  const pathname = usePathname();
+  const t=useTranslate();
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [menuHeight, setMenuHeight] = useState(0);
+  const [shownMenu, setShownMenu] = useState<Menu>("contests");
+  const [menu, setMenu] = useState<Menu>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const china = (pathname.startsWith("/china-2027")||pathname.startsWith("/editions/china-2027")) || ["/venue", "/tickets", "/news/beijing"].includes(pathname);
+  const archive = (pathname.startsWith("/flyvision-2026")||pathname.startsWith("/editions/flyvision-2026"));
+  useEffect(() => { setMenu(null); }, [pathname]);
+  useEffect(() => { if (menu) setShownMenu(menu); }, [menu]);
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem("flyvision_user");
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed?.name) setUser(parsed.name);
-      }
-    } catch {
-      // ignore
-    }
+    const el = contentRef.current;
+    if (!el) return;
+    const measure = () => setMenuHeight(menu ? el.scrollHeight : 0);
+    const observer = new ResizeObserver(measure);
+    observer.observe(el); measure();
+    return () => observer.disconnect();
+  }, [menu, shownMenu]);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 32);
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setMenu(null); };
+    onScroll(); window.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("keydown", onKey);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("keydown", onKey); };
   }, []);
-
-  return (
-    <>
-      {isOpen && <div className="menu-backdrop" onClick={closeAll} />}
-
-      <header className={`glass-bar header-bar ${isOpen ? "open" : ""}`}>
-        <div className="glass-bar-top">
-          <div className="bar-left">
-            <Link href="/" className="heart-btn" aria-label="На главную">
-              <img src="/images/heart-logo.png" alt="Flyvision" />
-            </Link>
-
-            <div className="header-logo-link" aria-label="Flyvision Song Contest">
-              <img
-                src="/images/header-logo.png"
-                alt="Flyvision"
-                className="header-logo-img"
-              />
-            </div>
-
-            <span className="header-divider" aria-hidden="true" />
-
-            <button
-              className="nav-btn"
-              onClick={() => {
-                setMenuPekin(!menuPekin);
-                setMenuLearn(false);
-              }}
-              aria-expanded={menuPekin}
-            >
-              Пекин 2027{" "}
-              <span className={`arrow ${menuPekin ? "up" : ""}`}>⌄</span>
-            </button>
-
-            <button
-              className="nav-btn"
-              onClick={() => {
-                setMenuLearn(!menuLearn);
-                setMenuPekin(false);
-              }}
-              aria-expanded={menuLearn}
-            >
-              Узнать{" "}
-              <span className={`arrow ${menuLearn ? "up" : ""}`}>⌄</span>
-            </button>
-          </div>
-
-          <div className="bar-right-custom">
-            <Link
-              href={user ? "/account" : "/login"}
-              className="auth-icon"
-              aria-label="Аккаунт"
-            >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <circle cx="12" cy="8" r="4" />
-                <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
-              </svg>
-            </Link>
-
-            {user && (
-              <Link href="/account" className="auth-name-btn">
-                {user}
-              </Link>
-            )}
-          </div>
-        </div>
-
-        <div className={`glass-content pekin-content ${menuPekin ? "show" : ""}`}>
-          <div className="glass-column">
-            <span className="col-head">ПЕКИН 2027</span>
-            <Link href="/news">Новости</Link>
-            <Link href="/participants">Участники</Link>
-            <Link href="/calendar">Календарь</Link>
-            <Link href="/venue">Место проведения</Link>
-          </div>
-          <div className="glass-column">
-            <span className="col-head">ПРИНЯТЬ УЧАСТИЕ</span>
-            <Link href="/vote">Смотреть и голосовать</Link>
-            <Link href="/tickets">Билеты</Link>
-          </div>
-        </div>
-
-        <div className={`glass-content learn-content ${menuLearn ? "show" : ""}`}>
-          <div className="glass-column">
-            <span className="col-head">ИСТОРИЯ</span>
-            <Link href="/history-concerts">История концертов</Link>
-            <Link href="/about">История создания</Link>
-          </div>
-        </div>
-      </header>
-    </>
-  );
+  if (pathname.startsWith("/admin") || pathname.startsWith("/backstage")) return null;
+  return <>
+    {menu && <button className="fv-menu-backdrop" type="button" aria-label={t("Закрыть меню","Close menu")} onClick={() => setMenu(null)} />}
+    <header className={`fv-header ${china ? "fv-header--china" : archive ? "fv-header--archive" : "fv-header--base"} ${scrolled ? "fv-header--compact" : ""} ${menu ? "fv-header--open" : ""}`}>
+      <div className="fv-header-inner">
+        <Link href="/" className={`fv-header-logo${!china&&!archive?" fv-header-logo--base":""}`} aria-label="Flyvision — главная"><SiteImage contentId={china?"visual:image:header:china":archive?"visual:image:header:archive":"visual:image:header:base"} src={china?"/images/china-2027-logo.png":archive?"/images/flyvision-2026-logo.png":"/images/flyvision-logo.png"} alt={china?"Flyvision Beijing 2027":archive?"Flyvision Ulyanovsk 2026":"Flyvision Song Contest"}/></Link>
+        <span className="fv-header-divider" aria-hidden="true" />
+        <nav className="fv-desktop-nav" aria-label={t("Основная навигация","Main navigation")}><button type="button" aria-expanded={menu === "contests"} aria-controls="fv-expanded-menu" onClick={() => setMenu(menu === "contests" ? null : "contests")}><SiteText contentId="visual:text:components_Header:2h1gjv" fallback={t("Конкурсы","Contests")}/> <svg className="fv-nav-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"/></svg></button><button type="button" aria-expanded={menu === "learn"} aria-controls="fv-expanded-menu" onClick={() => setMenu(menu === "learn" ? null : "learn")}><SiteText contentId="visual:text:components_Header:1wd3by" fallback={t("Узнать","Discover")}/> <svg className="fv-nav-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"/></svg></button></nav>
+        <Link href="/search" className="fv-search-icon" aria-label={t("Поиск","Search")}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5" strokeLinecap="round"/></svg></Link>
+        <button className="fv-menu-toggle" type="button" aria-label={menu ? t("Закрыть меню","Close menu") : t("Открыть меню","Open menu")} aria-expanded={!!menu} aria-controls="fv-expanded-menu" onClick={() => setMenu(menu ? null : "contests")}><span /><span /><span /></button>
+      </div>
+      <div id="fv-expanded-menu" className="fv-menu-expansion" style={{height: menuHeight}} inert={!menu} aria-hidden={!menu}><div ref={contentRef}>
+      <div className="fv-mobile-menu-tabs"><button type="button" aria-pressed={menu === "contests"} onClick={()=>setMenu("contests")}><SiteText contentId="visual:text:components_Header:271uuw" fallback={t("Конкурсы","Contests")}/></button><button type="button" aria-pressed={menu === "learn"} onClick={()=>setMenu("learn")}><SiteText contentId="visual:text:components_Header:26cp0x" fallback={t("Узнать","Discover")}/></button></div>
+      {shownMenu === "contests" && <nav id="fv-contests-menu" className="fv-mega" aria-label="Конкурсы"><div><h2><SiteText contentId="visual:text:components_Header:1we7wkn" fallback={"Flyvision China · 2027"}/></h2><Link href="/china-2027"><SiteText contentId="visual:text:components_Header:98rpin" fallback={t("О конкурсе","About the contest")}/></Link><Link href="/china-2027/participants"><SiteText contentId="visual:text:components_Header:1kzgjr" fallback={t("Участники","Participants")}/></Link><Link href="/china-2027/calendar"><SiteText contentId="visual:text:components_Header:aa11t4" fallback={t("Календарь","Calendar")}/></Link><Link href="/venue"><SiteText contentId="visual:text:components_Header:15dx8uw" fallback={t("Место проведения","Venue")}/></Link><Link href="/tickets"><SiteText contentId="visual:text:components_Header:1ih9tol" fallback={t("Билеты","Tickets")}/></Link></div><div><h2><SiteText contentId="visual:text:components_Header:qctzyt" fallback={t("История","History")}/></h2><Link href="/flyvision-2026"><SiteText contentId="visual:text:components_Header:1wvdvo6" fallback={t("Ульяновск 2026","Ulyanovsk 2026")}/></Link><Link href="/editions"><SiteText contentId="visual:text:components_Header:407xyv" fallback={t("Все конкурсы","All contests")}/></Link><Link href="/history-concerts"><SiteText contentId="visual:text:components_Header:1180ktp" fallback={t("История концертов","Contest history")}/></Link><Link href="/journey"><SiteText contentId="visual:text:components_Header:1aoo1ao" fallback={t("Путешествие Flyvision","Flyvision Journey")}/></Link></div></nav>}
+      {shownMenu === "learn" && <nav id="fv-learn-menu" className="fv-mega" aria-label="Узнать"><div><h2><SiteText contentId="visual:text:components_Header:1ndumy0" fallback={"Flyvision"}/></h2><Link href="/about"><SiteText contentId="visual:text:components_Header:1adk8cv" fallback={t("О нас и история создания","About us and our story")}/></Link><Link href="/contact"><SiteText contentId="visual:text:components_Header:a1rwpt" fallback={t("Контакты","Contact")}/></Link></div><div><h2><SiteText contentId="visual:text:components_Header:13eglek" fallback={t("Новости и медиа","News and media")}/></h2><Link href="/news"><SiteText contentId="visual:text:components_Header:1h62df5" fallback={t("Новости","News")}/></Link><Link href="/media"><SiteText contentId="visual:text:components_Header:1s5sk53" fallback={t("Фотографии и видео","Photos and video")}/></Link><Link href="/search"><SiteText contentId="visual:text:components_Header:xy52mp" fallback={t("Поиск по сайту","Search")}/></Link></div></nav>}
+      </div></div>
+    </header>
+  </>;
 }

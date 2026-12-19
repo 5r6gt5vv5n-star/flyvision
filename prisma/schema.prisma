@@ -27,6 +27,14 @@ model Event {
   id String @id @default(cuid())
   slug String @unique
   year Int
+  published Boolean @default(true)
+  deletedAt DateTime?
+  conceptCity String?
+  conceptCountry String?
+  latitude Float?
+  longitude Float?
+  logoUrl String?
+  heroUrl String?
   city String
   country String
   localName String?
@@ -59,6 +67,7 @@ model Participant {
   socials Json?
   visible Boolean @default(true)
   featured Boolean @default(false)
+  deletedAt DateTime?
   votes Vote[]
 }
 model Voting {
@@ -103,6 +112,11 @@ model News {
   eventId String?
   event Event? @relation(fields: [eventId], references: [id])
   slug String @unique
+  category String?
+  href String?
+  size String @default("small")
+  accent String @default("purple")
+  sortOrder Int @default(0)
   titleI18n Json
   excerptI18n Json?
   bodyI18n Json?
@@ -112,6 +126,7 @@ model News {
   seo Json?
   published Boolean @default(false)
   publishedAt DateTime?
+  deletedAt DateTime?
 }
 model Album {
   id String @id @default(cuid())
@@ -119,6 +134,7 @@ model Album {
   event Event? @relation(fields: [eventId], references: [id])
   titleI18n Json
   published Boolean @default(false)
+  deletedAt DateTime?
   photos Photo[]
 }
 model Photo {
@@ -137,6 +153,7 @@ model Video {
   posterUrl String?
   titleI18n Json?
   published Boolean @default(true)
+  deletedAt DateTime?
 }
 model Winner {
   id String @id @default(cuid())
@@ -152,6 +169,30 @@ model AdminUser {
   email String @unique
   passwordHash String
   role Role @default(ADMIN)
+  failedLoginCount Int @default(0)
+  lockedUntil DateTime?
+}
+model ContactMessage {
+  id String @id @default(cuid())
+  name String
+  email String
+  subject String?
+  message String
+  read Boolean @default(false)
+  createdAt DateTime @default(now())
+  @@index([createdAt])
+  @@index([read, createdAt])
+}
+model AdminAuditLog {
+  id String @id @default(cuid())
+  actorEmail String
+  action String
+  entity String
+  entityId String?
+  details Json?
+  createdAt DateTime @default(now())
+  @@index([createdAt])
+  @@index([entity, entityId])
 }
 model SiteSetting {
   key String @id
@@ -167,4 +208,100 @@ model Backup {
   createdAt DateTime @default(now())
   fileUrl String?
   sizeBytes Int?
+}
+
+model BackstageSlot {
+  number Int @id
+  passwordHash String?
+  lookupHash String? @unique
+  nickname String?
+  enabled Boolean @default(false)
+  version Int @default(0)
+  messages TeamMessage[]
+  reactions TeamReaction[]
+  receipts TeamReceipt[]
+  presence TeamPresence?
+}
+model TeamMessage {
+  id String @id @default(cuid())
+  slotNumber Int
+  slot BackstageSlot @relation(fields: [slotNumber], references: [number])
+  author String
+  text String
+  createdAt DateTime @default(now())
+  editedAt DateTime?
+  deletedAt DateTime?
+  clientId String?
+  replyToId String?
+  replyTo TeamMessage? @relation("TeamReplies", fields: [replyToId], references: [id], onDelete: SetNull)
+  replies TeamMessage[] @relation("TeamReplies")
+  reactions TeamReaction[]
+  receipts TeamReceipt[]
+  @@index([slotNumber, clientId])
+  @@index([createdAt])
+}
+model TeamReaction {
+  messageId String
+  message TeamMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  slotNumber Int
+  slot BackstageSlot @relation(fields: [slotNumber], references: [number], onDelete: Cascade)
+  emoji String
+  @@id([messageId, slotNumber, emoji])
+}
+model TeamReceipt {
+  messageId String
+  message TeamMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  slotNumber Int
+  slot BackstageSlot @relation(fields: [slotNumber], references: [number], onDelete: Cascade)
+  deliveredAt DateTime @default(now())
+  readAt DateTime?
+  @@id([messageId, slotNumber])
+  @@index([slotNumber, readAt])
+}
+model TeamPresence {
+  slotNumber Int @id
+  slot BackstageSlot @relation(fields: [slotNumber], references: [number], onDelete: Cascade)
+  typingUntil DateTime
+}
+model BackstageAct {
+  id String @id @default(cuid())
+  title String
+  country String
+  song String
+  description String @default("")
+  people String @default("")
+  music Int @default(0)
+  dance Int @default(0)
+  costume Int @default(0)
+  character Int @default(0)
+  archived Boolean @default(false)
+  materials BackstageMaterial[]
+}
+model BackstageMaterial {
+  id String @id @default(cuid())
+  actId String
+  act BackstageAct @relation(fields: [actId], references: [id], onDelete: Cascade)
+  name String
+  mediaType String
+  bytes Int
+  storageKey String @unique
+  createdAt DateTime @default(now())
+}
+
+model ContentRevision {
+  id String @id @default(cuid())
+  entity String
+  entityId String
+  data Json
+  createdAt DateTime @default(now())
+  @@index([entity, entityId, createdAt])
+}
+
+model MediaAsset {
+  id String @id @default(cuid())
+  name String
+  mimeType String
+  storageKey String @unique
+  bytes Int
+  createdAt DateTime @default(now())
 }

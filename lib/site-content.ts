@@ -1,0 +1,108 @@
+import { prisma } from "@/lib/prisma";
+import type { Prisma } from "@prisma/client";
+
+export function publishedNewsWhere(): Prisma.NewsWhereInput {
+  return { published:true,deletedAt:null, AND:[{OR:[{publishedAt:null},{publishedAt:{lte:new Date()}}]},{OR:[{eventId:null},{event:{published:true,deletedAt:null}}]}] };
+}
+
+export async function getSiteText(key: string, fallback: string): Promise<string> {
+  if (!process.env.DATABASE_URL) return fallback;
+  try {
+    const setting = await prisma.siteSetting.findUnique({ where: { key } });
+    return typeof setting?.value === "string" && setting.value.trim()
+      ? setting.value
+      : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+export function localImagePath(value: string | null | undefined, fallback: string) {
+  if (!value || !/^\/(?!\/)[A-Za-z0-9_./%\-]+$/.test(value) || value.includes("..")) return fallback;
+  return value;
+}
+
+export async function getPublishedNews() {
+  if (!process.env.DATABASE_URL) return [];
+  try {
+    return await prisma.news.findMany({
+      where: publishedNewsWhere(),
+      orderBy: [{ sortOrder: "asc" }, { publishedAt: "desc" }],
+      take: 30,
+    });
+  } catch {
+    return [];
+  }
+}
+
+export async function getPublishedParticipants(eventSlug = "flyvision-2026") {
+  if (!process.env.DATABASE_URL) return [];
+  try {
+    return await prisma.participant.findMany({
+      where: { visible: true, deletedAt:null, event: { slug: eventSlug, published:true, deletedAt:null } },
+      orderBy: [{ sortOrder: "asc" }, { runningOrder: "asc" }],
+    });
+  } catch {
+    return [];
+  }
+}
+
+export async function getPublishedVideos() {
+  if (!process.env.DATABASE_URL) return [];
+  try {
+    return await prisma.video.findMany({
+      where: { published: true, deletedAt:null, OR:[{eventId:null},{event:{published:true,deletedAt:null}}] },
+      orderBy: { id: "desc" },
+      take: 20,
+    });
+  } catch {
+    return [];
+  }
+}
+
+export async function getPublishedAlbums() {
+  if (!process.env.DATABASE_URL) return [];
+  try {
+    return await prisma.album.findMany({
+      where: { published: true, deletedAt:null, OR:[{eventId:null},{event:{published:true,deletedAt:null}}] },
+      include: { photos: { orderBy: { sortOrder: "asc" } } },
+      orderBy: { id: "desc" },
+      take: 20,
+    });
+  } catch {
+    return [];
+  }
+}
+
+export async function getPublicEvent(slug: string) {
+  if (!process.env.DATABASE_URL) return null;
+  try {
+    return await prisma.event.findFirst({ where: { slug,published:true,deletedAt:null } });
+  } catch {
+    return null;
+  }
+}
+
+export async function getUpcomingEvents() {
+  if (!process.env.DATABASE_URL) return [];
+  try {
+    return await prisma.event.findMany({ where: { status: "UPCOMING", published:true,deletedAt:null }, orderBy: { startsAt: "asc" }, take: 8 });
+  } catch {
+    return [];
+  }
+}
+
+export function localized(value: unknown, locale = "ru") {
+  if (typeof value === "string") return value;
+  if (value && typeof value === "object" && !Array.isArray(value)) {
+    const record = value as Record<string, unknown>;
+    const preferred = [record[locale],record.ru,record.en].find(item=>typeof item === "string" && item.trim());
+    return typeof preferred === "string" ? preferred : "";
+  }
+  return "";
+}
+
+export async function getPublishedEvents() {
+  if(!process.env.DATABASE_URL)return null;
+  try{return await prisma.event.findMany({where:{published:true,deletedAt:null},orderBy:[{year:"asc"},{startsAt:"asc"}],include:{winner:true}});}catch{return null;}
+}

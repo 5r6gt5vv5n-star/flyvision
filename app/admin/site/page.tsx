@@ -1,0 +1,10 @@
+import { requireAdmin } from "@/lib/admin-auth";
+import { getVisualContent, getVisualEditorFields } from "@/lib/visual-content-server";
+import { AdminPageHeading,AdminShell } from "@/components/admin/AdminShell";
+import SiteEditor from "./SiteEditor";
+export const dynamic="force-dynamic";
+export default async function SitePage(){
+  const admin=await requireAdmin();
+  const [values,editor]=await Promise.all([getVisualContent(),getVisualEditorFields()]);
+  return <AdminShell email={admin.email} active="site"><AdminPageHeading title="Весь сайт" description="Управляйте текстами, фотографиями и фонами всех страниц. Выбирайте элементы на предпросмотре, настраивайте размеры, расположение, цвета и градиенты. Публикуйте готовую страницу."/><SiteEditor fields={editor.fields} initialValues={{...values,...editor.recordValues}}/></AdminShell>;
+}

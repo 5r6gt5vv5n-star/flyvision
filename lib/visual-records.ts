@@ -1,0 +1,78 @@
+import "server-only";
+import {Prisma} from "@prisma/client";
+import {prisma} from "@/lib/prisma";
+import {publishedNewsWhere} from "@/lib/site-content";
+import {recordVisualId,type VisualContent,type VisualField,type VisualRecord} from "./visual-content";
+
+function recordValue(value:unknown,language?:"ru"|"en"):string|null{
+  if(language&&value&&typeof value==="object"&&!Array.isArray(value)){
+    const translated=(value as Record<string,unknown>)[language];
+    return typeof translated==="string"?translated:null;
+  }
+  if(language==="en")return null;
+  return typeof value==="string"?value:null;
+}
+
+export async function getVisualRecords():Promise<{fields:VisualField[];values:VisualContent}>{
+  if(!process.env.DATABASE_URL)return {fields:[],values:{}};
+  const fields:VisualField[]=[],values:VisualContent={};
+  function add(record:VisualRecord,kind:VisualField["kind"],page:string,label:string,value:unknown,relatedPages?:string[]){
+    const id=recordVisualId(record.model,record.id,record.property);
+    const ru=recordValue(value,record.localized?"ru":undefined),en=record.localized?recordValue(value,"en"):null;
+    if(ru!==null)values[id]=ru;
+    if(en!==null)values[id+":en"]=en;
+    fields.push({id,kind,page,pages:relatedPages,label,initial:ru??en??"",english:en??ru??undefined,record});
+  }
+  const [events,news,people]=await Promise.all([
+    prisma.event.findMany({where:{published:true,deletedAt:null}}),
+    prisma.news.findMany({where:publishedNewsWhere(),include:{event:{select:{slug:true}}}}),
+    prisma.participant.findMany({where:{visible:true,deletedAt:null,event:{published:true,deletedAt:null}},include:{event:{select:{slug:true}}}}),
+  ]).catch(()=>[[],[],[]] as const);
+  for(const event of events){
+    const page="/editions/"+encodeURIComponent(event.slug);
+    const base={model:"event" as const,id:event.id};
+    add({...base,property:"titleI18n",localized:true,required:true},"text",page,"Заголовок выпуска",event.titleI18n);
+    add({...base,property:"descriptionI18n",localized:true},"text",page,"Описание выпуска",event.descriptionI18n);
+    add({...base,property:event.conceptCity?"conceptCity":"city",required:true},"text",page,event.conceptCity?"Город айдентики":"Город проведения",event.conceptCity||event.city);
+    add({...base,property:"venue"},"text",page,"Площадка",event.venue);
+    add({...base,property:"heroUrl"},"background",page,"Фотография выпуска",event.heroUrl);
+    add({...base,property:"logoUrl"},"image",page,"Логотип выпуска",event.logoUrl);
+    add({...base,property:"accent"},"color",page,"Цвет оформления выпуска",event.accent);
+  }
+  for(const item of news){
+    const page="/news/"+encodeURIComponent(item.slug),related=item.event?.slug==="china-2027"?["/china-2027/news/"+encodeURIComponent(item.slug)]:undefined;
+    const base={model:"news" as const,id:item.id};
+    add({...base,property:"titleI18n",localized:true,required:true},"text",page,"Заголовок новости",item.titleI18n,related);
+    add({...base,property:"excerptI18n",localized:true},"text",page,"Краткое описание",item.excerptI18n,related);
+    add({...base,property:"bodyI18n",localized:true},"text",page,"Текст новости",item.bodyI18n,related);
+    add({...base,property:"category"},"text",page,"Категория",item.category,related);
+    add({...base,property:"coverUrl"},"image",page,"Обложка новости",item.coverUrl,related);
+  }
+  for(const person of people){
+    const page="/editions/"+encodeURIComponent(person.event.slug)+"/participants/"+encodeURIComponent(person.id);
+    const base={model:"participant" as const,id:person.id};
+    add({...base,property:"name",required:true},"text",page,"Имя участника",person.name);
+    add({...base,property:"song",required:true},"text",page,"Название песни",person.song);
+    add({...base,property:"bioI18n",localized:true},"text",page,"Биография",person.bioI18n);
+    add({...base,property:"photoUrl"},"image",page,"Фотография участника",person.photoUrl);
+  }
+  return {fields,values};
+}
+
+export async function updateVisualRecord(tx:Prisma.TransactionClient,record:VisualRecord,kind:VisualField["kind"],id:string,value:string|null,expected:string|null){
+  if(value===null||record.required&&!value.trim())throw Error("record-value");
+  const language=record.localized?(id.endsWith(":en")?"en":"ru"):undefined;
+  const row=record.model==="event"?await tx.event.findUnique({where:{id:record.id}}):record.model==="news"?await tx.news.findUnique({where:{id:record.id}}):await tx.participant.findUnique({where:{id:record.id}});
+  if(!row||row.deletedAt)throw Error("record-value");
+  const old=(row as unknown as Record<string,unknown>)[record.property];
+  if(recordValue(old,language)!==expected)throw Error("conflict");
+  let next:Prisma.InputJsonValue|null=value;
+  if(language){
+    const previous=old&&typeof old==="object"&&!Array.isArray(old)?old as Prisma.InputJsonObject:typeof old==="string"?{ru:old}:{};
+    next={...previous,[language]:value};
+  }else if((kind==="image"||kind==="background")&&!value)next=null;
+  const data={[record.property]:next};
+  if(record.model==="event")await tx.event.update({where:{id:record.id},data:data as Prisma.EventUpdateInput});
+  else if(record.model==="news")await tx.news.update({where:{id:record.id},data:data as Prisma.NewsUpdateInput});
+  else await tx.participant.update({where:{id:record.id},data:data as Prisma.ParticipantUpdateInput});
+}

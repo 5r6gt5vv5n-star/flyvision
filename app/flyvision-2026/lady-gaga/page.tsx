@@ -1,6 +1,13 @@
-"use client";
 
+import { SiteText } from "@/components/VisualContent";
+import MediaSlot from "@/components/MediaSlot";
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Lady Gaga · Bad Romance",
+  description: "Пародийный музыкальный номер первого концерта Flyvision.",
+};
 
 export default function LadyGagaPage() {
   return (
@@ -9,36 +16,24 @@ export default function LadyGagaPage() {
         <div className="artist-layout">
           {/* Фото артиста слева — вертикально */}
           <div className="artist-photo-side">
-            <div
-              className="artist-photo"
-              style={{ backgroundImage: 'url("/images/guest-usa-2.jpg")' }}
-            />
+            <MediaSlot contentId="visual:image:app_flyvision-2026_lady-gaga_page:hoim41" src="/images/guest-usa-2.jpg" ratio="3 / 4" className="artist-photo"/>
           </div>
 
           {/* Текст справа — в стеклянной карточке */}
           <div className="artist-text-side">
-            <span className="artist-country">США</span>
-            <h1 className="artist-name">LADY GAGA — BAD ROMANCE</h1>
+            <span className="artist-country"><SiteText contentId="visual:text:app_flyvision-2026_lady-gaga_page:109ywxa" fallback={"США"}/></span>
+            <h1 className="artist-name"><SiteText contentId="visual:text:app_flyvision-2026_lady-gaga_page:kkxvrf" fallback={"LADY GAGA — BAD ROMANCE"}/></h1>
 
             <div className="artist-description">
-              <p>
-                Одним из самых ярких и запоминающихся моментов концерта Flyvision
-                стало выступление с легендарным хитом Lady Gaga — «Bad Romance».
-                На сцене появилась сама Lady Gaga, превратив номер в настоящее
-                мировое шоу.
-              </p>
-              <p>
-                Её узнаваемый образ, мощная энергетика и фирменная подача
-                буквально захватили внимание зрителей. Это выступление стало
-                настоящей кульминацией вечера.
-              </p>
+              <p><SiteText contentId="visual:text:app_flyvision-2026_lady-gaga_page:1vymn7w" fallback={"В программе первого Flyvision был пародийный номер «Bad Romance», вдохновлённый сценическим образом Lady Gaga. Его исполнили участники проекта; сама певица на концерте не выступала."}/></p>
+              <p><SiteText contentId="visual:text:app_flyvision-2026_lady-gaga_page:1t888vo" fallback={"На этой странице собраны материалы номера из архива выпуска."}/></p>
             </div>
           </div>
         </div>
       </section>
 
       <section className="page-section" style={{ paddingBottom: "120px" }}>
-        <h3 className="section-title-bold">ВЫСТУПЛЕНИЕ</h3>
+        <h3 className="section-title-bold"><SiteText contentId="visual:text:app_flyvision-2026_lady-gaga_page:1f1dy0n" fallback={"ВЫСТУПЛЕНИЕ"}/></h3>
         <div className="video-wrapper">
           <video controls className="video-player">
             <source src="/videos/lady-gaga-small.mp4" type="video/mp4" />

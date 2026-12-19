@@ -1,0 +1,4815 @@
+[
+  {
+    "id": "visual:text:value:app_about_page:1xg9ic9",
+    "kind": "text",
+    "page": "/about",
+    "label": "История проекта",
+    "initial": "История проекта"
+  },
+  {
+    "id": "visual:text:value:app_about_page:12chid8",
+    "kind": "text",
+    "page": "/about",
+    "label": "Как появилась идея Flyvision, прошёл первый концерт и сформировался новый выпуск.",
+    "initial": "Как появилась идея Flyvision, прошёл первый концерт и сформировался новый выпуск."
+  },
+  {
+    "id": "visual:text:value:app_about_page:3q48ss",
+    "kind": "text",
+    "page": "/about",
+    "label": "Михаил Бабаев",
+    "initial": "Михаил Бабаев"
+  },
+  {
+    "id": "visual:text:value:app_about_page:p40ewy",
+    "kind": "text",
+    "page": "/about",
+    "label": "Создатель и генеральный продюсер",
+    "initial": "Создатель и генеральный продюсер"
+  },
+  {
+    "id": "visual:text:value:app_about_page:1duvhhd",
+    "kind": "text",
+    "page": "/about",
+    "label": "Екатерина Тарасова",
+    "initial": "Екатерина Тарасова"
+  },
+  {
+    "id": "visual:text:value:app_about_page:12dfrso",
+    "kind": "text",
+    "page": "/about",
+    "label": "Соавтор",
+    "initial": "Соавтор"
+  },
+  {
+    "id": "visual:text:value:app_about_page:17s9ttg",
+    "kind": "text",
+    "page": "/about",
+    "label": "Владимир Геннадьевич Косяков",
+    "initial": "Владимир Геннадьевич Косяков"
+  },
+  {
+    "id": "visual:text:value:app_about_page:l5nc1n",
+    "kind": "text",
+    "page": "/about",
+    "label": "Татьяна Андреевна Гуркова",
+    "initial": "Татьяна Андреевна Гуркова"
+  },
+  {
+    "id": "visual:text:value:app_about_page:1y3z4vq",
+    "kind": "text",
+    "page": "/about",
+    "label": "Постановка",
+    "initial": "Постановка"
+  },
+  {
+    "id": "visual:text:value:app_about_page:1hxlq81",
+    "kind": "text",
+    "page": "/about",
+    "label": "Ксения Солдатова",
+    "initial": "Ксения Солдатова"
+  },
+  {
+    "id": "visual:text:value:app_about_page:1dpel91",
+    "kind": "text",
+    "page": "/about",
+    "label": "Арина Шарипова",
+    "initial": "Арина Шарипова"
+  },
+  {
+    "id": "visual:text:app_about_page:tj9z5b",
+    "kind": "text",
+    "page": "/about",
+    "label": "О НАС",
+    "initial": "О НАС"
+  },
+  {
+    "id": "visual:text:app_about_page:wiwmln",
+    "kind": "text",
+    "page": "/about",
+    "label": "Всё началось с идеи",
+    "initial": "Всё началось с идеи"
+  },
+  {
+    "id": "visual:text:app_about_page:xcw0v4",
+    "kind": "text",
+    "page": "/about",
+    "label": "В лагере «Огонёк» Екатерина Тарасова предложила создать пародийное музыкальное шоу, где соединятся м",
+    "initial": "В лагере «Огонёк» Екатерина Тарасова предложила создать пародийное музыкальное шоу, где соединятся музыка, юмор и танец. Михаил Бабаев развил идею и сформировал концепцию Flyvision."
+  },
+  {
+    "id": "visual:text:app_about_page:18r182t",
+    "kind": "text",
+    "page": "/about",
+    "label": "Fly — от названия вожатского отряда «Лететь», vision — «видение». Так идея концерта выросла в собств",
+    "initial": "Fly — от названия вожатского отряда «Лететь», vision — «видение». Так идея концерта выросла в собственный формат музыкального шоу."
+  },
+  {
+    "id": "visual:image:app_about_page:1dnohjb",
+    "kind": "background",
+    "page": "/about",
+    "label": "about-1.jpg",
+    "initial": "/images/about-1.jpg"
+  },
+  {
+    "id": "visual:text:app_about_page:1jwdpqo",
+    "kind": "text",
+    "page": "/about",
+    "label": "Как появилась первая сцена Flyvision",
+    "initial": "Как появилась первая сцена Flyvision"
+  },
+  {
+    "id": "visual:text:app_about_page:kmnxk7",
+    "kind": "text",
+    "page": "/about",
+    "label": "Подготовка началась в апреле. Первый концерт прошёл 16 июня 2026 года в лагере «Компас» (ЦДТ №2).",
+    "initial": "Подготовка началась в апреле. Первый концерт прошёл 16 июня 2026 года в лагере «Компас» (ЦДТ №2)."
+  },
+  {
+    "id": "visual:text:app_about_page:1338e29",
+    "kind": "text",
+    "page": "/about",
+    "label": "Вожатые девяти отрядов готовили и исполняли музыкальные номера. Дети стали зрителями первого концерт",
+    "initial": "Вожатые девяти отрядов готовили и исполняли музыкальные номера. Дети стали зрителями первого концерта."
+  },
+  {
+    "id": "visual:text:app_about_page:1lf17dl",
+    "kind": "text",
+    "page": "/about",
+    "label": "Михаил Бабаев стал генеральным продюсером, Екатерина Тарасова и Владимир Геннадьевич Косяков — соавт",
+    "initial": "Михаил Бабаев стал генеральным продюсером, Екатерина Тарасова и Владимир Геннадьевич Косяков — соавторами. В постановке помогали Татьяна Андреевна Гуркова, Ксения Солдатова и Арина Шарипова."
+  },
+  {
+    "id": "visual:image:app_about_page:1al0zka",
+    "kind": "background",
+    "page": "/about",
+    "label": "about-2.jpg",
+    "initial": "/images/about-2.jpg"
+  },
+  {
+    "id": "visual:text:app_about_page:1az5l53",
+    "kind": "text",
+    "page": "/about",
+    "label": "Люди Flyvision",
+    "initial": "Люди Flyvision"
+  },
+  {
+    "id": "visual:text:app_about_page:ma8inw",
+    "kind": "text",
+    "page": "/about",
+    "label": "Первый Flyvision",
+    "initial": "Первый Flyvision"
+  },
+  {
+    "id": "visual:text:app_about_page:2lkd1k",
+    "kind": "text",
+    "page": "/about",
+    "label": "Девять отрядов представили музыкальные номера, вдохновлённые разными странами. В шоу соединились муз",
+    "initial": "Девять отрядов представили музыкальные номера, вдохновлённые разными странами. В шоу соединились музыка, танцевальные постановки и сценические образы."
+  },
+  {
+    "id": "visual:text:app_about_page:1ig28s6",
+    "kind": "text",
+    "page": "/about",
+    "label": "После премьеры команда решила продолжить проект и готовить новые выпуски.",
+    "initial": "После премьеры команда решила продолжить проект и готовить новые выпуски."
+  },
+  {
+    "id": "visual:image:app_about_page:d2oycz",
+    "kind": "background",
+    "page": "/about",
+    "label": "about-5.jpg",
+    "initial": "/images/about-5.jpg"
+  },
+  {
+    "id": "visual:text:app_about_page:187l2ut",
+    "kind": "text",
+    "page": "/about",
+    "label": "Вожатский отряд «Лететь»",
+    "initial": "Вожатский отряд «Лететь»"
+  },
+  {
+    "id": "visual:text:app_about_page:15jq0uk",
+    "kind": "text",
+    "page": "/about",
+    "label": "Отряд участвовал в постановке и подготовил собственные номера. Вожатые выступали на сцене для детей.",
+    "initial": "Отряд участвовал в постановке и подготовил собственные номера. Вожатые выступали на сцене для детей."
+  },
+  {
+    "id": "visual:image:app_about_page:11hcdrc",
+    "kind": "background",
+    "page": "/about",
+    "label": "about-4.jpg",
+    "initial": "/images/about-4.jpg"
+  },
+  {
+    "id": "visual:text:app_about_page:1y80wts",
+    "kind": "text",
+    "page": "/about",
+    "label": "От концерта — к вселенной",
+    "initial": "От концерта — к вселенной"
+  },
+  {
+    "id": "visual:text:app_about_page:r0fl38",
+    "kind": "text",
+    "page": "/about",
+    "label": "В конце июля 2026 года на третьей смене появилась «Эпоха» — музыкальное путешествие по истории музык",
+    "initial": "В конце июля 2026 года на третьей смене появилась «Эпоха» — музыкальное путешествие по истории музыки и предыстория Flyvision."
+  },
+  {
+    "id": "visual:text:app_about_page:1h08iln",
+    "kind": "text",
+    "page": "/about",
+    "label": "«Эпоха» рассказывает, откуда пришла музыка; Flyvision — какой она стала.",
+    "initial": "«Эпоха» рассказывает, откуда пришла музыка; Flyvision — какой она стала."
+  },
+  {
+    "id": "visual:image:app_about_page:zao63h",
+    "kind": "background",
+    "page": "/about",
+    "label": "about-3.jpg",
+    "initial": "/images/about-3.jpg"
+  },
+  {
+    "id": "visual:text:app_about_page:sx3es0",
+    "kind": "text",
+    "page": "/about",
+    "label": "И это только начало",
+    "initial": "И это только начало"
+  },
+  {
+    "id": "visual:text:app_about_page:1qbf0ov",
+    "kind": "text",
+    "page": "/about",
+    "label": "Flyvision продолжает расти: каждый новый выпуск открывает сцену для новых участников и музыкальных и",
+    "initial": "Flyvision продолжает расти: каждый новый выпуск открывает сцену для новых участников и музыкальных историй."
+  },
+  {
+    "id": "visual:text:app_about_page:12a18lx",
+    "kind": "text",
+    "page": "/about",
+    "label": "Следующий выпуск получит творческую айдентику Flyvision China · Пекин 2027. Это тема оформления, а н",
+    "initial": "Следующий выпуск получит творческую айдентику Flyvision China · Пекин 2027. Это тема оформления, а не место проведения концерта."
+  },
+  {
+    "id": "visual:image:app_about_page:1azwobt",
+    "kind": "background",
+    "page": "/about",
+    "label": "about-7.jpg",
+    "initial": "/images/about-7.jpg"
+  },
+  {
+    "id": "visual:image:app_about_page:d232e7",
+    "kind": "image",
+    "page": "/about",
+    "label": "Flyvision",
+    "initial": "/images/flyvision-header-logo.png"
+  },
+  {
+    "id": "visual:text:app_about_page:1ku962v",
+    "kind": "text",
+    "page": "/about",
+    "label": "История конкурсов ↗",
+    "initial": "История конкурсов ↗"
+  },
+  {
+    "id": "visual:text:value:app_calendar_Countdown:zeli06",
+    "kind": "text",
+    "page": "/calendar",
+    "label": "дни",
+    "initial": "дни"
+  },
+  {
+    "id": "visual:text:value:app_calendar_Countdown:ttouza",
+    "kind": "text",
+    "page": "/calendar",
+    "label": "часы",
+    "initial": "часы"
+  },
+  {
+    "id": "visual:text:value:app_calendar_Countdown:17ozalu",
+    "kind": "text",
+    "page": "/calendar",
+    "label": "минуты",
+    "initial": "минуты"
+  },
+  {
+    "id": "visual:text:value:app_calendar_Countdown:nesdva",
+    "kind": "text",
+    "page": "/calendar",
+    "label": "секунды",
+    "initial": "секунды"
+  },
+  {
+    "id": "visual:text:value:app_calendar_Countdown:11fmuhp",
+    "kind": "text",
+    "page": "/calendar",
+    "label": "Until",
+    "initial": "Until "
+  },
+  {
+    "id": "visual:text:value:app_calendar_Countdown:noklet",
+    "kind": "text",
+    "page": "/calendar",
+    "label": "До",
+    "initial": "До "
+  },
+  {
+    "id": "visual:text:value:app_calendar_page:18c0v0z",
+    "kind": "text",
+    "page": "/calendar",
+    "label": "Календарь Flyvision",
+    "initial": "Календарь Flyvision"
+  },
+  {
+    "id": "visual:text:app_calendar_page:aa11t4",
+    "kind": "text",
+    "page": "/calendar",
+    "label": "Календарь",
+    "initial": "Календарь"
+  },
+  {
+    "id": "visual:text:app_calendar_page:10ooizp",
+    "kind": "text",
+    "page": "/calendar",
+    "label": "Подробнее ↗",
+    "initial": "Подробнее ↗"
+  },
+  {
+    "id": "visual:text:app_calendar_page:ba0itc",
+    "kind": "text",
+    "page": "/calendar",
+    "label": "Предстоящие события пока не объявлены.",
+    "initial": "Предстоящие события пока не объявлены."
+  },
+  {
+    "id": "visual:text:value:app_china-2027_about_page:srtp4i",
+    "kind": "text",
+    "page": "/china-2027/about",
+    "label": "О выпуске Flyvision China",
+    "initial": "О выпуске Flyvision China"
+  },
+  {
+    "id": "visual:text:value:app_china-2027_about_page:50f1co",
+    "kind": "text",
+    "page": "/china-2027/about",
+    "label": "Подтверждённая информация о выпуске Flyvision China в Пекине.",
+    "initial": "Подтверждённая информация о выпуске Flyvision China в Пекине."
+  },
+  {
+    "id": "visual:text:value:app_china-2027_about_page:b24isf",
+    "kind": "text",
+    "page": "/china-2027/about",
+    "label": "ОБНОВЛЕНИЯ",
+    "initial": "ОБНОВЛЕНИЯ"
+  },
+  {
+    "id": "visual:text:value:app_china-2027_about_page:7uixpf",
+    "kind": "text",
+    "page": "/china-2027/about",
+    "label": "Новости",
+    "initial": "Новости"
+  },
+  {
+    "id": "visual:text:value:app_china-2027_about_page:6rc65x",
+    "kind": "text",
+    "page": "/china-2027/about",
+    "label": "Подтверждённые новости по мере подготовки выпуска.",
+    "initial": "Подтверждённые новости по мере подготовки выпуска."
+  },
+  {
+    "id": "visual:text:value:app_china-2027_about_page:pxm1g4",
+    "kind": "text",
+    "page": "/china-2027/about",
+    "label": "КОМАНДА",
+    "initial": "КОМАНДА"
+  },
+  {
+    "id": "visual:text:value:app_china-2027_about_page:cwfskl",
+    "kind": "text",
+    "page": "/china-2027/about",
+    "label": "Участники",
+    "initial": "Участники"
+  },
+  {
+    "id": "visual:text:value:app_china-2027_about_page:1wts210",
+    "kind": "text",
+    "page": "/china-2027/about",
+    "label": "Состав будет опубликован после подтверждения.",
+    "initial": "Состав будет опубликован после подтверждения."
+  },
+  {
+    "id": "visual:text:value:app_china-2027_about_page:1m3leao",
+    "kind": "text",
+    "page": "/china-2027/about",
+    "label": "ПЕКИН · КИТАЙ",
+    "initial": "ПЕКИН · КИТАЙ"
+  },
+  {
+    "id": "visual:text:value:app_china-2027_about_page:s0c8cy",
+    "kind": "text",
+    "page": "/china-2027/about",
+    "label": "Место проведения",
+    "initial": "Место проведения"
+  },
+  {
+    "id": "visual:text:value:app_china-2027_about_page:9xhfrp",
+    "kind": "text",
+    "page": "/china-2027/about",
+    "label": "Точный адрес появится после подтверждения площадки.",
+    "initial": "Точный адрес появится после подтверждения площадки."
+  },
+  {
+    "id": "visual:text:app_china-2027_about_page:1fk5ugc",
+    "kind": "text",
+    "page": "/china-2027/about",
+    "label": "FLYVISION CHINA · ПЕКИН 2027",
+    "initial": "FLYVISION CHINA · ПЕКИН 2027"
+  },
+  {
+    "id": "visual:text:app_china-2027_about_page:ujjg8u",
+    "kind": "text",
+    "page": "/china-2027/about",
+    "label": "Информация о выпуске",
+    "initial": "Информация о выпуске"
+  },
+  {
+    "id": "visual:text:app_china-2027_about_page:2e849m",
+    "kind": "text",
+    "page": "/china-2027/about",
+    "label": "Даты, программа и участники появятся после подтверждения.",
+    "initial": "Даты, программа и участники появятся после подтверждения."
+  },
+  {
+    "id": "visual:text:app_china-2027_about_page:h0pmw4",
+    "kind": "text",
+    "page": "/china-2027/about",
+    "label": "Открыть",
+    "initial": "Открыть"
+  },
+  {
+    "id": "visual:text:value:app_china-2027_calendar_page:1xlz8ax",
+    "kind": "text",
+    "page": "/china-2027/calendar",
+    "label": "Календарь Flyvision China 2027",
+    "initial": "Календарь Flyvision China 2027"
+  },
+  {
+    "id": "visual:text:app_china-2027_calendar_page:1we7wkn",
+    "kind": "text",
+    "page": "/china-2027/calendar",
+    "label": "Flyvision China · 2027",
+    "initial": "Flyvision China · 2027"
+  },
+  {
+    "id": "visual:text:app_china-2027_calendar_page:aa11t4",
+    "kind": "text",
+    "page": "/china-2027/calendar",
+    "label": "Календарь",
+    "initial": "Календарь"
+  },
+  {
+    "id": "visual:image:app_china-2027_calendar_page:16ncos0",
+    "kind": "image",
+    "page": "/china-2027/calendar",
+    "label": "Фото в пустом месте",
+    "initial": ""
+  },
+  {
+    "id": "visual:text:app_china-2027_news_slug_page:13tbewb",
+    "kind": "text",
+    "page": "/china-2027/news/[slug]",
+    "label": "← Новости выпуска",
+    "initial": "← Новости выпуска"
+  },
+  {
+    "id": "visual:text:value:app_china-2027_news_page:16s432y",
+    "kind": "text",
+    "page": "/china-2027/news",
+    "label": "Новости Flyvision China 2027",
+    "initial": "Новости Flyvision China 2027"
+  },
+  {
+    "id": "visual:text:app_china-2027_news_page:1we7wkn",
+    "kind": "text",
+    "page": "/china-2027/news",
+    "label": "Flyvision China · 2027",
+    "initial": "Flyvision China · 2027"
+  },
+  {
+    "id": "visual:text:app_china-2027_news_page:eqipnn",
+    "kind": "text",
+    "page": "/china-2027/news",
+    "label": "Новости выпуска",
+    "initial": "Новости выпуска"
+  },
+  {
+    "id": "visual:text:app_china-2027_news_page:1u5zsl4",
+    "kind": "text",
+    "page": "/china-2027/news",
+    "label": "Опубликованных новостей пока нет.",
+    "initial": "Опубликованных новостей пока нет."
+  },
+  {
+    "id": "visual:text:value:app_china-2027_page:1pfl9i",
+    "kind": "text",
+    "page": "/china-2027",
+    "label": "Flyvision China · Пекин 2027",
+    "initial": "Flyvision China · Пекин 2027"
+  },
+  {
+    "id": "visual:text:value:app_china-2027_page:qg56vt",
+    "kind": "text",
+    "page": "/china-2027",
+    "label": "Информация о следующем выпуске Flyvision China · Пекин 2027.",
+    "initial": "Информация о следующем выпуске Flyvision China · Пекин 2027."
+  },
+  {
+    "id": "visual:text:app_china-2027_page:70k7mh",
+    "kind": "text",
+    "page": "/china-2027",
+    "label": "СЛЕДУЮЩИЙ ВЫПУСК",
+    "initial": "СЛЕДУЮЩИЙ ВЫПУСК"
+  },
+  {
+    "id": "visual:image:app_china-2027_page:oooj99",
+    "kind": "image",
+    "page": "/china-2027",
+    "label": "Flyvision China",
+    "initial": "/images/china-2027-logo.png"
+  },
+  {
+    "id": "visual:text:app_china-2027_page:iuxmee",
+    "kind": "text",
+    "page": "/china-2027",
+    "label": "ПЕКИН · 2027",
+    "initial": "ПЕКИН · 2027"
+  },
+  {
+    "id": "visual:text:app_china-2027_page:1kijn6b",
+    "kind": "text",
+    "page": "/china-2027",
+    "label": "Пекин — тема оформления следующего выпуска. Фактическое место проведения, программа и состав появятс",
+    "initial": "Пекин — тема оформления следующего выпуска. Фактическое место проведения, программа и состав появятся после подтверждения."
+  },
+  {
+    "id": "visual:text:app_china-2027_page:1wkyo9q",
+    "kind": "text",
+    "page": "/china-2027",
+    "label": "О выпуске",
+    "initial": "О выпуске"
+  },
+  {
+    "id": "visual:text:value:app_china-2027_participants_page:1s5pzfs",
+    "kind": "text",
+    "page": "/china-2027/participants",
+    "label": "Участники Flyvision China 2027",
+    "initial": "Участники Flyvision China 2027"
+  },
+  {
+    "id": "visual:text:app_china-2027_participants_page:1kzgjr",
+    "kind": "text",
+    "page": "/china-2027/participants",
+    "label": "Участники",
+    "initial": "Участники"
+  },
+  {
+    "id": "visual:text:app_china-2027_participants_page:qge6y2",
+    "kind": "text",
+    "page": "/china-2027/participants",
+    "label": "Состав участников будет опубликован после подтверждения.",
+    "initial": "Состав участников будет опубликован после подтверждения."
+  },
+  {
+    "id": "visual:text:value:app_contact_page:1kivthv",
+    "kind": "text",
+    "page": "/contact",
+    "label": "Контакты",
+    "initial": "Контакты"
+  },
+  {
+    "id": "visual:text:value:app_contact_page:1ipvyna",
+    "kind": "text",
+    "page": "/contact",
+    "label": "Контакты проекта Flyvision.",
+    "initial": "Контакты проекта Flyvision."
+  },
+  {
+    "id": "visual:text:app_contact_page:z5lj4d",
+    "kind": "text",
+    "page": "/contact",
+    "label": "FLYVISION SONG CONTEST",
+    "initial": "FLYVISION SONG CONTEST"
+  },
+  {
+    "id": "visual:text:app_contact_page:a1rwpt",
+    "kind": "text",
+    "page": "/contact",
+    "label": "Контакты",
+    "initial": "Контакты"
+  },
+  {
+    "id": "visual:text:app_contact_page:486lly",
+    "kind": "text",
+    "page": "/contact",
+    "label": "Связаться с командой Flyvision можно через сообщество лагеря «Компас».",
+    "initial": "Связаться с командой Flyvision можно через сообщество лагеря «Компас».",
+    "english": "You can contact the Flyvision team through the Kompas camp community."
+  },
+  {
+    "id": "visual:text:app_contact_page:13fcvhs",
+    "kind": "text",
+    "page": "/contact",
+    "label": "Группа ВК лагеря «Компас» ↗",
+    "initial": "Группа ВК лагеря «Компас» ↗",
+    "english": "Kompas camp on VK ↗"
+  },
+  {
+    "id": "visual:text:app_editions_slug_page:19mxm1g",
+    "kind": "text",
+    "page": "/editions/[slug]",
+    "label": "Голосовать",
+    "initial": "Голосовать"
+  },
+  {
+    "id": "visual:text:app_editions_slug_page:1wkyo9q",
+    "kind": "text",
+    "page": "/editions/[slug]",
+    "label": "О выпуске",
+    "initial": "О выпуске"
+  },
+  {
+    "id": "visual:text:app_editions_slug_page:7rupra",
+    "kind": "text",
+    "page": "/editions/[slug]",
+    "label": "Победитель",
+    "initial": "Победитель"
+  },
+  {
+    "id": "visual:text:app_editions_slug_page:1kzgjr",
+    "kind": "text",
+    "page": "/editions/[slug]",
+    "label": "Участники",
+    "initial": "Участники"
+  },
+  {
+    "id": "visual:text:app_editions_slug_page:743lcu",
+    "kind": "text",
+    "page": "/editions/[slug]",
+    "label": "Состав будет опубликован после подтверждения.",
+    "initial": "Состав будет опубликован после подтверждения."
+  },
+  {
+    "id": "visual:text:app_editions_slug_page:exmikg",
+    "kind": "text",
+    "page": "/editions/[slug]",
+    "label": "Результаты",
+    "initial": "Результаты"
+  },
+  {
+    "id": "visual:text:app_editions_slug_page:yjtp0q",
+    "kind": "text",
+    "page": "/editions/[slug]",
+    "label": "голосов",
+    "initial": "голосов"
+  },
+  {
+    "id": "visual:text:value:app_editions_slug_page:f3w1dz",
+    "kind": "text",
+    "page": "/editions/[slug]",
+    "label": "· Победитель",
+    "initial": "· Победитель"
+  },
+  {
+    "id": "visual:text:value:app_editions_slug_participants_id_page:1xf24zt",
+    "kind": "text",
+    "page": "/editions/[slug]/participants/[id]",
+    "label": "Гостевой номер",
+    "initial": "Гостевой номер"
+  },
+  {
+    "id": "visual:text:value:app_editions_slug_participants_id_page:dfg0sw",
+    "kind": "text",
+    "page": "/editions/[slug]/participants/[id]",
+    "label": "Участник конкурса",
+    "initial": "Участник конкурса"
+  },
+  {
+    "id": "visual:text:app_editions_slug_participants_id_page:bqoxn3",
+    "kind": "text",
+    "page": "/editions/[slug]/participants/[id]",
+    "label": "Смотреть видео ↗",
+    "initial": "Смотреть видео ↗"
+  },
+  {
+    "id": "visual:text:app_editions_slug_participants_id_page:19mxm1g",
+    "kind": "text",
+    "page": "/editions/[slug]/participants/[id]",
+    "label": "Голосовать",
+    "initial": "Голосовать"
+  },
+  {
+    "id": "visual:text:value:app_editions_page:dl98ut",
+    "kind": "text",
+    "page": "/editions",
+    "label": "Выпуски",
+    "initial": "Выпуски"
+  },
+  {
+    "id": "visual:text:value:app_editions_page:1t5ptva",
+    "kind": "text",
+    "page": "/editions",
+    "label": "Концерты и новые выпуски Flyvision.",
+    "initial": "Концерты и новые выпуски Flyvision."
+  },
+  {
+    "id": "visual:text:value:app_editions_page:4e60b3",
+    "kind": "text",
+    "page": "/editions",
+    "label": "Первый концерт",
+    "initial": "Первый концерт"
+  },
+  {
+    "id": "visual:text:value:app_editions_page:85d2b6",
+    "kind": "text",
+    "page": "/editions",
+    "label": "Ульяновск",
+    "initial": "Ульяновск"
+  },
+  {
+    "id": "visual:text:value:app_editions_page:c1mx19",
+    "kind": "text",
+    "page": "/editions",
+    "label": "Flyvision China",
+    "initial": "Flyvision China"
+  },
+  {
+    "id": "visual:text:value:app_editions_page:wfdk2a",
+    "kind": "text",
+    "page": "/editions",
+    "label": "Пекин",
+    "initial": "Пекин"
+  },
+  {
+    "id": "visual:text:app_editions_page:1uyj2la",
+    "kind": "text",
+    "page": "/editions",
+    "label": "Выпуски Flyvision",
+    "initial": "Выпуски Flyvision"
+  },
+  {
+    "id": "visual:image:app_editions_page:16ncos0",
+    "kind": "image",
+    "page": "/editions",
+    "label": "Фото в пустом месте",
+    "initial": ""
+  },
+  {
+    "id": "visual:text:app_editions_page:1o7gt5b",
+    "kind": "text",
+    "page": "/editions",
+    "label": "История концертов →",
+    "initial": "История концертов →"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_akylas-ferto_page:se32gp",
+    "kind": "text",
+    "page": "/flyvision-2026/akylas-ferto",
+    "label": "Akylas · Ferto",
+    "initial": "Akylas · Ferto"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_akylas-ferto_page:8ievif",
+    "kind": "text",
+    "page": "/flyvision-2026/akylas-ferto",
+    "label": "Пародийный музыкальный номер первого концерта Flyvision.",
+    "initial": "Пародийный музыкальный номер первого концерта Flyvision."
+  },
+  {
+    "id": "visual:image:app_flyvision-2026_akylas-ferto_page:qsinap",
+    "kind": "image",
+    "page": "/flyvision-2026/akylas-ferto",
+    "label": "guest-greece-card.jpg",
+    "initial": "/images/guest-greece-card.jpg"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_akylas-ferto_page:wuxhsa",
+    "kind": "text",
+    "page": "/flyvision-2026/akylas-ferto",
+    "label": "ГРЕЦИЯ",
+    "initial": "ГРЕЦИЯ"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_akylas-ferto_page:1pq7o4i",
+    "kind": "text",
+    "page": "/flyvision-2026/akylas-ferto",
+    "label": "AKYLAS — FERTO",
+    "initial": "AKYLAS — FERTO"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_akylas-ferto_page:vmt13k",
+    "kind": "text",
+    "page": "/flyvision-2026/akylas-ferto",
+    "label": "В программе первого Flyvision прозвучал пародийный номер «Ferto», вдохновлённый образом и музыкой Ak",
+    "initial": "В программе первого Flyvision прозвучал пародийный номер «Ferto», вдохновлённый образом и музыкой Akylas. Его исполнили участники проекта; сам артист на концерте не выступал."
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_akylas-ferto_page:1t888vo",
+    "kind": "text",
+    "page": "/flyvision-2026/akylas-ferto",
+    "label": "На этой странице собраны материалы номера из архива выпуска.",
+    "initial": "На этой странице собраны материалы номера из архива выпуска."
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_akylas-ferto_page:1f1dy0n",
+    "kind": "text",
+    "page": "/flyvision-2026/akylas-ferto",
+    "label": "ВЫСТУПЛЕНИЕ",
+    "initial": "ВЫСТУПЛЕНИЕ"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_bzikebi_page:1dmg3v8",
+    "kind": "text",
+    "page": "/flyvision-2026/bzikebi",
+    "label": "Bzikebi · On Replay",
+    "initial": "Bzikebi · On Replay"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_bzikebi_page:8ievif",
+    "kind": "text",
+    "page": "/flyvision-2026/bzikebi",
+    "label": "Пародийный музыкальный номер первого концерта Flyvision.",
+    "initial": "Пародийный музыкальный номер первого концерта Flyvision."
+  },
+  {
+    "id": "visual:image:app_flyvision-2026_bzikebi_page:47k5cj",
+    "kind": "background",
+    "page": "/flyvision-2026/bzikebi",
+    "label": "guest-georgia-1.jpg",
+    "initial": "/images/guest-georgia-1.jpg"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_bzikebi_page:1ia9str",
+    "kind": "text",
+    "page": "/flyvision-2026/bzikebi",
+    "label": "ГРУЗИЯ",
+    "initial": "ГРУЗИЯ"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_bzikebi_page:m8lpmn",
+    "kind": "text",
+    "page": "/flyvision-2026/bzikebi",
+    "label": "BZIKEBI — ON REPLAY",
+    "initial": "BZIKEBI — ON REPLAY"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_bzikebi_page:14wi00b",
+    "kind": "text",
+    "page": "/flyvision-2026/bzikebi",
+    "label": "В программе первого Flyvision был пародийный номер «On Replay», вдохновлённый сценическим образом Bz",
+    "initial": "В программе первого Flyvision был пародийный номер «On Replay», вдохновлённый сценическим образом Bzikebi. Его исполнили участники проекта; группа Bzikebi на концерте не выступала."
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_bzikebi_page:1t888vo",
+    "kind": "text",
+    "page": "/flyvision-2026/bzikebi",
+    "label": "На этой странице собраны материалы номера из архива выпуска.",
+    "initial": "На этой странице собраны материалы номера из архива выпуска."
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_bzikebi_page:1f1dy0n",
+    "kind": "text",
+    "page": "/flyvision-2026/bzikebi",
+    "label": "ВЫСТУПЛЕНИЕ",
+    "initial": "ВЫСТУПЛЕНИЕ"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_groups_layout:1qppe7g",
+    "kind": "text",
+    "page": "/flyvision-2026/groups",
+    "label": "Отряды и города",
+    "initial": "Отряды и города"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_groups_layout:jjy3ux",
+    "kind": "text",
+    "page": "/flyvision-2026/groups",
+    "label": "Девять команд и городов первого концерта Flyvision.",
+    "initial": "Девять команд и городов первого концерта Flyvision."
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_groups_page:ln5o9e",
+    "kind": "text",
+    "page": "/flyvision-2026/groups",
+    "label": "Москва",
+    "initial": "Москва"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_groups_page:10f96aw",
+    "kind": "text",
+    "page": "/flyvision-2026/groups",
+    "label": "Россия",
+    "initial": "Россия"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_groups_page:1vu8z68",
+    "kind": "text",
+    "page": "/flyvision-2026/groups",
+    "label": "Санкт-Петербург",
+    "initial": "Санкт-Петербург"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_groups_page:17g4ix9",
+    "kind": "text",
+    "page": "/flyvision-2026/groups",
+    "label": "Норвегия",
+    "initial": "Норвегия"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_groups_page:1tb8twt",
+    "kind": "text",
+    "page": "/flyvision-2026/groups",
+    "label": "Новосибирск",
+    "initial": "Новосибирск"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_groups_page:1jnjhv5",
+    "kind": "text",
+    "page": "/flyvision-2026/groups",
+    "label": "Казань",
+    "initial": "Казань"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_groups_page:18uqs7g",
+    "kind": "text",
+    "page": "/flyvision-2026/groups",
+    "label": "Мурманск",
+    "initial": "Мурманск"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_groups_page:z3vlx9",
+    "kind": "text",
+    "page": "/flyvision-2026/groups",
+    "label": "Владивосток",
+    "initial": "Владивосток"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_groups_page:1lsjuss",
+    "kind": "text",
+    "page": "/flyvision-2026/groups",
+    "label": "Беларусь",
+    "initial": "Беларусь"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_groups_page:4l4z14",
+    "kind": "text",
+    "page": "/flyvision-2026/groups",
+    "label": "Омск",
+    "initial": "Омск"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_groups_page:1n7wcg7",
+    "kind": "text",
+    "page": "/flyvision-2026/groups",
+    "label": "УЧАСТНИКИ",
+    "initial": "УЧАСТНИКИ"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_groups_page:vbxrm1",
+    "kind": "text",
+    "page": "/flyvision-2026/groups",
+    "label": "FLYVISION SONG CONTEST 2026",
+    "initial": "FLYVISION SONG CONTEST 2026"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_groups_page:uplw6c",
+    "kind": "text",
+    "page": "/flyvision-2026/groups",
+    "label": "9 отрядов  ·  9 городов",
+    "initial": "9 отрядов  ·  9 городов"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_groups_page:1h4oq5e",
+    "kind": "text",
+    "page": "/flyvision-2026/groups",
+    "label": "МУЗЫКА",
+    "initial": "МУЗЫКА"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_groups_page:sdorgs",
+    "kind": "text",
+    "page": "/flyvision-2026/groups",
+    "label": "ОБЪЕДИНЯЕТ",
+    "initial": "ОБЪЕДИНЯЕТ"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_groups_page:16ezltl",
+    "kind": "text",
+    "page": "/flyvision-2026/groups",
+    "label": "МИР",
+    "initial": "МИР"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_groups_page:12s3mp5",
+    "kind": "text",
+    "page": "/flyvision-2026/groups",
+    "label": "Все",
+    "initial": "Все"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_groups_page:cba1e",
+    "kind": "text",
+    "page": "/flyvision-2026/groups",
+    "label": "Россия",
+    "initial": "Россия"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_groups_page:4d6g9d",
+    "kind": "text",
+    "page": "/flyvision-2026/groups",
+    "label": "Европа",
+    "initial": "Европа"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_groups_page:apvzh6",
+    "kind": "text",
+    "page": "/flyvision-2026/groups",
+    "label": "Карточки",
+    "initial": "Карточки"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_groups_page:10w3bmc",
+    "kind": "text",
+    "page": "/flyvision-2026/groups",
+    "label": "Глобус",
+    "initial": "Глобус"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_groups_page:1msbzhe",
+    "kind": "text",
+    "page": "/flyvision-2026/groups",
+    "label": "ОТРЯД",
+    "initial": "ОТРЯД"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_groups_page:1b8k49u",
+    "kind": "text",
+    "page": "/flyvision-2026/groups",
+    "label": "Отряд",
+    "initial": "Отряд"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_groups_page:11qe1rs",
+    "kind": "text",
+    "page": "/flyvision-2026/groups",
+    "label": "Материал ВКонтакте ↗",
+    "initial": "Материал ВКонтакте ↗"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_guests_page:1mwft0e",
+    "kind": "text",
+    "page": "/flyvision-2026/guests",
+    "label": "Пародийные номера",
+    "initial": "Пародийные номера"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_guests_page:1ua7v3k",
+    "kind": "text",
+    "page": "/flyvision-2026/guests",
+    "label": "Музыкальные номера первого концерта Flyvision, вдохновлённые артистами из разных стран.",
+    "initial": "Музыкальные номера первого концерта Flyvision, вдохновлённые артистами из разных стран."
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_guests_page:1ky2u70",
+    "kind": "text",
+    "page": "/flyvision-2026/guests",
+    "label": "AKYLAS FERTO",
+    "initial": "AKYLAS FERTO"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_guests_page:e572nl",
+    "kind": "text",
+    "page": "/flyvision-2026/guests",
+    "label": "BZIKEBI ON REPLAY",
+    "initial": "BZIKEBI ON REPLAY"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_guests_page:1px2fcf",
+    "kind": "text",
+    "page": "/flyvision-2026/guests",
+    "label": "LADY GAGA",
+    "initial": "LADY GAGA"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_guests_page:1txf3sk",
+    "kind": "text",
+    "page": "/flyvision-2026/guests",
+    "label": "ПАРОДИЙНЫЕ НОМЕРА",
+    "initial": "ПАРОДИЙНЫЕ НОМЕРА"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_guests_page:vbxrm1",
+    "kind": "text",
+    "page": "/flyvision-2026/guests",
+    "label": "FLYVISION SONG CONTEST 2026",
+    "initial": "FLYVISION SONG CONTEST 2026"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_guests_page:jd0nxn",
+    "kind": "text",
+    "page": "/flyvision-2026/guests",
+    "label": "Номера исполнили участники проекта. Артисты, чьи образы использованы, на концерте не выступали.",
+    "initial": "Номера исполнили участники проекта. Артисты, чьи образы использованы, на концерте не выступали."
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_guests_page:b14zky",
+    "kind": "text",
+    "page": "/flyvision-2026/guests",
+    "label": "О НОМЕРЕ",
+    "initial": "О НОМЕРЕ"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_lady-gaga_page:ymqy0w",
+    "kind": "text",
+    "page": "/flyvision-2026/lady-gaga",
+    "label": "Lady Gaga · Bad Romance",
+    "initial": "Lady Gaga · Bad Romance"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_lady-gaga_page:8ievif",
+    "kind": "text",
+    "page": "/flyvision-2026/lady-gaga",
+    "label": "Пародийный музыкальный номер первого концерта Flyvision.",
+    "initial": "Пародийный музыкальный номер первого концерта Flyvision."
+  },
+  {
+    "id": "visual:image:app_flyvision-2026_lady-gaga_page:hoim41",
+    "kind": "image",
+    "page": "/flyvision-2026/lady-gaga",
+    "label": "guest-usa-2.jpg",
+    "initial": "/images/guest-usa-2.jpg"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_lady-gaga_page:109ywxa",
+    "kind": "text",
+    "page": "/flyvision-2026/lady-gaga",
+    "label": "США",
+    "initial": "США"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_lady-gaga_page:kkxvrf",
+    "kind": "text",
+    "page": "/flyvision-2026/lady-gaga",
+    "label": "LADY GAGA — BAD ROMANCE",
+    "initial": "LADY GAGA — BAD ROMANCE"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_lady-gaga_page:1vymn7w",
+    "kind": "text",
+    "page": "/flyvision-2026/lady-gaga",
+    "label": "В программе первого Flyvision был пародийный номер «Bad Romance», вдохновлённый сценическим образом ",
+    "initial": "В программе первого Flyvision был пародийный номер «Bad Romance», вдохновлённый сценическим образом Lady Gaga. Его исполнили участники проекта; сама певица на концерте не выступала."
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_lady-gaga_page:1t888vo",
+    "kind": "text",
+    "page": "/flyvision-2026/lady-gaga",
+    "label": "На этой странице собраны материалы номера из архива выпуска.",
+    "initial": "На этой странице собраны материалы номера из архива выпуска."
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_lady-gaga_page:1f1dy0n",
+    "kind": "text",
+    "page": "/flyvision-2026/lady-gaga",
+    "label": "ВЫСТУПЛЕНИЕ",
+    "initial": "ВЫСТУПЛЕНИЕ"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_layout:1ntyt1o",
+    "kind": "text",
+    "page": "/flyvision-2026",
+    "label": "Материалы первого концерта Flyvision в Ульяновске.",
+    "initial": "Материалы первого концерта Flyvision в Ульяновске."
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_layout:1gqdpvg",
+    "kind": "text",
+    "page": "/flyvision-2026",
+    "label": "Flyvision 2026",
+    "initial": "Flyvision 2026"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_layout:1omv81q",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "Карта первого концерта",
+    "initial": "Карта первого концерта"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_layout:1uc43gq",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "Интерактивная карта команд и номеров первого концерта Flyvision.",
+    "initial": "Интерактивная карта команд и номеров первого концерта Flyvision."
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:p9u9y9",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "ОТРЯД 3",
+    "initial": "ОТРЯД 3"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:17g4ix9",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "Норвегия",
+    "initial": "Норвегия"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:10z178f",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "Александр Рыбак",
+    "initial": "Александр Рыбак"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:q3t316",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "ОТРЯД 6",
+    "initial": "ОТРЯД 6"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:13qpw91",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "Россия, Мурманск",
+    "initial": "Россия, Мурманск"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:1aoqbpw",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "Анна Немченко",
+    "initial": "Анна Немченко"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:ozuo9a",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "ОТРЯД 2",
+    "initial": "ОТРЯД 2"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:a68iev",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "Россия, Санкт-Петербург",
+    "initial": "Россия, Санкт-Петербург"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:u4oozz",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "Поли Котик",
+    "initial": "Поли Котик"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:opv2kb",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "ОТРЯД 1",
+    "initial": "ОТРЯД 1"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:1msrann",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "Россия, Москва",
+    "initial": "Россия, Москва"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:1l6m93i",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "Вики Шоу",
+    "initial": "Вики Шоу"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:m7ynbk",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "ОТРЯД 8",
+    "initial": "ОТРЯД 8"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:1lsjuss",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "Беларусь",
+    "initial": "Беларусь"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:4tibk8",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "Ёлка Прованс",
+    "initial": "Ёлка Прованс"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:ptthc7",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "ОТРЯД 5",
+    "initial": "ОТРЯД 5"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:18109pk",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "Россия, Казань",
+    "initial": "Россия, Казань"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:164h1qm",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "Марьяна Локель",
+    "initial": "Марьяна Локель"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:85d2b6",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "Ульяновск",
+    "initial": "Ульяновск"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:s0c8cy",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "Место проведения",
+    "initial": "Место проведения"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:pjtvn8",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "ОТРЯД 4",
+    "initial": "ОТРЯД 4"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:1xj0u12",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "Россия, Новосибирск",
+    "initial": "Россия, Новосибирск"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:1mzpwea",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "Дискотека Авария",
+    "initial": "Дискотека Авария"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:mhy90j",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "ОТРЯД 9",
+    "initial": "ОТРЯД 9"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:1sj0q59",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "Россия, Омск",
+    "initial": "Россия, Омск"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:kog1qj",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "Надежда Кадышева",
+    "initial": "Надежда Кадышева"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:qdsoq5",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "ОТРЯД 7",
+    "initial": "ОТРЯД 7"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:y8scxy",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "Россия, Владивосток",
+    "initial": "Россия, Владивосток"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:11dx329",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "Ваня Дмитриенко",
+    "initial": "Ваня Дмитриенко"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:2hc6og",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "Греция",
+    "initial": "Греция"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:qtsl14",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "AKYLAS — FERTO",
+    "initial": "AKYLAS — FERTO"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:2tz125",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "Грузия",
+    "initial": "Грузия"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:rfu05p",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "BZIKEBI — On Replay",
+    "initial": "BZIKEBI — On Replay"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:x4f444",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "США",
+    "initial": "США"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_map_page:1i9nl3t",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "LADY GAGA — Bad Romance",
+    "initial": "LADY GAGA — Bad Romance"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_map_page:rh268z",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "Авторы проекта — Екатерина Тарасова и Михаил Бабаев. Образы гостей из Греции, Грузии и США исполнили",
+    "initial": "Авторы проекта — Екатерина Тарасова и Михаил Бабаев. Образы гостей из Греции, Грузии и США исполнили участники Flyvision."
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_map_page:19tv4mh",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "ВЕДУЩИЕ",
+    "initial": "ВЕДУЩИЕ"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_map_page:8lxclf",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "В первом концерте Flyvision были представлены пародийные сценические образы ведущих. Их исполнили уч",
+    "initial": "В первом концерте Flyvision были представлены пародийные сценические образы ведущих. Их исполнили участники проекта; Сергей Лазарев и Лера Кудрявцева на концерте не выступали."
+  },
+  {
+    "id": "visual:image:app_flyvision-2026_map_page:zm6h8z",
+    "kind": "image",
+    "page": "/flyvision-2026/map",
+    "label": "hosts.jpg",
+    "initial": "/images/hosts.jpg"
+  },
+  {
+    "id": "visual:image:app_flyvision-2026_map_page:s04voe",
+    "kind": "image",
+    "page": "/flyvision-2026/map",
+    "label": "judges.jpg",
+    "initial": "/images/judges.jpg"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_map_page:kpbxjb",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "ЖЮРИ",
+    "initial": "ЖЮРИ"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_map_page:ikn9ko",
+    "kind": "text",
+    "page": "/flyvision-2026/map",
+    "label": "В выпуске были представлены пародийные сценические образы членов жюри. Их исполнили участники проект",
+    "initial": "В выпуске были представлены пародийные сценические образы членов жюри. Их исполнили участники проекта; перечисленные артисты на концерте не выступали."
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_page:1atljx4",
+    "kind": "text",
+    "page": "/flyvision-2026",
+    "label": "Первый концерт · 2026",
+    "initial": "Первый концерт · 2026"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_page:1ip2qpb",
+    "kind": "text",
+    "page": "/flyvision-2026",
+    "label": "Первый концерт Flyvision прошёл 16 июня 2026 года в Ульяновске.",
+    "initial": "Первый концерт Flyvision прошёл 16 июня 2026 года в Ульяновске."
+  },
+  {
+    "id": "visual:image:app_flyvision-2026_page:vfqr02",
+    "kind": "image",
+    "page": "/flyvision-2026",
+    "label": "Flyvision 2026",
+    "initial": "/images/flyvision-2026-logo.png"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_page:qctzyt",
+    "kind": "text",
+    "page": "/flyvision-2026",
+    "label": "История",
+    "initial": "История"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_page:1kzgjr",
+    "kind": "text",
+    "page": "/flyvision-2026",
+    "label": "Участники",
+    "initial": "Участники"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_page:rmmhmr",
+    "kind": "text",
+    "page": "/flyvision-2026",
+    "label": "Ведущие и жюри",
+    "initial": "Ведущие и жюри"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_page:exmikg",
+    "kind": "text",
+    "page": "/flyvision-2026",
+    "label": "Результаты",
+    "initial": "Результаты"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_page:1e0ncx4",
+    "kind": "text",
+    "page": "/flyvision-2026",
+    "label": "Медиа",
+    "initial": "Медиа"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_page:ssk6tp",
+    "kind": "text",
+    "page": "/flyvision-2026",
+    "label": "Первый концерт",
+    "initial": "Первый концерт"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_page:19qzg4l",
+    "kind": "text",
+    "page": "/flyvision-2026",
+    "label": "От идеи — к первой сцене",
+    "initial": "От идеи — к первой сцене"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_page:h35uo9",
+    "kind": "text",
+    "page": "/flyvision-2026",
+    "label": "16 июня 2026 года в Ульяновске прошёл первый концерт Flyvision. Вожатые девяти отрядов подготовили м",
+    "initial": "16 июня 2026 года в Ульяновске прошёл первый концерт Flyvision. Вожатые девяти отрядов подготовили музыкальные номера для детей лагеря «Компас»."
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_page:1h11z32",
+    "kind": "text",
+    "page": "/flyvision-2026",
+    "label": "История проекта ↗",
+    "initial": "История проекта ↗"
+  },
+  {
+    "id": "visual:image:app_flyvision-2026_page:1yvg0im",
+    "kind": "background",
+    "page": "/flyvision-2026",
+    "label": "slide-6.jpg",
+    "initial": "/images/slide-6.jpg"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_page:1gvon8b",
+    "kind": "text",
+    "page": "/flyvision-2026",
+    "label": "ОТРЯДЫ",
+    "initial": "ОТРЯДЫ"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_page:1atokti",
+    "kind": "text",
+    "page": "/flyvision-2026",
+    "label": "9 отрядов · Россия, Норвегия и Беларусь",
+    "initial": "9 отрядов · Россия, Норвегия и Беларусь"
+  },
+  {
+    "id": "visual:image:app_flyvision-2026_page:1nmooy2",
+    "kind": "background",
+    "page": "/flyvision-2026",
+    "label": "guests-2026.jpg",
+    "initial": "/images/guests-2026.jpg"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_page:r7z5zj",
+    "kind": "text",
+    "page": "/flyvision-2026",
+    "label": "ГОСТИ",
+    "initial": "ГОСТИ"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_page:687sr",
+    "kind": "text",
+    "page": "/flyvision-2026",
+    "label": "Греция · Грузия · США",
+    "initial": "Греция · Грузия · США"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_page:rcmvxs",
+    "kind": "text",
+    "page": "/flyvision-2026",
+    "label": "Ведущие и жюри",
+    "initial": "Ведущие и жюри"
+  },
+  {
+    "id": "visual:image:app_flyvision-2026_page:zm6h8z",
+    "kind": "image",
+    "page": "/flyvision-2026",
+    "label": "Ведущие конкурса",
+    "initial": "/images/hosts.jpg"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_page:168pjxl",
+    "kind": "text",
+    "page": "/flyvision-2026",
+    "label": "Ведущие",
+    "initial": "Ведущие"
+  },
+  {
+    "id": "visual:image:app_flyvision-2026_page:s04voe",
+    "kind": "image",
+    "page": "/flyvision-2026",
+    "label": "Жюри конкурса",
+    "initial": "/images/judges.jpg"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_page:158m9rb",
+    "kind": "text",
+    "page": "/flyvision-2026",
+    "label": "Жюри",
+    "initial": "Жюри"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_page:1czm4ee",
+    "kind": "text",
+    "page": "/flyvision-2026",
+    "label": "Результаты первого конкурса",
+    "initial": "Результаты первого конкурса"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_page:sz5fkp",
+    "kind": "text",
+    "page": "/flyvision-2026",
+    "label": "Официальная итоговая таблица будет добавлена после проверки архивных материалов.",
+    "initial": "Официальная итоговая таблица будет добавлена после проверки архивных материалов."
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_page:c6220u",
+    "kind": "text",
+    "page": "/flyvision-2026",
+    "label": "Моменты концерта",
+    "initial": "Моменты концерта"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_page:22rbn5",
+    "kind": "text",
+    "page": "/flyvision-2026",
+    "label": "Медиа ↗",
+    "initial": "Медиа ↗"
+  },
+  {
+    "id": "visual:image:app_flyvision-2026_page:1glf127",
+    "kind": "image",
+    "page": "/flyvision-2026",
+    "label": "Первый концерт Flyvision",
+    "initial": "/images/slide-1.jpg"
+  },
+  {
+    "id": "visual:image:app_flyvision-2026_page:3nk1aa",
+    "kind": "image",
+    "page": "/flyvision-2026",
+    "label": "Фото из архива Flyvision",
+    "initial": "/images/slide-2.jpg"
+  },
+  {
+    "id": "visual:image:app_flyvision-2026_page:1rs114l",
+    "kind": "image",
+    "page": "/flyvision-2026",
+    "label": "Архивное фото Flyvision",
+    "initial": "/images/slide-3.jpg"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:opv2kb",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "ОТРЯД 1",
+    "initial": "ОТРЯД 1"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:1msrann",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "Россия, Москва",
+    "initial": "Россия, Москва"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:1l6m93i",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "Вики Шоу",
+    "initial": "Вики Шоу"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:ozuo9a",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "ОТРЯД 2",
+    "initial": "ОТРЯД 2"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:a68iev",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "Россия, Санкт-Петербург",
+    "initial": "Россия, Санкт-Петербург"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:u4oozz",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "Поли Котик",
+    "initial": "Поли Котик"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:p9u9y9",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "ОТРЯД 3",
+    "initial": "ОТРЯД 3"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:17g4ix9",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "Норвегия",
+    "initial": "Норвегия"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:10z178f",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "Александр Рыбак",
+    "initial": "Александр Рыбак"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:pjtvn8",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "ОТРЯД 4",
+    "initial": "ОТРЯД 4"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:d8g7bs",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "Россия, Сибирь",
+    "initial": "Россия, Сибирь"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:jsfaim",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "Диско,тека Авария",
+    "initial": "Диско,тека Авария"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:ptthc7",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "ОТРЯД 5",
+    "initial": "ОТРЯД 5"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:18109pk",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "Россия, Казань",
+    "initial": "Россия, Казань"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:164h1qm",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "Марьяна Локель",
+    "initial": "Марьяна Локель"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:q3t316",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "ОТРЯД 6",
+    "initial": "ОТРЯД 6"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:13qpw91",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "Россия, Мурманск",
+    "initial": "Россия, Мурманск"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:1aoqbpw",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "Анна Немченко",
+    "initial": "Анна Немченко"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:qdsoq5",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "ОТРЯД 7",
+    "initial": "ОТРЯД 7"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:y8scxy",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "Россия, Владивосток",
+    "initial": "Россия, Владивосток"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:11dx329",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "Ваня Дмитриенко",
+    "initial": "Ваня Дмитриенко"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:m7ynbk",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "ОТРЯД 8",
+    "initial": "ОТРЯД 8"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:1lsjuss",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "Беларусь",
+    "initial": "Беларусь"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:4tibk8",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "Ёлка Прованс",
+    "initial": "Ёлка Прованс"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:mhy90j",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "ОТРЯД 9",
+    "initial": "ОТРЯД 9"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:1sj0q59",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "Россия, Омск",
+    "initial": "Россия, Омск"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:kog1qj",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "Надежда Кадышева",
+    "initial": "Надежда Кадышева"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:85d2b6",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "Ульяновск",
+    "initial": "Ульяновск"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:s0c8cy",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "Место проведения",
+    "initial": "Место проведения"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:2hc6og",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "Греция",
+    "initial": "Греция"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:qtsl14",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "AKYLAS — FERTO",
+    "initial": "AKYLAS — FERTO"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:2tz125",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "Грузия",
+    "initial": "Грузия"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:rfu05p",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "BZIKEBI — On Replay",
+    "initial": "BZIKEBI — On Replay"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:x4f444",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "США",
+    "initial": "США"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_id_page:1i9nl3t",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "LADY GAGA — Bad Romance",
+    "initial": "LADY GAGA — Bad Romance"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_team_id_page:12s79s9",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "СТРАНИЦА НЕ НАЙДЕНА",
+    "initial": "СТРАНИЦА НЕ НАЙДЕНА"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_team_id_page:as05xs",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "Такой страницы не существует.",
+    "initial": "Такой страницы не существует."
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_team_id_page:166ls0l",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "← ВЕРНУТЬСЯ К КАРТЕ",
+    "initial": "← ВЕРНУТЬСЯ К КАРТЕ"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_team_id_page:15erjs6",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "Номер по мотивам:",
+    "initial": "Номер по мотивам:"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_team_id_page:8re82b",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "Материал первого выпуска об отряде, представлявшем",
+    "initial": "Материал первого выпуска об отряде, представлявшем"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_team_id_page:j9vye7",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": ". Указанный артист — источник музыкального или сценического образа; оригинальный исполнитель в конце",
+    "initial": ". Указанный артист — источник музыкального или сценического образа; оригинальный исполнитель в концерте не участвовал."
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_team_id_page:1wrw8pl",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "Пародийный сценический номер, вдохновлённый этим музыкальным образом. Его исполнили участники Flyvis",
+    "initial": "Пародийный сценический номер, вдохновлённый этим музыкальным образом. Его исполнили участники Flyvision, а не оригинальный артист."
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_team_id_page:z9bypu",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "Первый концерт Flyvision состоялся 16 июня 2026 года в Ульяновске, в лагере «Компас».",
+    "initial": "Первый концерт Flyvision состоялся 16 июня 2026 года в Ульяновске, в лагере «Компас»."
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_team_id_page:xvph8u",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "СМОТРЕТЬ В VK →",
+    "initial": "СМОТРЕТЬ В VK →"
+  },
+  {
+    "id": "visual:text:app_flyvision-2026_team_id_page:1yu6kwk",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "← К КАРТЕ",
+    "initial": "← К КАРТЕ"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_layout:fwadis",
+    "kind": "text",
+    "page": "/flyvision-2026/team",
+    "label": "Участники первого концерта",
+    "initial": "Участники первого концерта"
+  },
+  {
+    "id": "visual:text:value:app_flyvision-2026_team_layout:14ijyiy",
+    "kind": "text",
+    "page": "/flyvision-2026/team",
+    "label": "Профили команд и участников первого концерта Flyvision.",
+    "initial": "Профили команд и участников первого концерта Flyvision."
+  },
+  {
+    "id": "visual:text:value:app_history-concerts_page:i9rq0f",
+    "kind": "text",
+    "page": "/history-concerts",
+    "label": "История концертов",
+    "initial": "История концертов"
+  },
+  {
+    "id": "visual:text:value:app_history-concerts_page:1dogxke",
+    "kind": "text",
+    "page": "/history-concerts",
+    "label": "Архив завершённых концертов Flyvision.",
+    "initial": "Архив завершённых концертов Flyvision."
+  },
+  {
+    "id": "visual:text:value:app_history-concerts_page:85d2b6",
+    "kind": "text",
+    "page": "/history-concerts",
+    "label": "Ульяновск",
+    "initial": "Ульяновск"
+  },
+  {
+    "id": "visual:text:value:app_history-concerts_page:4e60b3",
+    "kind": "text",
+    "page": "/history-concerts",
+    "label": "Первый концерт",
+    "initial": "Первый концерт"
+  },
+  {
+    "id": "visual:text:value:app_history-concerts_page:1u4casv",
+    "kind": "text",
+    "page": "/history-concerts",
+    "label": "Концертов",
+    "initial": "Концертов"
+  },
+  {
+    "id": "visual:text:value:app_history-concerts_page:zrullf",
+    "kind": "text",
+    "page": "/history-concerts",
+    "label": "Участников",
+    "initial": "Участников"
+  },
+  {
+    "id": "visual:text:value:app_history-concerts_page:h0jr0e",
+    "kind": "text",
+    "page": "/history-concerts",
+    "label": "Городов",
+    "initial": "Городов"
+  },
+  {
+    "id": "visual:text:value:app_history-concerts_page:1xch8ru",
+    "kind": "text",
+    "page": "/history-concerts",
+    "label": "Победителей",
+    "initial": "Победителей"
+  },
+  {
+    "id": "visual:text:app_history-concerts_page:1180ktp",
+    "kind": "text",
+    "page": "/history-concerts",
+    "label": "История концертов",
+    "initial": "История концертов"
+  },
+  {
+    "id": "visual:text:app_history-concerts_page:c8qqn3",
+    "kind": "text",
+    "page": "/history-concerts",
+    "label": "Все годы",
+    "initial": "Все годы"
+  },
+  {
+    "id": "visual:text:app_history-concerts_page:1fmguff",
+    "kind": "text",
+    "page": "/history-concerts",
+    "label": "Победитель ·",
+    "initial": "Победитель ·"
+  },
+  {
+    "id": "visual:text:app_history-concerts_page:510t1o",
+    "kind": "text",
+    "page": "/history-concerts",
+    "label": "Открыть архив ↗",
+    "initial": "Открыть архив ↗"
+  },
+  {
+    "id": "visual:image:app_history-concerts_page:16ncos0",
+    "kind": "image",
+    "page": "/history-concerts",
+    "label": "Фото в пустом месте",
+    "initial": ""
+  },
+  {
+    "id": "visual:text:app_history-concerts_page:u4uq1q",
+    "kind": "text",
+    "page": "/history-concerts",
+    "label": "Предстоящий выпуск ·",
+    "initial": "Предстоящий выпуск ·"
+  },
+  {
+    "id": "visual:text:app_history-concerts_page:wavtl",
+    "kind": "text",
+    "page": "/history-concerts",
+    "label": "Следующий выпуск",
+    "initial": "Следующий выпуск"
+  },
+  {
+    "id": "visual:text:app_history-concerts_page:w1fsgy",
+    "kind": "text",
+    "page": "/history-concerts",
+    "label": "Flyvision China · 2027 ↗",
+    "initial": "Flyvision China · 2027 ↗"
+  },
+  {
+    "id": "visual:text:value:app_journey_page:e5fltm",
+    "kind": "text",
+    "page": "/journey",
+    "label": "Путешествие Flyvision",
+    "initial": "Путешествие Flyvision"
+  },
+  {
+    "id": "visual:text:value:app_journey_page:gvdg3p",
+    "kind": "text",
+    "page": "/journey",
+    "label": "Города и история выпусков Flyvision.",
+    "initial": "Города и история выпусков Flyvision."
+  },
+  {
+    "id": "visual:text:value:app_journey_page:85d2b6",
+    "kind": "text",
+    "page": "/journey",
+    "label": "Ульяновск",
+    "initial": "Ульяновск"
+  },
+  {
+    "id": "visual:text:value:app_journey_page:10f96aw",
+    "kind": "text",
+    "page": "/journey",
+    "label": "Россия",
+    "initial": "Россия"
+  },
+  {
+    "id": "visual:text:value:app_journey_page:wfdk2a",
+    "kind": "text",
+    "page": "/journey",
+    "label": "Пекин",
+    "initial": "Пекин"
+  },
+  {
+    "id": "visual:text:value:app_journey_page:t19z84",
+    "kind": "text",
+    "page": "/journey",
+    "label": "Китай",
+    "initial": "Китай"
+  },
+  {
+    "id": "visual:text:value:app_journey_page:aqq0ds",
+    "kind": "text",
+    "page": "/journey",
+    "label": "Конкурсов",
+    "initial": "Конкурсов"
+  },
+  {
+    "id": "visual:text:value:app_journey_page:h0jr0e",
+    "kind": "text",
+    "page": "/journey",
+    "label": "Городов",
+    "initial": "Городов"
+  },
+  {
+    "id": "visual:text:value:app_journey_page:uhe5it",
+    "kind": "text",
+    "page": "/journey",
+    "label": "Стран",
+    "initial": "Стран"
+  },
+  {
+    "id": "visual:text:value:app_journey_page:1of9zwc",
+    "kind": "text",
+    "page": "/journey",
+    "label": "Расстояние",
+    "initial": "Расстояние"
+  },
+  {
+    "id": "visual:text:app_journey_page:1aoo1ao",
+    "kind": "text",
+    "page": "/journey",
+    "label": "Путешествие Flyvision",
+    "initial": "Путешествие Flyvision"
+  },
+  {
+    "id": "visual:text:app_journey_page:dngknf",
+    "kind": "text",
+    "page": "/journey",
+    "label": "История конкурса, рассказанная через города его выпусков.",
+    "initial": "История конкурса, рассказанная через города его выпусков."
+  },
+  {
+    "id": "visual:text:app_journey_page:1wpwzff",
+    "kind": "text",
+    "page": "/journey",
+    "label": "● Завершённый выпуск",
+    "initial": "● Завершённый выпуск"
+  },
+  {
+    "id": "visual:text:app_journey_page:i2a44z",
+    "kind": "text",
+    "page": "/journey",
+    "label": "○ Будущий выпуск",
+    "initial": "○ Будущий выпуск"
+  },
+  {
+    "id": "visual:text:app_journey_page:sxthay",
+    "kind": "text",
+    "page": "/journey",
+    "label": "Расстояние — сумма кратчайших географических дуг между городами завершённых выпусков. Города отражаю",
+    "initial": "Расстояние — сумма кратчайших географических дуг между городами завершённых выпусков. Города отражают айдентику конкурсов."
+  },
+  {
+    "id": "visual:text:value:app_journey_page:1eor6xh",
+    "kind": "text",
+    "page": "/journey",
+    "label": "Для части выпусков координаты ещё не добавлены.",
+    "initial": " Для части выпусков координаты ещё не добавлены."
+  },
+  {
+    "id": "visual:text:app_journey_page:uxih9q",
+    "kind": "text",
+    "page": "/journey",
+    "label": "Хронология",
+    "initial": "Хронология"
+  },
+  {
+    "id": "visual:text:value:app_media_page:1fmiode",
+    "kind": "text",
+    "page": "/media",
+    "label": "Медиа",
+    "initial": "Медиа"
+  },
+  {
+    "id": "visual:text:value:app_media_page:1abr0c1",
+    "kind": "text",
+    "page": "/media",
+    "label": "Опубликованные фото и видео Flyvision.",
+    "initial": "Опубликованные фото и видео Flyvision."
+  },
+  {
+    "id": "visual:text:app_media_page:1ndumy0",
+    "kind": "text",
+    "page": "/media",
+    "label": "Flyvision",
+    "initial": "Flyvision"
+  },
+  {
+    "id": "visual:text:app_media_page:1e0ncx4",
+    "kind": "text",
+    "page": "/media",
+    "label": "Медиа",
+    "initial": "Медиа"
+  },
+  {
+    "id": "visual:text:app_media_page:1qpz0bh",
+    "kind": "text",
+    "page": "/media",
+    "label": "Фото и видео появляются здесь после публикации.",
+    "initial": "Фото и видео появляются здесь после публикации."
+  },
+  {
+    "id": "visual:text:app_media_page:qz3igm",
+    "kind": "text",
+    "page": "/media",
+    "label": "Фотоальбомы",
+    "initial": "Фотоальбомы"
+  },
+  {
+    "id": "visual:text:app_media_page:1ybxgro",
+    "kind": "text",
+    "page": "/media",
+    "label": "Видео",
+    "initial": "Видео"
+  },
+  {
+    "id": "visual:text:app_media_page:4pbafi",
+    "kind": "text",
+    "page": "/media",
+    "label": "Смотреть ↗",
+    "initial": "Смотреть ↗"
+  },
+  {
+    "id": "visual:text:app_media_page:ithzvt",
+    "kind": "text",
+    "page": "/media",
+    "label": "Опубликованных материалов пока нет. О первом концерте можно узнать в архиве.",
+    "initial": "Опубликованных материалов пока нет. О первом концерте можно узнать в архиве."
+  },
+  {
+    "id": "visual:text:app_media_page:1smjgli",
+    "kind": "text",
+    "page": "/media",
+    "label": "Архив первого концерта ↗",
+    "initial": "Архив первого концерта ↗"
+  },
+  {
+    "id": "visual:text:value:app_news_slug_page:arxgbh",
+    "kind": "text",
+    "page": "/news/[slug]",
+    "label": "Материал не найден",
+    "initial": "Материал не найден"
+  },
+  {
+    "id": "visual:text:app_news_slug_page:eid1sb",
+    "kind": "text",
+    "page": "/news/[slug]",
+    "label": "← Ко всем материалам",
+    "initial": "← Ко всем материалам"
+  },
+  {
+    "id": "visual:text:value:app_news_beijing_page:1adfsrd",
+    "kind": "text",
+    "page": "/news/beijing",
+    "label": "Flyvision China — Пекин 2027",
+    "initial": "Flyvision China — Пекин 2027"
+  },
+  {
+    "id": "visual:text:value:app_news_beijing_page:1wkwnd",
+    "kind": "text",
+    "page": "/news/beijing",
+    "label": "Следующий выпуск Flyvision оформлен в теме China · Пекин 2027.",
+    "initial": "Следующий выпуск Flyvision оформлен в теме China · Пекин 2027."
+  },
+  {
+    "id": "visual:text:app_news_beijing_page:lg733h",
+    "kind": "text",
+    "page": "/news/beijing",
+    "label": "СЛЕДУЮЩИЙ ВЫПУСК · 2027",
+    "initial": "СЛЕДУЮЩИЙ ВЫПУСК · 2027"
+  },
+  {
+    "id": "visual:text:app_news_beijing_page:wc2kpb",
+    "kind": "text",
+    "page": "/news/beijing",
+    "label": "FLYVISION CHINA В ПЕКИНЕ",
+    "initial": "FLYVISION CHINA В ПЕКИНЕ"
+  },
+  {
+    "id": "visual:text:app_news_beijing_page:91oy5v",
+    "kind": "text",
+    "page": "/news/beijing",
+    "label": "Пекин — творческая айдентика следующего выпуска. Дата, фактическая площадка и программа появятся пос",
+    "initial": "Пекин — творческая айдентика следующего выпуска. Дата, фактическая площадка и программа появятся после подтверждения."
+  },
+  {
+    "id": "visual:text:app_news_beijing_page:1rfj6og",
+    "kind": "text",
+    "page": "/news/beijing",
+    "label": "О проекте Flyvision China",
+    "initial": "О проекте Flyvision China"
+  },
+  {
+    "id": "visual:image:app_news_beijing_page:wxujab",
+    "kind": "background",
+    "page": "/news/beijing",
+    "label": "china-venue-1.jpg",
+    "initial": "/images/china-venue-1.jpg"
+  },
+  {
+    "id": "visual:text:app_news_beijing_page:1to4ply",
+    "kind": "text",
+    "page": "/news/beijing",
+    "label": "КИТАЙ · ПЕКИН",
+    "initial": "КИТАЙ · ПЕКИН"
+  },
+  {
+    "id": "visual:text:app_news_beijing_page:i7q1um",
+    "kind": "text",
+    "page": "/news/beijing",
+    "label": "НОВАЯ ГЛАВА FLYVISION",
+    "initial": "НОВАЯ ГЛАВА FLYVISION"
+  },
+  {
+    "id": "visual:text:app_news_beijing_page:q5ghkb",
+    "kind": "text",
+    "page": "/news/beijing",
+    "label": "Новый выпуск использует китайскую культурную айдентику. Подробности программы будут опубликованы по ",
+    "initial": "Новый выпуск использует китайскую культурную айдентику. Подробности программы будут опубликованы по мере подготовки."
+  },
+  {
+    "id": "visual:image:app_news_beijing_page:1pcf86u",
+    "kind": "background",
+    "page": "/news/beijing",
+    "label": "china-section-2.jpg",
+    "initial": "/images/china-section-2.jpg"
+  },
+  {
+    "id": "visual:text:value:app_news_page:7uixpf",
+    "kind": "text",
+    "page": "/news",
+    "label": "Новости",
+    "initial": "Новости"
+  },
+  {
+    "id": "visual:text:value:app_news_page:mh0bai",
+    "kind": "text",
+    "page": "/news",
+    "label": "Опубликованные новости Flyvision.",
+    "initial": "Опубликованные новости Flyvision."
+  },
+  {
+    "id": "visual:text:app_news_page:1ndumy0",
+    "kind": "text",
+    "page": "/news",
+    "label": "Flyvision",
+    "initial": "Flyvision"
+  },
+  {
+    "id": "visual:text:app_news_page:1h62df5",
+    "kind": "text",
+    "page": "/news",
+    "label": "Новости",
+    "initial": "Новости",
+    "english": "News"
+  },
+  {
+    "id": "visual:image:app_news_page:n9nrcw",
+    "kind": "image",
+    "page": "/news",
+    "label": "beijing-news-bg-v3.jpg",
+    "initial": "/images/beijing-news-bg-v3.jpg"
+  },
+  {
+    "id": "visual:text:app_news_page:z7klik",
+    "kind": "text",
+    "page": "/news",
+    "label": "Flyvision China · Пекин 2027",
+    "initial": "Flyvision China · Пекин 2027",
+    "english": "Flyvision China · Beijing 2027"
+  },
+  {
+    "id": "visual:text:value:app_page:ln5o9e",
+    "kind": "text",
+    "page": "/",
+    "label": "Москва",
+    "initial": "Москва"
+  },
+  {
+    "id": "visual:text:value:app_page:2dunc9",
+    "kind": "text",
+    "page": "/",
+    "label": "Moscow",
+    "initial": "Moscow"
+  },
+  {
+    "id": "visual:text:value:app_page:1vu8z68",
+    "kind": "text",
+    "page": "/",
+    "label": "Санкт-Петербург",
+    "initial": "Санкт-Петербург"
+  },
+  {
+    "id": "visual:text:value:app_page:hlqfnj",
+    "kind": "text",
+    "page": "/",
+    "label": "Saint Petersburg",
+    "initial": "Saint Petersburg"
+  },
+  {
+    "id": "visual:text:value:app_page:17g4ix9",
+    "kind": "text",
+    "page": "/",
+    "label": "Норвегия",
+    "initial": "Норвегия"
+  },
+  {
+    "id": "visual:text:value:app_page:1p64buf",
+    "kind": "text",
+    "page": "/",
+    "label": "Norway",
+    "initial": "Norway"
+  },
+  {
+    "id": "visual:text:value:app_page:1tb8twt",
+    "kind": "text",
+    "page": "/",
+    "label": "Новосибирск",
+    "initial": "Новосибирск"
+  },
+  {
+    "id": "visual:text:value:app_page:1h7o8tc",
+    "kind": "text",
+    "page": "/",
+    "label": "Novosibirsk",
+    "initial": "Novosibirsk"
+  },
+  {
+    "id": "visual:text:app_page:iixboq",
+    "kind": "text",
+    "page": "/",
+    "label": "Голосование открыто · Голосовать ↗",
+    "initial": "Голосование открыто · Голосовать ↗",
+    "english": "Voting is open · Vote ↗"
+  },
+  {
+    "id": "visual:text:app_page:bm6fzy",
+    "kind": "text",
+    "page": "/",
+    "label": "Новая глава Flyvision",
+    "initial": "Новая глава Flyvision",
+    "english": "A new chapter of Flyvision"
+  },
+  {
+    "id": "visual:text:app_page:1wkyo9q",
+    "kind": "text",
+    "page": "/",
+    "label": "О выпуске",
+    "initial": "О выпуске",
+    "english": "About the contest"
+  },
+  {
+    "id": "visual:text:app_page:191wcxt",
+    "kind": "text",
+    "page": "/",
+    "label": "Пекин — творческая айдентика выпуска",
+    "initial": "Пекин — творческая айдентика выпуска",
+    "english": "Beijing is the creative identity of the contest"
+  },
+  {
+    "id": "visual:text:app_page:1g8tsod",
+    "kind": "text",
+    "page": "/",
+    "label": "Flyvision Song Contest",
+    "initial": "Flyvision Song Contest"
+  },
+  {
+    "id": "visual:text:app_page:1s0oj45",
+    "kind": "text",
+    "page": "/",
+    "label": "Музыка, сцена и истории, которые мы создаём вместе.",
+    "initial": "Музыка, сцена и истории, которые мы создаём вместе.",
+    "english": "Music, the stage, and stories we create together."
+  },
+  {
+    "id": "visual:text:app_page:1adk8cv",
+    "kind": "text",
+    "page": "/",
+    "label": "О нас",
+    "initial": "О нас",
+    "english": "About us"
+  },
+  {
+    "id": "visual:text:app_page:1h62df5",
+    "kind": "text",
+    "page": "/",
+    "label": "Новости",
+    "initial": "Новости",
+    "english": "News"
+  },
+  {
+    "id": "visual:text:app_page:18zi7c4",
+    "kind": "text",
+    "page": "/",
+    "label": "Все новости ↗",
+    "initial": "Все новости ↗",
+    "english": "All news ↗"
+  },
+  {
+    "id": "visual:image:app_page:n9nrcw",
+    "kind": "image",
+    "page": "/",
+    "label": "beijing-news-bg-v3.jpg",
+    "initial": "/images/beijing-news-bg-v3.jpg"
+  },
+  {
+    "id": "visual:text:app_page:z7klik",
+    "kind": "text",
+    "page": "/",
+    "label": "Flyvision China · Пекин 2027",
+    "initial": "Flyvision China · Пекин 2027",
+    "english": "Flyvision China · Beijing 2027"
+  },
+  {
+    "id": "visual:text:app_page:wavtl",
+    "kind": "text",
+    "page": "/",
+    "label": "Следующий выпуск",
+    "initial": "Следующий выпуск",
+    "english": "Next contest"
+  },
+  {
+    "id": "visual:text:app_page:1kzgjr",
+    "kind": "text",
+    "page": "/",
+    "label": "Участники",
+    "initial": "Участники",
+    "english": "Participants"
+  },
+  {
+    "id": "visual:text:app_page:1fav272",
+    "kind": "text",
+    "page": "/",
+    "label": "Все участники ↗",
+    "initial": "Все участники ↗",
+    "english": "All participants ↗"
+  },
+  {
+    "id": "visual:text:app_page:1l11pun",
+    "kind": "text",
+    "page": "/",
+    "label": "Участники первого конкурса",
+    "initial": "Участники первого конкурса",
+    "english": "Participants of the first contest"
+  },
+  {
+    "id": "visual:text:app_page:1iqszoa",
+    "kind": "text",
+    "page": "/",
+    "label": "Все отряды ↗",
+    "initial": "Все отряды ↗",
+    "english": "All teams ↗"
+  },
+  {
+    "id": "visual:image:app_page:5f4xw8",
+    "kind": "background",
+    "page": "/",
+    "label": "china-bg-2.jpg",
+    "initial": "/images/china-bg-2.jpg"
+  },
+  {
+    "id": "visual:text:app_page:1we7wkn",
+    "kind": "text",
+    "page": "/",
+    "label": "Flyvision China · 2027",
+    "initial": "Flyvision China · 2027"
+  },
+  {
+    "id": "visual:text:app_page:m5y2fw",
+    "kind": "text",
+    "page": "/",
+    "label": "Пекин в новой истории Flyvision",
+    "initial": "Пекин в новой истории Flyvision",
+    "english": "Beijing in the new Flyvision story"
+  },
+  {
+    "id": "visual:text:app_page:bjg7b0",
+    "kind": "text",
+    "page": "/",
+    "label": "Исследовать выпуск ↗",
+    "initial": "Исследовать выпуск ↗",
+    "english": "Explore the contest ↗"
+  },
+  {
+    "id": "visual:text:app_page:vi75zg",
+    "kind": "text",
+    "page": "/",
+    "label": "Архив",
+    "initial": "Архив",
+    "english": "Archive"
+  },
+  {
+    "id": "visual:text:app_page:crls23",
+    "kind": "text",
+    "page": "/",
+    "label": "С чего всё началось",
+    "initial": "С чего всё началось",
+    "english": "Where it all began"
+  },
+  {
+    "id": "visual:text:app_page:1srirmf",
+    "kind": "text",
+    "page": "/",
+    "label": "16 июня 2026 · Ульяновск · «Компас»",
+    "initial": "16 июня 2026 · Ульяновск · «Компас»",
+    "english": "16 June 2026 · Ulyanovsk · Kompas"
+  },
+  {
+    "id": "visual:text:app_page:azoq50",
+    "kind": "text",
+    "page": "/",
+    "label": "Первый концерт ↗",
+    "initial": "Первый концерт ↗",
+    "english": "First concert ↗"
+  },
+  {
+    "id": "visual:image:app_page:vfqr02",
+    "kind": "image",
+    "page": "/",
+    "label": "Flyvision 2026",
+    "initial": "/images/flyvision-2026-logo.png"
+  },
+  {
+    "id": "visual:text:value:app_participants_page:1ibmer3",
+    "kind": "text",
+    "page": "/participants",
+    "label": "Участники и команды",
+    "initial": "Участники и команды"
+  },
+  {
+    "id": "visual:text:value:app_participants_page:1wqhslq",
+    "kind": "text",
+    "page": "/participants",
+    "label": "Команды первого концерта Flyvision и информация о следующем составе.",
+    "initial": "Команды первого концерта Flyvision и информация о следующем составе."
+  },
+  {
+    "id": "visual:text:app_participants_page:14mod3i",
+    "kind": "text",
+    "page": "/participants",
+    "label": "УЧАСТНИКИ FLYVISION",
+    "initial": "УЧАСТНИКИ FLYVISION"
+  },
+  {
+    "id": "visual:text:app_participants_page:f3kn6p",
+    "kind": "text",
+    "page": "/participants",
+    "label": "Команды и участники",
+    "initial": "Команды и участники"
+  },
+  {
+    "id": "visual:text:app_participants_page:1suoao2",
+    "kind": "text",
+    "page": "/participants",
+    "label": "ПЕРВЫЙ КОНЦЕРТ · 2026",
+    "initial": "ПЕРВЫЙ КОНЦЕРТ · 2026"
+  },
+  {
+    "id": "visual:text:app_participants_page:tv2f3e",
+    "kind": "text",
+    "page": "/participants",
+    "label": "9 отрядов · 9 городов",
+    "initial": "9 отрядов · 9 городов"
+  },
+  {
+    "id": "visual:text:app_participants_page:k4efu9",
+    "kind": "text",
+    "page": "/participants",
+    "label": "Команды и музыкальные номера первого концерта.",
+    "initial": "Команды и музыкальные номера первого концерта."
+  },
+  {
+    "id": "visual:text:app_participants_page:oobx9i",
+    "kind": "text",
+    "page": "/participants",
+    "label": "Открыть команды",
+    "initial": "Открыть команды"
+  },
+  {
+    "id": "visual:text:app_participants_page:iuxmee",
+    "kind": "text",
+    "page": "/participants",
+    "label": "ПЕКИН · 2027",
+    "initial": "ПЕКИН · 2027"
+  },
+  {
+    "id": "visual:text:app_participants_page:191rab3",
+    "kind": "text",
+    "page": "/participants",
+    "label": "Flyvision China",
+    "initial": "Flyvision China"
+  },
+  {
+    "id": "visual:text:app_participants_page:1g57ojq",
+    "kind": "text",
+    "page": "/participants",
+    "label": "Состав появится после подтверждения участников.",
+    "initial": "Состав появится после подтверждения участников."
+  },
+  {
+    "id": "visual:text:app_participants_page:1kzgjr",
+    "kind": "text",
+    "page": "/participants",
+    "label": "Участники",
+    "initial": "Участники"
+  },
+  {
+    "id": "visual:text:value:app_privacy_page:1y9umvl",
+    "kind": "text",
+    "page": "/privacy",
+    "label": "Политика конфиденциальности",
+    "initial": "Политика конфиденциальности"
+  },
+  {
+    "id": "visual:text:value:app_privacy_page:1cwlxk4",
+    "kind": "text",
+    "page": "/privacy",
+    "label": "Как публичный сайт Flyvision обращается с данными и внешними ссылками.",
+    "initial": "Как публичный сайт Flyvision обращается с данными и внешними ссылками."
+  },
+  {
+    "id": "visual:text:app_privacy_page:z5lj4d",
+    "kind": "text",
+    "page": "/privacy",
+    "label": "FLYVISION SONG CONTEST",
+    "initial": "FLYVISION SONG CONTEST"
+  },
+  {
+    "id": "visual:text:app_privacy_page:gt7akz",
+    "kind": "text",
+    "page": "/privacy",
+    "label": "Политика конфиденциальности",
+    "initial": "Политика конфиденциальности"
+  },
+  {
+    "id": "visual:text:app_privacy_page:1tb7ipc",
+    "kind": "text",
+    "page": "/privacy",
+    "label": "На текущем этапе на сайте нет регистрации, личных кабинетов и форм для отправки обращений. Голосован",
+    "initial": "На текущем этапе на сайте нет регистрации, личных кабинетов и форм для отправки обращений. Голосование закрыто; отправить голос через сайт сейчас нельзя."
+  },
+  {
+    "id": "visual:text:app_privacy_page:1hjrct0",
+    "kind": "text",
+    "page": "/privacy",
+    "label": "Связь с организаторами",
+    "initial": "Связь с организаторами"
+  },
+  {
+    "id": "visual:text:app_privacy_page:eqikns",
+    "kind": "text",
+    "page": "/privacy",
+    "label": "Ссылка на странице контактов ведёт на сообщество во VK. Если вы отправите сообщение на этой платформ",
+    "initial": "Ссылка на странице контактов ведёт на сообщество во VK. Если вы отправите сообщение на этой платформе, его обработка будет зависеть от правил и политики конфиденциальности VK."
+  },
+  {
+    "id": "visual:text:app_privacy_page:1ldklgq",
+    "kind": "text",
+    "page": "/privacy",
+    "label": "Технические данные",
+    "initial": "Технические данные"
+  },
+  {
+    "id": "visual:text:app_privacy_page:pnqyae",
+    "kind": "text",
+    "page": "/privacy",
+    "label": "Сайт не подключает рекламные пиксели и сервисы поведенческой аналитики. Технические журналы могут ве",
+    "initial": "Сайт не подключает рекламные пиксели и сервисы поведенческой аналитики. Технические журналы могут вестись инфраструктурой, на которой размещён сайт."
+  },
+  {
+    "id": "visual:text:app_privacy_page:jq3m49",
+    "kind": "text",
+    "page": "/privacy",
+    "label": "Обновления политики",
+    "initial": "Обновления политики"
+  },
+  {
+    "id": "visual:text:app_privacy_page:2bsadx",
+    "kind": "text",
+    "page": "/privacy",
+    "label": "Если на сайте появятся формы, регистрация или голосование, описание обработки данных будет обновлено",
+    "initial": "Если на сайте появятся формы, регистрация или голосование, описание обработки данных будет обновлено до запуска этих функций."
+  },
+  {
+    "id": "visual:text:value:app_search_page:2pa16b",
+    "kind": "text",
+    "page": "/search",
+    "label": "Поиск",
+    "initial": "Поиск"
+  },
+  {
+    "id": "visual:text:value:app_search_page:l90ihk",
+    "kind": "text",
+    "page": "/search",
+    "label": "Все выпуски Flyvision",
+    "initial": "Все выпуски Flyvision"
+  },
+  {
+    "id": "visual:text:value:app_search_page:mszsfr",
+    "kind": "text",
+    "page": "/search",
+    "label": "Flyvision 2026 — первый концерт, Ульяновск",
+    "initial": "Flyvision 2026 — первый концерт, Ульяновск"
+  },
+  {
+    "id": "visual:text:value:app_search_page:1adfsrd",
+    "kind": "text",
+    "page": "/search",
+    "label": "Flyvision China — Пекин 2027",
+    "initial": "Flyvision China — Пекин 2027"
+  },
+  {
+    "id": "visual:text:value:app_search_page:12bdyey",
+    "kind": "text",
+    "page": "/search",
+    "label": "Следующий выпуск — Пекин",
+    "initial": "Следующий выпуск — Пекин"
+  },
+  {
+    "id": "visual:text:value:app_search_page:2pqj5u",
+    "kind": "text",
+    "page": "/search",
+    "label": "История Flyvision",
+    "initial": "История Flyvision"
+  },
+  {
+    "id": "visual:text:value:app_search_page:4fj9ul",
+    "kind": "text",
+    "page": "/search",
+    "label": "Отряды, команды, города и музыкальные номера 2026",
+    "initial": "Отряды, команды, города и музыкальные номера 2026"
+  },
+  {
+    "id": "visual:text:value:app_search_page:1omv81q",
+    "kind": "text",
+    "page": "/search",
+    "label": "Карта первого концерта",
+    "initial": "Карта первого концерта"
+  },
+  {
+    "id": "visual:text:value:app_search_page:69d21a",
+    "kind": "text",
+    "page": "/search",
+    "label": "Гости и музыкальные номера 2026",
+    "initial": "Гости и музыкальные номера 2026"
+  },
+  {
+    "id": "visual:text:value:app_search_page:11u9cd2",
+    "kind": "text",
+    "page": "/search",
+    "label": "Новости Flyvision",
+    "initial": "Новости Flyvision"
+  },
+  {
+    "id": "visual:text:value:app_search_page:1qalv6b",
+    "kind": "text",
+    "page": "/search",
+    "label": "Команды и участники",
+    "initial": "Команды и участники"
+  },
+  {
+    "id": "visual:text:value:app_search_page:1g7syn4",
+    "kind": "text",
+    "page": "/search",
+    "label": "Фото, видео и медиа Flyvision",
+    "initial": "Фото, видео и медиа Flyvision"
+  },
+  {
+    "id": "visual:text:value:app_search_page:1l6a5ws",
+    "kind": "text",
+    "page": "/search",
+    "label": "Календарь и события",
+    "initial": "Календарь и события"
+  },
+  {
+    "id": "visual:text:value:app_search_page:1ydjsex",
+    "kind": "text",
+    "page": "/search",
+    "label": "Голосование и видео",
+    "initial": "Голосование и видео"
+  },
+  {
+    "id": "visual:text:value:app_search_page:ire2na",
+    "kind": "text",
+    "page": "/search",
+    "label": "Контакты Flyvision",
+    "initial": "Контакты Flyvision"
+  },
+  {
+    "id": "visual:text:app_search_page:czr7rn",
+    "kind": "text",
+    "page": "/search",
+    "label": "Поиск по Flyvision",
+    "initial": "Поиск по Flyvision"
+  },
+  {
+    "id": "visual:text:app_search_page:r8veht",
+    "kind": "text",
+    "page": "/search",
+    "label": "Что вы ищете?",
+    "initial": "Что вы ищете?"
+  },
+  {
+    "id": "visual:text:app_search_page:a8u9f",
+    "kind": "text",
+    "page": "/search",
+    "label": "Найти",
+    "initial": "Найти"
+  },
+  {
+    "id": "visual:text:app_search_page:1xj3uzz",
+    "kind": "text",
+    "page": "/search",
+    "label": "Попробуйте изменить запрос.",
+    "initial": "Попробуйте изменить запрос."
+  },
+  {
+    "id": "visual:text:value:app_terms_page:1hl51jj",
+    "kind": "text",
+    "page": "/terms",
+    "label": "Условия использования",
+    "initial": "Условия использования"
+  },
+  {
+    "id": "visual:text:value:app_terms_page:wfl2kp",
+    "kind": "text",
+    "page": "/terms",
+    "label": "Информация об использовании публичного сайта Flyvision.",
+    "initial": "Информация об использовании публичного сайта Flyvision."
+  },
+  {
+    "id": "visual:text:app_terms_page:dlz86m",
+    "kind": "text",
+    "page": "/terms",
+    "label": "ИНФОРМАЦИЯ О САЙТЕ",
+    "initial": "ИНФОРМАЦИЯ О САЙТЕ"
+  },
+  {
+    "id": "visual:text:app_terms_page:16yt30t",
+    "kind": "text",
+    "page": "/terms",
+    "label": "Условия использования",
+    "initial": "Условия использования"
+  },
+  {
+    "id": "visual:text:app_terms_page:1x6sm62",
+    "kind": "text",
+    "page": "/terms",
+    "label": "Сайт знакомит с проектом Flyvision, его выпусками и материалами. Информация о датах, программе, учас",
+    "initial": "Сайт знакомит с проектом Flyvision, его выпусками и материалами. Информация о датах, программе, участниках и площадках обновляется по мере подтверждения организаторами."
+  },
+  {
+    "id": "visual:text:app_terms_page:4xiz4a",
+    "kind": "text",
+    "page": "/terms",
+    "label": "Материалы сайта",
+    "initial": "Материалы сайта"
+  },
+  {
+    "id": "visual:text:app_terms_page:14sq2c1",
+    "kind": "text",
+    "page": "/terms",
+    "label": "Фотографии и другие материалы показывают историю проекта и его участников. Если вы обнаружили неточн",
+    "initial": "Фотографии и другие материалы показывают историю проекта и его участников. Если вы обнаружили неточность или хотите уточнить порядок использования материала, свяжитесь с организаторами."
+  },
+  {
+    "id": "visual:text:app_terms_page:1cngh8l",
+    "kind": "text",
+    "page": "/terms",
+    "label": "Внешние ссылки",
+    "initial": "Внешние ссылки"
+  },
+  {
+    "id": "visual:text:app_terms_page:6kw62y",
+    "kind": "text",
+    "page": "/terms",
+    "label": "Некоторые ссылки ведут на сторонние платформы. После перехода на них действуют правила и политика ко",
+    "initial": "Некоторые ссылки ведут на сторонние платформы. После перехода на них действуют правила и политика конфиденциальности соответствующего сервиса."
+  },
+  {
+    "id": "visual:text:app_terms_page:1tb1tz6",
+    "kind": "text",
+    "page": "/terms",
+    "label": "Связаться с организаторами",
+    "initial": "Связаться с организаторами"
+  },
+  {
+    "id": "visual:text:value:app_tickets_page:18mb2gr",
+    "kind": "text",
+    "page": "/tickets",
+    "label": "Сувенирный билет",
+    "initial": "Сувенирный билет"
+  },
+  {
+    "id": "visual:text:value:app_tickets_page:kj4c59",
+    "kind": "text",
+    "page": "/tickets",
+    "label": "Сувенирный билет Flyvision China.",
+    "initial": "Сувенирный билет Flyvision China."
+  },
+  {
+    "id": "visual:text:app_tickets_page:3pj7o9",
+    "kind": "text",
+    "page": "/tickets",
+    "label": "Сувенирный билет",
+    "initial": "Сувенирный билет"
+  },
+  {
+    "id": "visual:text:app_tickets_page:a12igz",
+    "kind": "text",
+    "page": "/tickets",
+    "label": "Бесплатное памятное изображение. Не документ для входа.",
+    "initial": "Бесплатное памятное изображение. Не документ для входа."
+  },
+  {
+    "id": "visual:text:app_tickets_page:us67xo",
+    "kind": "text",
+    "page": "/tickets",
+    "label": "Скачать билет",
+    "initial": "Скачать билет"
+  },
+  {
+    "id": "visual:text:value:app_tickets_page:71kpqe",
+    "kind": "text",
+    "page": "/tickets",
+    "label": "Выпуск завершён. Скачивание билета закрыто.",
+    "initial": "Выпуск завершён. Скачивание билета закрыто."
+  },
+  {
+    "id": "visual:text:value:app_tickets_page:lvuad7",
+    "kind": "text",
+    "page": "/tickets",
+    "label": "Билет будет доступен после публикации подтверждённых данных выпуска.",
+    "initial": "Билет будет доступен после публикации подтверждённых данных выпуска."
+  },
+  {
+    "id": "visual:text:app_tickets_page:12m0x0j",
+    "kind": "text",
+    "page": "/tickets",
+    "label": "О выпуске ↗",
+    "initial": "О выпуске ↗"
+  },
+  {
+    "id": "visual:text:value:app_venue_page:o6n0w",
+    "kind": "text",
+    "page": "/venue",
+    "label": "Площадка",
+    "initial": "Площадка"
+  },
+  {
+    "id": "visual:text:value:app_venue_page:fj7x81",
+    "kind": "text",
+    "page": "/venue",
+    "label": "Информация о месте проведения следующего выпуска Flyvision.",
+    "initial": "Информация о месте проведения следующего выпуска Flyvision."
+  },
+  {
+    "id": "visual:text:app_venue_page:1we7wkn",
+    "kind": "text",
+    "page": "/venue",
+    "label": "Flyvision China · 2027",
+    "initial": "Flyvision China · 2027"
+  },
+  {
+    "id": "visual:text:app_venue_page:me67ai",
+    "kind": "text",
+    "page": "/venue",
+    "label": "Площадка",
+    "initial": "Площадка"
+  },
+  {
+    "id": "visual:text:app_venue_page:1jni5to",
+    "kind": "text",
+    "page": "/venue",
+    "label": "Место проведения следующего концерта пока не объявлено. Пекин — творческая айдентика выпуска, а не п",
+    "initial": "Место проведения следующего концерта пока не объявлено. Пекин — творческая айдентика выпуска, а не подтверждённая площадка."
+  },
+  {
+    "id": "visual:image:app_venue_page:16ncos0",
+    "kind": "image",
+    "page": "/venue",
+    "label": "Фото в пустом месте",
+    "initial": ""
+  },
+  {
+    "id": "visual:text:app_vote_CountdownResults:d1mjiw",
+    "kind": "text",
+    "page": "/vote",
+    "label": "Результаты через",
+    "initial": "Результаты через"
+  },
+  {
+    "id": "visual:text:app_vote_CountdownResults:1veqnnq",
+    "kind": "text",
+    "page": "/vote",
+    "label": "Приготовьтесь к объявлению результатов.",
+    "initial": "Приготовьтесь к объявлению результатов."
+  },
+  {
+    "id": "visual:text:app_vote_ResultReveal:1lstfki",
+    "kind": "text",
+    "page": "/vote",
+    "label": "Подготавливаем результаты…",
+    "initial": "Подготавливаем результаты…"
+  },
+  {
+    "id": "visual:text:app_vote_ResultReveal:1asuy23",
+    "kind": "text",
+    "page": "/vote",
+    "label": "Победитель Flyvision",
+    "initial": "Победитель Flyvision"
+  },
+  {
+    "id": "visual:text:app_vote_ResultReveal:yjtp0q",
+    "kind": "text",
+    "page": "/vote",
+    "label": "голосов",
+    "initial": "голосов"
+  },
+  {
+    "id": "visual:text:app_vote_ResultReveal:e8dj73",
+    "kind": "text",
+    "page": "/vote",
+    "label": "Решение жюри",
+    "initial": "Решение жюри"
+  },
+  {
+    "id": "visual:text:value:app_vote_ResultReveal:1dtexz4",
+    "kind": "text",
+    "page": "/vote",
+    "label": "Официальные результаты",
+    "initial": "Официальные результаты"
+  },
+  {
+    "id": "visual:text:value:app_vote_ResultReveal:6q1yvn",
+    "kind": "text",
+    "page": "/vote",
+    "label": "Объявление результатов",
+    "initial": "Объявление результатов"
+  },
+  {
+    "id": "visual:text:value:app_vote_ResultReveal:182j5od",
+    "kind": "text",
+    "page": "/vote",
+    "label": "· Победитель",
+    "initial": " · Победитель"
+  },
+  {
+    "id": "visual:text:app_vote_ResultReveal:1mdwzf2",
+    "kind": "text",
+    "page": "/vote",
+    "label": "Посмотреть объявление ещё раз",
+    "initial": "Посмотреть объявление ещё раз"
+  },
+  {
+    "id": "visual:text:app_vote_VoteClient:1pr4xzi",
+    "kind": "text",
+    "page": "/vote",
+    "label": "Спасибо за ваш голос!",
+    "initial": "Спасибо за ваш голос!"
+  },
+  {
+    "id": "visual:text:app_vote_VoteClient:dfphh9",
+    "kind": "text",
+    "page": "/vote",
+    "label": "Ожидайте официальных результатов.",
+    "initial": "Ожидайте официальных результатов."
+  },
+  {
+    "id": "visual:text:app_vote_VoteClient:13ji0qg",
+    "kind": "text",
+    "page": "/vote",
+    "label": "Выберите один конкурсный номер.",
+    "initial": "Выберите один конкурсный номер."
+  },
+  {
+    "id": "visual:text:app_vote_VoteClient:19mxm1g",
+    "kind": "text",
+    "page": "/vote",
+    "label": "Голосовать",
+    "initial": "Голосовать"
+  },
+  {
+    "id": "visual:text:app_vote_VoteClient:isqh",
+    "kind": "text",
+    "page": "/vote",
+    "label": "Подтвердите голос",
+    "initial": "Подтвердите голос"
+  },
+  {
+    "id": "visual:text:app_vote_VoteClient:dv1zfa",
+    "kind": "text",
+    "page": "/vote",
+    "label": "Отправленный выбор нельзя изменить.",
+    "initial": "Отправленный выбор нельзя изменить."
+  },
+  {
+    "id": "visual:text:value:app_vote_VoteClient:a3llh0",
+    "kind": "text",
+    "page": "/vote",
+    "label": "Отправка…",
+    "initial": "Отправка…"
+  },
+  {
+    "id": "visual:text:value:app_vote_VoteClient:ruqivj",
+    "kind": "text",
+    "page": "/vote",
+    "label": "Подтвердить",
+    "initial": "Подтвердить"
+  },
+  {
+    "id": "visual:text:app_vote_VoteClient:vl99rd",
+    "kind": "text",
+    "page": "/vote",
+    "label": "Отмена",
+    "initial": "Отмена"
+  },
+  {
+    "id": "visual:text:value:app_vote_layout:j6d4dl",
+    "kind": "text",
+    "page": "/vote",
+    "label": "Видео и голосование",
+    "initial": "Видео и голосование"
+  },
+  {
+    "id": "visual:text:value:app_vote_layout:198sf7k",
+    "kind": "text",
+    "page": "/vote",
+    "label": "Материалы первого концерта Flyvision и актуальная информация о голосовании.",
+    "initial": "Материалы первого концерта Flyvision и актуальная информация о голосовании."
+  },
+  {
+    "id": "visual:text:app_vote_page:92rwmq",
+    "kind": "text",
+    "page": "/vote",
+    "label": "Голосование",
+    "initial": "Голосование"
+  },
+  {
+    "id": "visual:text:value:app_vote_page:1t3vd3q",
+    "kind": "text",
+    "page": "/vote",
+    "label": "Голосование завершено",
+    "initial": "Голосование завершено"
+  },
+  {
+    "id": "visual:text:value:app_vote_page:1y8b18t",
+    "kind": "text",
+    "page": "/vote",
+    "label": "Голосование сейчас недоступно",
+    "initial": "Голосование сейчас недоступно"
+  },
+  {
+    "id": "visual:text:app_vote_page:1gc3nye",
+    "kind": "text",
+    "page": "/vote",
+    "label": "Следите за объявлением результатов.",
+    "initial": "Следите за объявлением результатов."
+  },
+  {
+    "id": "visual:image:header:base",
+    "kind": "image",
+    "page": "@header",
+    "label": "Хедер · основной логотип",
+    "initial": "/images/flyvision-logo.png"
+  },
+  {
+    "id": "visual:image:header:archive",
+    "kind": "image",
+    "page": "@header",
+    "label": "Хедер · Ульяновск 2026",
+    "initial": "/images/flyvision-2026-logo.png"
+  },
+  {
+    "id": "visual:image:header:china",
+    "kind": "image",
+    "page": "@header",
+    "label": "Хедер · Китай 2027",
+    "initial": "/images/china-2027-logo.png"
+  },
+  {
+    "id": "visual:text:components_Header:2h1gjv",
+    "kind": "text",
+    "page": "@header",
+    "label": "Конкурсы",
+    "initial": "Конкурсы",
+    "english": "Contests"
+  },
+  {
+    "id": "visual:text:components_Header:1wd3by",
+    "kind": "text",
+    "page": "@header",
+    "label": "Узнать",
+    "initial": "Узнать",
+    "english": "Discover"
+  },
+  {
+    "id": "visual:text:components_Header:271uuw",
+    "kind": "text",
+    "page": "@header",
+    "label": "Конкурсы",
+    "initial": "Конкурсы",
+    "english": "Contests"
+  },
+  {
+    "id": "visual:text:components_Header:26cp0x",
+    "kind": "text",
+    "page": "@header",
+    "label": "Узнать",
+    "initial": "Узнать",
+    "english": "Discover"
+  },
+  {
+    "id": "visual:text:components_Header:1we7wkn",
+    "kind": "text",
+    "page": "@header",
+    "label": "Flyvision China · 2027",
+    "initial": "Flyvision China · 2027"
+  },
+  {
+    "id": "visual:text:components_Header:98rpin",
+    "kind": "text",
+    "page": "@header",
+    "label": "О конкурсе",
+    "initial": "О конкурсе",
+    "english": "About the contest"
+  },
+  {
+    "id": "visual:text:components_Header:1kzgjr",
+    "kind": "text",
+    "page": "@header",
+    "label": "Участники",
+    "initial": "Участники",
+    "english": "Participants"
+  },
+  {
+    "id": "visual:text:components_Header:aa11t4",
+    "kind": "text",
+    "page": "@header",
+    "label": "Календарь",
+    "initial": "Календарь",
+    "english": "Calendar"
+  },
+  {
+    "id": "visual:text:components_Header:15dx8uw",
+    "kind": "text",
+    "page": "@header",
+    "label": "Место проведения",
+    "initial": "Место проведения",
+    "english": "Venue"
+  },
+  {
+    "id": "visual:text:components_Header:1ih9tol",
+    "kind": "text",
+    "page": "@header",
+    "label": "Билеты",
+    "initial": "Билеты",
+    "english": "Tickets"
+  },
+  {
+    "id": "visual:text:components_Header:qctzyt",
+    "kind": "text",
+    "page": "@header",
+    "label": "История",
+    "initial": "История",
+    "english": "History"
+  },
+  {
+    "id": "visual:text:components_Header:1wvdvo6",
+    "kind": "text",
+    "page": "@header",
+    "label": "Ульяновск 2026",
+    "initial": "Ульяновск 2026",
+    "english": "Ulyanovsk 2026"
+  },
+  {
+    "id": "visual:text:components_Header:407xyv",
+    "kind": "text",
+    "page": "@header",
+    "label": "Все конкурсы",
+    "initial": "Все конкурсы",
+    "english": "All contests"
+  },
+  {
+    "id": "visual:text:components_Header:1180ktp",
+    "kind": "text",
+    "page": "@header",
+    "label": "История концертов",
+    "initial": "История концертов",
+    "english": "Contest history"
+  },
+  {
+    "id": "visual:text:components_Header:1aoo1ao",
+    "kind": "text",
+    "page": "@header",
+    "label": "Путешествие Flyvision",
+    "initial": "Путешествие Flyvision",
+    "english": "Flyvision Journey"
+  },
+  {
+    "id": "visual:text:components_Header:1ndumy0",
+    "kind": "text",
+    "page": "@header",
+    "label": "Flyvision",
+    "initial": "Flyvision"
+  },
+  {
+    "id": "visual:text:components_Header:1adk8cv",
+    "kind": "text",
+    "page": "@header",
+    "label": "О нас и история создания",
+    "initial": "О нас и история создания",
+    "english": "About us and our story"
+  },
+  {
+    "id": "visual:text:components_Header:a1rwpt",
+    "kind": "text",
+    "page": "@header",
+    "label": "Контакты",
+    "initial": "Контакты",
+    "english": "Contact"
+  },
+  {
+    "id": "visual:text:components_Header:13eglek",
+    "kind": "text",
+    "page": "@header",
+    "label": "Новости и медиа",
+    "initial": "Новости и медиа",
+    "english": "News and media"
+  },
+  {
+    "id": "visual:text:components_Header:1h62df5",
+    "kind": "text",
+    "page": "@header",
+    "label": "Новости",
+    "initial": "Новости",
+    "english": "News"
+  },
+  {
+    "id": "visual:text:components_Header:1s5sk53",
+    "kind": "text",
+    "page": "@header",
+    "label": "Фотографии и видео",
+    "initial": "Фотографии и видео",
+    "english": "Photos and video"
+  },
+  {
+    "id": "visual:text:components_Header:xy52mp",
+    "kind": "text",
+    "page": "@header",
+    "label": "Поиск по сайту",
+    "initial": "Поиск по сайту",
+    "english": "Search"
+  },
+  {
+    "id": "visual:text:value:components_Footer:e495r6",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Flyvision",
+    "initial": "Flyvision"
+  },
+  {
+    "id": "visual:text:value:components_Footer:nlt9wc",
+    "kind": "text",
+    "page": "@footer",
+    "label": "О проекте",
+    "initial": "О проекте"
+  },
+  {
+    "id": "visual:text:value:components_Footer:i9rq0f",
+    "kind": "text",
+    "page": "@footer",
+    "label": "История концертов",
+    "initial": "История концертов"
+  },
+  {
+    "id": "visual:text:value:components_Footer:e5fltm",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Путешествие Flyvision",
+    "initial": "Путешествие Flyvision"
+  },
+  {
+    "id": "visual:text:value:components_Footer:1kivthv",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Контакты",
+    "initial": "Контакты"
+  },
+  {
+    "id": "visual:text:value:components_Footer:dl98ut",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Выпуски",
+    "initial": "Выпуски"
+  },
+  {
+    "id": "visual:text:value:components_Footer:1gqdpvg",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Flyvision 2026",
+    "initial": "Flyvision 2026"
+  },
+  {
+    "id": "visual:text:value:components_Footer:1xab4i6",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Flyvision China 2027",
+    "initial": "Flyvision China 2027"
+  },
+  {
+    "id": "visual:text:value:components_Footer:1grbt9t",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Все выпуски",
+    "initial": "Все выпуски"
+  },
+  {
+    "id": "visual:text:value:components_Footer:x13f5b",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Разделы",
+    "initial": "Разделы"
+  },
+  {
+    "id": "visual:text:value:components_Footer:7uixpf",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Новости",
+    "initial": "Новости"
+  },
+  {
+    "id": "visual:text:value:components_Footer:cwfskl",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Участники",
+    "initial": "Участники"
+  },
+  {
+    "id": "visual:text:value:components_Footer:1fmiode",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Медиа",
+    "initial": "Медиа"
+  },
+  {
+    "id": "visual:text:value:components_Footer:6fhgi",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Календарь",
+    "initial": "Календарь"
+  },
+  {
+    "id": "visual:text:value:components_Footer:o6n0w",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Площадка",
+    "initial": "Площадка"
+  },
+  {
+    "id": "visual:text:value:components_Footer:j6d4dl",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Видео и голосование",
+    "initial": "Видео и голосование"
+  },
+  {
+    "id": "visual:text:value:components_Footer:19bismf",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Информация",
+    "initial": "Информация"
+  },
+  {
+    "id": "visual:text:value:components_Footer:sv9lq1",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Конфиденциальность",
+    "initial": "Конфиденциальность"
+  },
+  {
+    "id": "visual:text:value:components_Footer:1hl51jj",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Условия использования",
+    "initial": "Условия использования"
+  },
+  {
+    "id": "visual:text:value:components_Footer:onrqou",
+    "kind": "text",
+    "page": "@footer",
+    "label": "About",
+    "initial": "About"
+  },
+  {
+    "id": "visual:text:value:components_Footer:3a16pj",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Contest history",
+    "initial": "Contest history"
+  },
+  {
+    "id": "visual:text:value:components_Footer:1mdphie",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Flyvision Journey",
+    "initial": "Flyvision Journey"
+  },
+  {
+    "id": "visual:text:value:components_Footer:w3fq2r",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Contact",
+    "initial": "Contact"
+  },
+  {
+    "id": "visual:text:value:components_Footer:1uo47qc",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Contests",
+    "initial": "Contests"
+  },
+  {
+    "id": "visual:text:value:components_Footer:ynoodp",
+    "kind": "text",
+    "page": "@footer",
+    "label": "All contests",
+    "initial": "All contests"
+  },
+  {
+    "id": "visual:text:value:components_Footer:ljbnj0",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Explore",
+    "initial": "Explore"
+  },
+  {
+    "id": "visual:text:value:components_Footer:1kl8cx2",
+    "kind": "text",
+    "page": "@footer",
+    "label": "News",
+    "initial": "News"
+  },
+  {
+    "id": "visual:text:value:components_Footer:j7mvfr",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Participants",
+    "initial": "Participants"
+  },
+  {
+    "id": "visual:text:value:components_Footer:1m09bj7",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Media",
+    "initial": "Media"
+  },
+  {
+    "id": "visual:text:value:components_Footer:17xfl1b",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Calendar",
+    "initial": "Calendar"
+  },
+  {
+    "id": "visual:text:value:components_Footer:osf0rg",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Venue",
+    "initial": "Venue"
+  },
+  {
+    "id": "visual:text:value:components_Footer:gt63eo",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Video and voting",
+    "initial": "Video and voting"
+  },
+  {
+    "id": "visual:text:value:components_Footer:1ye3sd1",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Information",
+    "initial": "Information"
+  },
+  {
+    "id": "visual:text:value:components_Footer:1th4hrb",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Privacy",
+    "initial": "Privacy"
+  },
+  {
+    "id": "visual:text:value:components_Footer:154fb2k",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Terms",
+    "initial": "Terms"
+  },
+  {
+    "id": "visual:text:value:components_Footer:bawqt9",
+    "kind": "text",
+    "page": "@footer",
+    "label": "О конкурсе",
+    "initial": "О конкурсе"
+  },
+  {
+    "id": "visual:text:value:components_Footer:f36zyh",
+    "kind": "text",
+    "page": "@footer",
+    "label": "About the contest",
+    "initial": "About the contest"
+  },
+  {
+    "id": "visual:text:value:components_Footer:1uqebtw",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Информация о выпуске",
+    "initial": "Информация о выпуске"
+  },
+  {
+    "id": "visual:text:value:components_Footer:189cfml",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Contest information",
+    "initial": "Contest information"
+  },
+  {
+    "id": "visual:text:value:components_Footer:15467fc",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Выпуск 2027",
+    "initial": "Выпуск 2027"
+  },
+  {
+    "id": "visual:text:value:components_Footer:e4njwg",
+    "kind": "text",
+    "page": "@footer",
+    "label": "2027 contest",
+    "initial": "2027 contest"
+  },
+  {
+    "id": "visual:text:value:components_Footer:edmxup",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Новости выпуска",
+    "initial": "Новости выпуска"
+  },
+  {
+    "id": "visual:text:value:components_Footer:6788fy",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Contest news",
+    "initial": "Contest news"
+  },
+  {
+    "id": "visual:text:value:components_Footer:18mb2gr",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Сувенирный билет",
+    "initial": "Сувенирный билет"
+  },
+  {
+    "id": "visual:text:value:components_Footer:1fy8wzc",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Souvenir ticket",
+    "initial": "Souvenir ticket"
+  },
+  {
+    "id": "visual:text:value:components_Footer:tf6u2d",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Администратор",
+    "initial": "Администратор"
+  },
+  {
+    "id": "visual:text:value:components_Footer:1d03gh6",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Administrator",
+    "initial": "Administrator"
+  },
+  {
+    "id": "visual:text:value:components_Footer:c1mx19",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Flyvision China",
+    "initial": "Flyvision China"
+  },
+  {
+    "id": "visual:text:value:components_Footer:1v7ctkk",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Flyvision is an original music project.",
+    "initial": "Flyvision is an original music project."
+  },
+  {
+    "id": "visual:text:value:components_Footer:9clr7l",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Flyvision — авторский музыкальный проект.",
+    "initial": "Flyvision — авторский музыкальный проект."
+  },
+  {
+    "id": "visual:text:components_Footer:2sc82w",
+    "kind": "text",
+    "page": "@footer",
+    "label": "© Flyvision Song Contest",
+    "initial": "© Flyvision Song Contest"
+  },
+  {
+    "id": "visual:text:components_Footer:18avdzq",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Backstage",
+    "initial": "Backstage"
+  },
+  {
+    "id": "visual:text:components_Footer:h95c5z",
+    "kind": "text",
+    "page": "@footer",
+    "label": "Администратор",
+    "initial": "Администратор"
+  },
+  {
+    "id": "visual:text:components_ConcertGlobe:1swp5xn",
+    "kind": "text",
+    "page": "@components",
+    "label": "Нет точек для выбранного фильтра.",
+    "initial": "Нет точек для выбранного фильтра."
+  },
+  {
+    "id": "visual:text:value:components_ConcertGlobe:17vkvox",
+    "kind": "text",
+    "page": "@components",
+    "label": "Вращать глобус",
+    "initial": "Вращать глобус"
+  },
+  {
+    "id": "visual:text:value:components_ConcertGlobe:1lvgzen",
+    "kind": "text",
+    "page": "@components",
+    "label": "Остановить вращение",
+    "initial": "Остановить вращение"
+  },
+  {
+    "id": "visual:text:components_ConcertGlobe:14ood89",
+    "kind": "text",
+    "page": "@components",
+    "label": "Выберите точку",
+    "initial": "Выберите точку"
+  },
+  {
+    "id": "visual:text:components_ConcertGlobe:1qf7mea",
+    "kind": "text",
+    "page": "@components",
+    "label": "Подробнее →",
+    "initial": "Подробнее →"
+  },
+  {
+    "id": "visual:text:components_ParticipantViews:apvzh6",
+    "kind": "text",
+    "page": "@components",
+    "label": "Карточки",
+    "initial": "Карточки"
+  },
+  {
+    "id": "visual:text:components_ParticipantViews:10w3bmc",
+    "kind": "text",
+    "page": "@components",
+    "label": "Глобус",
+    "initial": "Глобус"
+  },
+  {
+    "id": "visual:image:asset:mpkg4l",
+    "kind": "background",
+    "page": "/about",
+    "label": "about-1.jpg",
+    "initial": "/images/about-1.jpg",
+    "pages": [
+      "/about"
+    ]
+  },
+  {
+    "id": "visual:image:asset:110dbqo",
+    "kind": "background",
+    "page": "/about",
+    "label": "about-2.jpg",
+    "initial": "/images/about-2.jpg",
+    "pages": [
+      "/about"
+    ]
+  },
+  {
+    "id": "visual:image:asset:126x7xt",
+    "kind": "background",
+    "page": "/about",
+    "label": "about-5.jpg",
+    "initial": "/images/about-5.jpg",
+    "pages": [
+      "/about"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1do8b4y",
+    "kind": "background",
+    "page": "/about",
+    "label": "about-4.jpg",
+    "initial": "/images/about-4.jpg",
+    "pages": [
+      "/about"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1c9gk7z",
+    "kind": "background",
+    "page": "/about",
+    "label": "about-3.jpg",
+    "initial": "/images/about-3.jpg",
+    "pages": [
+      "/about"
+    ]
+  },
+  {
+    "id": "visual:image:asset:sa1qob",
+    "kind": "background",
+    "page": "/about",
+    "label": "about-7.jpg",
+    "initial": "/images/about-7.jpg",
+    "pages": [
+      "/about"
+    ]
+  },
+  {
+    "id": "visual:image:asset:10fqkh9",
+    "kind": "image",
+    "page": "/about",
+    "label": "flyvision-header-logo.png",
+    "initial": "/images/flyvision-header-logo.png",
+    "pages": [
+      "/about",
+      "/"
+    ]
+  },
+  {
+    "id": "visual:image:asset:4bm7hm",
+    "kind": "background",
+    "page": "/china-2027/about",
+    "label": "beijing-news-bg-v3.jpg",
+    "initial": "/images/beijing-news-bg-v3.jpg",
+    "pages": [
+      "/china-2027/about",
+      "/news",
+      "/",
+      "@backgrounds"
+    ]
+  },
+  {
+    "id": "visual:image:asset:zh46tb",
+    "kind": "image",
+    "page": "/china-2027",
+    "label": "china-2027-logo.png",
+    "initial": "/images/china-2027-logo.png",
+    "pages": [
+      "/china-2027",
+      "/editions",
+      "/",
+      "@header",
+      "@footer"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1kwk95i",
+    "kind": "background",
+    "page": "/editions",
+    "label": "flyvision-bg-purple.jpg",
+    "initial": "/images/flyvision-bg-purple.jpg",
+    "pages": [
+      "/editions",
+      "/flyvision-2026",
+      "/history-concerts",
+      "@backgrounds"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1ok1ruw",
+    "kind": "image",
+    "page": "/editions",
+    "label": "flyvision-2026-logo.png",
+    "initial": "/images/flyvision-2026-logo.png",
+    "pages": [
+      "/editions",
+      "/flyvision-2026",
+      "/history-concerts",
+      "/",
+      "@header"
+    ]
+  },
+  {
+    "id": "visual:image:asset:hm79aq",
+    "kind": "background",
+    "page": "/editions",
+    "label": "china-bg-2.jpg",
+    "initial": "/images/china-bg-2.jpg",
+    "pages": [
+      "/editions",
+      "/",
+      "@backgrounds"
+    ]
+  },
+  {
+    "id": "visual:image:asset:13ix82r",
+    "kind": "image",
+    "page": "/flyvision-2026/akylas-ferto",
+    "label": "guest-greece-card.jpg",
+    "initial": "/images/guest-greece-card.jpg",
+    "pages": [
+      "/flyvision-2026/akylas-ferto",
+      "/flyvision-2026/guests"
+    ]
+  },
+  {
+    "id": "visual:image:asset:zl56vl",
+    "kind": "background",
+    "page": "/flyvision-2026/bzikebi",
+    "label": "guest-georgia-1.jpg",
+    "initial": "/images/guest-georgia-1.jpg",
+    "pages": [
+      "/flyvision-2026/bzikebi",
+      "/flyvision-2026/guests"
+    ]
+  },
+  {
+    "id": "visual:image:asset:13xiatt",
+    "kind": "image",
+    "page": "/flyvision-2026/groups",
+    "label": "ru.png",
+    "initial": "/images/flags/ru.png",
+    "pages": [
+      "/flyvision-2026/groups"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1ao46m8",
+    "kind": "image",
+    "page": "/flyvision-2026/groups",
+    "label": "city-moscow.jpg",
+    "initial": "/images/city-moscow.jpg",
+    "pages": [
+      "/flyvision-2026/groups",
+      "/"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1q71cg1",
+    "kind": "image",
+    "page": "/flyvision-2026/groups",
+    "label": "city-spb.jpg",
+    "initial": "/images/city-spb.jpg",
+    "pages": [
+      "/flyvision-2026/groups",
+      "/"
+    ]
+  },
+  {
+    "id": "visual:image:asset:l97q0v",
+    "kind": "image",
+    "page": "/flyvision-2026/groups",
+    "label": "no.png",
+    "initial": "/images/flags/no.png",
+    "pages": [
+      "/flyvision-2026/groups"
+    ]
+  },
+  {
+    "id": "visual:image:asset:xy45mi",
+    "kind": "image",
+    "page": "/flyvision-2026/groups",
+    "label": "city-norway.jpg",
+    "initial": "/images/city-norway.jpg",
+    "pages": [
+      "/flyvision-2026/groups",
+      "/"
+    ]
+  },
+  {
+    "id": "visual:image:asset:vh3o7p",
+    "kind": "image",
+    "page": "/flyvision-2026/groups",
+    "label": "city-siberia.jpg",
+    "initial": "/images/city-siberia.jpg",
+    "pages": [
+      "/flyvision-2026/groups",
+      "/"
+    ]
+  },
+  {
+    "id": "visual:image:asset:jc39eb",
+    "kind": "image",
+    "page": "/flyvision-2026/groups",
+    "label": "city-kazan.jpg",
+    "initial": "/images/city-kazan.jpg",
+    "pages": [
+      "/flyvision-2026/groups"
+    ]
+  },
+  {
+    "id": "visual:image:asset:lj9qsq",
+    "kind": "image",
+    "page": "/flyvision-2026/groups",
+    "label": "city-murmansk.jpg",
+    "initial": "/images/city-murmansk.jpg",
+    "pages": [
+      "/flyvision-2026/groups"
+    ]
+  },
+  {
+    "id": "visual:image:asset:277jp2",
+    "kind": "image",
+    "page": "/flyvision-2026/groups",
+    "label": "city-vladivostok.jpg",
+    "initial": "/images/city-vladivostok.jpg",
+    "pages": [
+      "/flyvision-2026/groups"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1uqgj9",
+    "kind": "image",
+    "page": "/flyvision-2026/groups",
+    "label": "by.png",
+    "initial": "/images/flags/by.png",
+    "pages": [
+      "/flyvision-2026/groups"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1fv55jm",
+    "kind": "image",
+    "page": "/flyvision-2026/groups",
+    "label": "city-belarus.jpg",
+    "initial": "/images/city-belarus.jpg",
+    "pages": [
+      "/flyvision-2026/groups"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1os3536",
+    "kind": "image",
+    "page": "/flyvision-2026/groups",
+    "label": "city-omsk.jpg",
+    "initial": "/images/city-omsk.jpg",
+    "pages": [
+      "/flyvision-2026/groups"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1ail543",
+    "kind": "image",
+    "page": "/flyvision-2026/guests",
+    "label": "guest-usa-2.jpg",
+    "initial": "/images/guest-usa-2.jpg",
+    "pages": [
+      "/flyvision-2026/guests",
+      "/flyvision-2026/lady-gaga"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1qjtaao",
+    "kind": "image",
+    "page": "/flyvision-2026/map",
+    "label": "team-3-norway.jpg",
+    "initial": "/images/team-3-norway.jpg",
+    "pages": [
+      "/flyvision-2026/map",
+      "/flyvision-2026/team/[id]"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1a05zbt",
+    "kind": "image",
+    "page": "/flyvision-2026/map",
+    "label": "team-6-murmansk.jpg",
+    "initial": "/images/team-6-murmansk.jpg",
+    "pages": [
+      "/flyvision-2026/map",
+      "/flyvision-2026/team/[id]"
+    ]
+  },
+  {
+    "id": "visual:image:asset:2defzc",
+    "kind": "image",
+    "page": "/flyvision-2026/map",
+    "label": "team-2-spb.jpg",
+    "initial": "/images/team-2-spb.jpg",
+    "pages": [
+      "/flyvision-2026/map",
+      "/flyvision-2026/team/[id]"
+    ]
+  },
+  {
+    "id": "visual:image:asset:13wio10",
+    "kind": "image",
+    "page": "/flyvision-2026/map",
+    "label": "team-1-moscow.jpg",
+    "initial": "/images/team-1-moscow.jpg",
+    "pages": [
+      "/flyvision-2026/map",
+      "/flyvision-2026/team/[id]"
+    ]
+  },
+  {
+    "id": "visual:image:asset:2qvwdp",
+    "kind": "image",
+    "page": "/flyvision-2026/map",
+    "label": "team-8-belarus.jpg",
+    "initial": "/images/team-8-belarus.jpg",
+    "pages": [
+      "/flyvision-2026/map",
+      "/flyvision-2026/team/[id]"
+    ]
+  },
+  {
+    "id": "visual:image:asset:grae8z",
+    "kind": "image",
+    "page": "/flyvision-2026/map",
+    "label": "team-5-kazan.jpg",
+    "initial": "/images/team-5-kazan.jpg",
+    "pages": [
+      "/flyvision-2026/map",
+      "/flyvision-2026/team/[id]"
+    ]
+  },
+  {
+    "id": "visual:image:asset:j05vfx",
+    "kind": "image",
+    "page": "/flyvision-2026/map",
+    "label": "slide-1.jpg",
+    "initial": "/images/slide-1.jpg",
+    "pages": [
+      "/flyvision-2026/map",
+      "/flyvision-2026",
+      "/flyvision-2026/team/[id]"
+    ]
+  },
+  {
+    "id": "visual:image:asset:16cjrf2",
+    "kind": "image",
+    "page": "/flyvision-2026/map",
+    "label": "team-4-siberia.jpg",
+    "initial": "/images/team-4-siberia.jpg",
+    "pages": [
+      "/flyvision-2026/map",
+      "/flyvision-2026/team/[id]"
+    ]
+  },
+  {
+    "id": "visual:image:asset:18xekoe",
+    "kind": "image",
+    "page": "/flyvision-2026/map",
+    "label": "team-9-omsk.jpg",
+    "initial": "/images/team-9-omsk.jpg",
+    "pages": [
+      "/flyvision-2026/map",
+      "/flyvision-2026/team/[id]"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1k9sy4",
+    "kind": "image",
+    "page": "/flyvision-2026/map",
+    "label": "team-7-vladivostok.jpg",
+    "initial": "/images/team-7-vladivostok.jpg",
+    "pages": [
+      "/flyvision-2026/map",
+      "/flyvision-2026/team/[id]"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1hzgd8o",
+    "kind": "image",
+    "page": "/flyvision-2026/map",
+    "label": "guest-greece.jpg",
+    "initial": "/images/guest-greece.jpg",
+    "pages": [
+      "/flyvision-2026/map",
+      "/flyvision-2026/team/[id]"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1hh5ss3",
+    "kind": "image",
+    "page": "/flyvision-2026/map",
+    "label": "guest-georgia.jpg",
+    "initial": "/images/guest-georgia.jpg",
+    "pages": [
+      "/flyvision-2026/map",
+      "/flyvision-2026/team/[id]"
+    ]
+  },
+  {
+    "id": "visual:image:asset:xncx3k",
+    "kind": "image",
+    "page": "/flyvision-2026/map",
+    "label": "guest-usa.jpg",
+    "initial": "/images/guest-usa.jpg",
+    "pages": [
+      "/flyvision-2026/map",
+      "/flyvision-2026/team/[id]"
+    ]
+  },
+  {
+    "id": "visual:image:asset:5zc8gh",
+    "kind": "image",
+    "page": "/flyvision-2026/map",
+    "label": "hosts.jpg",
+    "initial": "/images/hosts.jpg",
+    "pages": [
+      "/flyvision-2026/map",
+      "/flyvision-2026"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1b7jmpw",
+    "kind": "image",
+    "page": "/flyvision-2026/map",
+    "label": "judges.jpg",
+    "initial": "/images/judges.jpg",
+    "pages": [
+      "/flyvision-2026/map",
+      "/flyvision-2026"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1bygdms",
+    "kind": "background",
+    "page": "/flyvision-2026",
+    "label": "slide-6.jpg",
+    "initial": "/images/slide-6.jpg",
+    "pages": [
+      "/flyvision-2026"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1crlqeo",
+    "kind": "background",
+    "page": "/flyvision-2026",
+    "label": "guests-2026.jpg",
+    "initial": "/images/guests-2026.jpg",
+    "pages": [
+      "/flyvision-2026"
+    ]
+  },
+  {
+    "id": "visual:image:asset:nl35so",
+    "kind": "image",
+    "page": "/flyvision-2026",
+    "label": "slide-2.jpg",
+    "initial": "/images/slide-2.jpg",
+    "pages": [
+      "/flyvision-2026"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1i2ts2v",
+    "kind": "image",
+    "page": "/flyvision-2026",
+    "label": "slide-3.jpg",
+    "initial": "/images/slide-3.jpg",
+    "pages": [
+      "/flyvision-2026"
+    ]
+  },
+  {
+    "id": "visual:image:asset:ojmg0x",
+    "kind": "background",
+    "page": "/news/beijing",
+    "label": "china-venue-1.jpg",
+    "initial": "/images/china-venue-1.jpg",
+    "pages": [
+      "/news/beijing"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1ss970",
+    "kind": "background",
+    "page": "/news/beijing",
+    "label": "china-section-2.jpg",
+    "initial": "/images/china-section-2.jpg",
+    "pages": [
+      "/news/beijing",
+      "@backgrounds"
+    ]
+  },
+  {
+    "id": "visual:image:asset:7p4pcp",
+    "kind": "background",
+    "page": "/",
+    "label": "hero-bg-beijing.jpg",
+    "initial": "/images/hero-bg-beijing.jpg",
+    "pages": [
+      "/",
+      "@backgrounds"
+    ]
+  },
+  {
+    "id": "visual:image:asset:3qgr17",
+    "kind": "image",
+    "page": "@header",
+    "label": "flyvision-logo.png",
+    "initial": "/images/flyvision-logo.png",
+    "pages": [
+      "@header",
+      "@footer"
+    ]
+  },
+  {
+    "id": "visual:image:asset:129n0t1",
+    "kind": "background",
+    "page": "@backgrounds",
+    "label": "flyvision-2026-bg-v2.jpg",
+    "initial": "/images/flyvision-2026-bg-v2.jpg",
+    "pages": [
+      "@backgrounds"
+    ]
+  },
+  {
+    "id": "visual:image:asset:iv75vc",
+    "kind": "background",
+    "page": "@backgrounds",
+    "label": "privacy-bg.jpg",
+    "initial": "/images/privacy-bg.jpg",
+    "pages": [
+      "@backgrounds"
+    ]
+  },
+  {
+    "id": "visual:image:asset:kf747o",
+    "kind": "background",
+    "page": "@backgrounds",
+    "label": "hero-bg-china.jpg",
+    "initial": "/images/hero-bg-china.jpg",
+    "pages": [
+      "@backgrounds"
+    ]
+  },
+  {
+    "id": "visual:image:asset:g6g5ra",
+    "kind": "background",
+    "page": "@backgrounds",
+    "label": "flyvision-2026-bg-v3.jpg",
+    "initial": "/images/flyvision-2026-bg-v3.jpg",
+    "pages": [
+      "@backgrounds"
+    ]
+  },
+  {
+    "id": "visual:image:asset:6umljs",
+    "kind": "background",
+    "page": "@backgrounds",
+    "label": "hosts-judges-bg.jpg",
+    "initial": "/images/hosts-judges-bg.jpg",
+    "pages": [
+      "@backgrounds"
+    ]
+  },
+  {
+    "id": "visual:image:asset:12mp9q",
+    "kind": "background",
+    "page": "@backgrounds",
+    "label": "groups-bg.jpg",
+    "initial": "/images/groups-bg.jpg",
+    "pages": [
+      "@backgrounds"
+    ]
+  },
+  {
+    "id": "visual:image:asset:v0w5ul",
+    "kind": "background",
+    "page": "@backgrounds",
+    "label": "akylas-bg.jpg",
+    "initial": "/images/akylas-bg.jpg",
+    "pages": [
+      "@backgrounds"
+    ]
+  },
+  {
+    "id": "visual:image:asset:156ougu",
+    "kind": "background",
+    "page": "@backgrounds",
+    "label": "bzikebi-bg.jpg",
+    "initial": "/images/bzikebi-bg.jpg",
+    "pages": [
+      "@backgrounds"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1tn4mt9",
+    "kind": "background",
+    "page": "@backgrounds",
+    "label": "lady-gaga-bg.jpg",
+    "initial": "/images/lady-gaga-bg.jpg",
+    "pages": [
+      "@backgrounds"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1ot3iyl",
+    "kind": "background",
+    "page": "@backgrounds",
+    "label": "history-bg-earth.jpg",
+    "initial": "/images/history-bg-earth.jpg",
+    "pages": [
+      "@backgrounds"
+    ]
+  },
+  {
+    "id": "visual:image:asset:tn075n",
+    "kind": "background",
+    "page": "@backgrounds",
+    "label": "china-bg-1.jpg",
+    "initial": "/images/china-bg-1.jpg",
+    "pages": [
+      "@backgrounds"
+    ]
+  },
+  {
+    "id": "visual:image:asset:9jbpry",
+    "kind": "background",
+    "page": "@backgrounds",
+    "label": "venue-bg-new.jpg",
+    "initial": "/images/venue-bg-new.jpg",
+    "pages": [
+      "@backgrounds"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1l9apk6",
+    "kind": "background",
+    "page": "@backgrounds",
+    "label": "china-bg-6.jpg",
+    "initial": "/images/china-bg-6.jpg",
+    "pages": [
+      "@backgrounds"
+    ]
+  },
+  {
+    "id": "visual:image:asset:59c02a",
+    "kind": "background",
+    "page": "@backgrounds",
+    "label": "beijing-pavilion-reflection.webp",
+    "initial": "/images/beijing-pavilion-reflection.webp",
+    "pages": [
+      "@backgrounds"
+    ]
+  },
+  {
+    "id": "visual:image:asset:xp39ky",
+    "kind": "background",
+    "page": "@backgrounds",
+    "label": "beijing-red-wall.webp",
+    "initial": "/images/beijing-red-wall.webp",
+    "pages": [
+      "@backgrounds"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1nkz6fv",
+    "kind": "background",
+    "page": "@backgrounds",
+    "label": "beijing-temple.webp",
+    "initial": "/images/beijing-temple.webp",
+    "pages": [
+      "@backgrounds"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1jepmih",
+    "kind": "background",
+    "page": "@backgrounds",
+    "label": "flyvision-gradient-lavender.webp",
+    "initial": "/images/flyvision-gradient-lavender.webp",
+    "pages": [
+      "@backgrounds"
+    ]
+  },
+  {
+    "id": "visual:image:asset:5epv9e",
+    "kind": "background",
+    "page": "@backgrounds",
+    "label": "flyvision-gradient-night.webp",
+    "initial": "/images/flyvision-gradient-night.webp",
+    "pages": [
+      "@backgrounds"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1326vgn",
+    "kind": "background",
+    "page": "@backgrounds",
+    "label": "flyvision-led-stage.webp",
+    "initial": "/images/flyvision-led-stage.webp",
+    "pages": [
+      "@backgrounds"
+    ]
+  },
+  {
+    "id": "visual:image:about:creator",
+    "kind": "image",
+    "page": "/about",
+    "label": "Михаил Бабаев · фотография",
+    "initial": ""
+  },
+  {
+    "id": "visual:image:about:tarasova",
+    "kind": "image",
+    "page": "/about",
+    "label": "Екатерина Тарасова · фотография",
+    "initial": ""
+  },
+  {
+    "id": "visual:image:about:kosyakov",
+    "kind": "image",
+    "page": "/about",
+    "label": "Владимир Геннадьевич Косяков · фотография",
+    "initial": ""
+  },
+  {
+    "id": "visual:image:about:gurkova",
+    "kind": "image",
+    "page": "/about",
+    "label": "Татьяна Андреевна Гуркова · фотография",
+    "initial": ""
+  },
+  {
+    "id": "visual:image:about:soldatova",
+    "kind": "image",
+    "page": "/about",
+    "label": "Ксения Солдатова · фотография",
+    "initial": ""
+  },
+  {
+    "id": "visual:image:about:sharipova",
+    "kind": "image",
+    "page": "/about",
+    "label": "Арина Шарипова · фотография",
+    "initial": ""
+  },
+  {
+    "id": "visual:image:china-about:news",
+    "kind": "image",
+    "page": "/china-2027/about",
+    "label": "Карточка новостей",
+    "initial": "/images/beijing-news-bg-v3.jpg"
+  },
+  {
+    "id": "visual:image:china-about:participants",
+    "kind": "image",
+    "page": "/china-2027/about",
+    "label": "Карточка участников",
+    "initial": ""
+  },
+  {
+    "id": "visual:image:china-about:venue",
+    "kind": "image",
+    "page": "/china-2027/about",
+    "label": "Карточка площадки",
+    "initial": ""
+  },
+  {
+    "id": "visual:text:archive:watch-vk",
+    "kind": "text",
+    "page": "/flyvision-2026/groups",
+    "pages": [
+      "/"
+    ],
+    "label": "Кнопка просмотра материала в VK",
+    "initial": "Смотреть в VK",
+    "english": "Watch on VK"
+  },
+  {
+    "id": "visual:text:archive:back-to-teams",
+    "kind": "text",
+    "page": "/flyvision-2026/team/[id]",
+    "label": "Вернуться к участникам",
+    "initial": "← К участникам"
+  },
+  {
+    "id": "visual:text:contact.email",
+    "kind": "text",
+    "page": "/contact",
+    "label": "Контактная электронная почта",
+    "initial": ""
+  },
+  {
+    "id": "visual:image:journey:earth",
+    "kind": "background",
+    "page": "/journey",
+    "label": "Карта Земли · фоновое изображение",
+    "initial": "/images/history-bg-earth.jpg"
+  }
+]

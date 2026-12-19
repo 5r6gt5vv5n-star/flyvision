@@ -1,4 +1,13 @@
+
+import { SiteText, SiteValue } from "@/components/VisualContent";
+import MediaSlot from "@/components/MediaSlot";
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Пародийные номера",
+  description: "Музыкальные номера первого концерта Flyvision, вдохновлённые артистами из разных стран.",
+};
 
 const guests = [
   {
@@ -31,8 +40,9 @@ export default function GuestsPage() {
   return (
     <main className="guests-page-new">
       <section className="guests-hero-new">
-        <h1 className="guests-title-new">СПЕЦИАЛЬНЫЕ ГОСТИ</h1>
-        <p className="guests-sub-new">FLYVISION SONG CONTEST 2026</p>
+        <h1 className="guests-title-new"><SiteText contentId="visual:text:app_flyvision-2026_guests_page:1txf3sk" fallback={"ПАРОДИЙНЫЕ НОМЕРА"}/></h1>
+        <p className="guests-sub-new"><SiteText contentId="visual:text:app_flyvision-2026_guests_page:vbxrm1" fallback={"FLYVISION SONG CONTEST 2026"}/></p>
+        <p className="guests-disclosure"><SiteText contentId="visual:text:app_flyvision-2026_guests_page:jd0nxn" fallback={"Номера исполнили участники проекта. Артисты, чьи образы использованы, на концерте не выступали."}/></p>
       </section>
 
       <section className="guests-tiles-section">
@@ -43,21 +53,15 @@ export default function GuestsPage() {
               href={g.href}
               className={`guest-tile guest-tile--${g.color}`}
             >
-              <div
-                className="guest-tile-bg"
-                style={{
-                  backgroundImage: `url("${g.photo}")`,
-                  backgroundPosition: g.position,
-                }}
-              />
+              <MediaSlot src={g.photo} ratio="3 / 4" className="guest-tile-bg"/>
 
               {/* Угловые полупрозрачные градиенты */}
               <div className="guest-tile-shape guest-tile-shape-1" />
               <div className="guest-tile-shape guest-tile-shape-2" />
 
               <div className="guest-tile-content">
-                <h3 className="guest-tile-name">{g.name}</h3>
-                <span className="guest-tile-label">ОБ УЧАСТНИКЕ</span>
+                <h3 className="guest-tile-name"><SiteValue scope="app_flyvision-2026_guests_page" value={g.name}/></h3>
+                <span className="guest-tile-label"><SiteText contentId="visual:text:app_flyvision-2026_guests_page:b14zky" fallback={"О НОМЕРЕ"}/></span>
                 <span className="guest-tile-line" />
               </div>
             </Link>

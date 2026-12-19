@@ -1,30 +1,68 @@
+import type { CSSProperties } from "react";
+import { VisualContentProvider } from "@/components/VisualContent";
+import { getVisualContent, visualCssVariables, visualPages } from "@/lib/visual-content-server";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import {getAdminSession} from "@/lib/admin-auth";
+import {prisma} from "@/lib/prisma";
+import "@fontsource/inter/latin-400.css";
+import "@fontsource/inter/latin-500.css";
+import "@fontsource/inter/latin-600.css";
+import "@fontsource/inter/cyrillic-400.css";
+import "@fontsource/inter/cyrillic-500.css";
+import "@fontsource/inter/cyrillic-600.css";
+import "@fontsource/montserrat/latin-700.css";
+import "@fontsource/montserrat/cyrillic-700.css";
 import "./globals.css";
-import Header from "@/components/Header"; // ← 1. Импортируем наш хедер
-
-const inter = Inter({ subsets: ["latin", "cyrillic"] });
+import "./signature.css";
+import "./design-3.css";
+import "./interface.css";
+import { getLocale } from "@/lib/locale";
+import { LocaleProvider } from "@/components/LocaleProvider";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import ScrollReveal from "@/components/ScrollReveal";
 
 export const metadata: Metadata = {
-  title: "Flyvision",
-  description: "Flyvision Song Contest",
-  icons: {
-    icon: "/images/heart-logo.png",
-    shortcut: "/images/heart-logo.png",
-    apple: "/images/heart-logo.png",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.flyvision-song.ru"),
+  title: {
+    default: "Flyvision — музыкальное шоу",
+    template: "%s | Flyvision",
+  },
+  description: "Первый концерт Flyvision и новые выпуски проекта.",
+  openGraph: {
+    type: "website",
+    locale: "ru_RU",
+    siteName: "Flyvision Song Contest",
+    title: "Flyvision — музыкальное шоу",
+    description: "Первый концерт Flyvision и новые выпуски проекта.",
+    images: [{ url: "/images/hero-bg-beijing.jpg", alt: "Flyvision Song Contest" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Flyvision — музыкальное шоу",
+    description: "Первый концерт Flyvision и новые выпуски проекта.",
+    images: ["/images/hero-bg-beijing.jpg"],
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
+  const [locale,visualContent,session]=await Promise.all([getLocale(),getVisualContent(),getAdminSession()]);
+  const canPreview=!!(session&&await prisma.adminUser.findFirst({where:{id:session.id,role:"ADMIN"},select:{id:true}}).catch(()=>null));
   return (
-    <html lang="ru">
-      <body className={inter.className}>
-        <Header /> {/* ← 2. Вставляем хедер перед контентом страницы */}
+    <html lang={locale} data-theme="dark" suppressHydrationWarning style={visualCssVariables(visualContent) as CSSProperties}>
+      <body>
+        <LocaleProvider locale={locale}>
+        <VisualContentProvider content={visualContent} pages={visualPages} canPreview={canPreview}>
+        <ScrollReveal />
+        <Header />
         {children}
+        <Footer />
+        </VisualContentProvider>
+        </LocaleProvider>
       </body>
     </html>
   );

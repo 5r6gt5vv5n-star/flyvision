@@ -1,48 +1,14 @@
-"use client";
 
+import { SiteImage, SiteText, SiteValue } from "@/components/VisualContent";
+import type { Metadata } from "next";
 import Link from "next/link";
-
-export default function TicketsPage() {
-  return (
-    <>
-      <header className="glass-bar china-bar">
-        <div className="glass-bar-top">
-          <div className="bar-left">
-            <Link href="/" className="heart-btn china-heart-btn" aria-label="На главную">
-              <img src="/images/heart.png" alt="Flyvision" />
-            </Link>
-
-            <Link href="/china-2027" className="nav-btn china-nav-btn">
-              Пекин 2027
-            </Link>
-
-            <Link href="/about" className="nav-btn china-nav-btn">
-              Узнать
-            </Link>
-          </div>
-
-          <div className="bar-center">
-            <img
-              src="/images/china-2027-logo.png"
-              alt="Flyvision China 2027"
-              className="header-logo-img"
-            />
-          </div>
-
-        </div>
-      </header>
-
-      <main className="tickets-page">
-        <div className="tickets-content">
-          <h1 className="tickets-title">
-            Билеты будут доступны совсем скоро
-          </h1>
-          <p className="tickets-description">
-            Информация о начале продаж появится здесь и в новостях Flyvision.
-          </p>
-          <Link href="/news" className="tickets-news-link">Следить за новостями</Link>
-        </div>
-      </main>
-    </>
-  );
+import { getPublicEvent } from "@/lib/site-content";
+import { prisma } from "@/lib/prisma";
+export const metadata:Metadata={title:"Сувенирный билет",description:"Сувенирный билет Flyvision China."};
+export const dynamic="force-dynamic";
+export default async function TicketsPage(){
+ const event=await getPublicEvent("china-2027");
+ const enabled=await prisma.siteSetting.findUnique({where:{key:"ticket.china-2027.enabled"}}).catch(()=>null);
+ const available=!!(event&&event.status!=="PAST"&&event.startsAt&&event.venue&&enabled?.value===true);
+ return <main className="fv-ticket-page fv-container fv-edition-china"><h1><SiteText contentId="visual:text:app_tickets_page:3pj7o9" fallback={"Сувенирный билет"}/></h1>{available?<><div className="fv-ticket-preview"><SiteImage src="/api/ticket" alt="Памятный билет Flyvision China 2027"/></div><p><SiteText contentId="visual:text:app_tickets_page:a12igz" fallback={"Бесплатное памятное изображение. Не документ для входа."}/></p><a className="fv-button" href="/api/ticket" download><SiteText contentId="visual:text:app_tickets_page:us67xo" fallback={"Скачать билет"}/></a></>:<p><SiteValue scope="app_tickets_page" value={event?.status==="PAST"?"Выпуск завершён. Скачивание билета закрыто.":"Билет будет доступен после публикации подтверждённых данных выпуска."}/></p>}<Link href="/china-2027"><SiteText contentId="visual:text:app_tickets_page:12m0x0j" fallback={"О выпуске ↗"}/></Link></main>;
 }

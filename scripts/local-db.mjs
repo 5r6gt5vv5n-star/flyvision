@@ -1,0 +1,22 @@
+import EmbeddedPostgres from 'embedded-postgres';
+import {existsSync, readFileSync, writeFileSync} from 'node:fs';
+import {randomBytes} from 'node:crypto';
+import {spawnSync,spawn} from 'node:child_process';
+const dir='.flyvision-db';
+if(!existsSync('.env')) writeFileSync('.env',`DATABASE_URL=postgresql://postgres:${randomBytes(24).toString('hex')}@127.0.0.1:55432/flyvision\nSESSION_SECRET=${randomBytes(48).toString('hex')}\n`,{mode:0o600});
+process.loadEnvFile('.env');
+const match=readFileSync('.env','utf8').match(/^DATABASE_URL=(.+)$/m);
+const url=new URL(match[1]);
+if(url.hostname!=='127.0.0.1'||url.port!=='55432') throw Error('Local database requires 127.0.0.1:55432');
+process.env.DATABASE_URL=match[1];
+const pg=new EmbeddedPostgres({databaseDir:dir,user:url.username,password:url.password,port:Number(url.port),persistent:true,initdbFlags:["--encoding=UTF8"]});
+if(!existsSync(`${dir}/PG_VERSION`))await pg.initialise();
+await pg.start();
+const client=pg.getPgClient();await client.connect();const found=await client.query('SELECT 1 FROM pg_database WHERE datname=$1',[url.pathname.slice(1)]);await client.end();if(!found.rowCount)await pg.createDatabase(url.pathname.slice(1));
+for(const args of [['prisma','db','push'],['prisma','generate']]){const r=spawnSync('npx',args,{stdio:'inherit'});if(r.status!==0)throw Error('Prisma setup failed');}
+const seed=spawnSync(process.execPath,['--env-file=.env','scripts/seed-local.mjs'],{stdio:'inherit'});if(seed.status!==0)throw Error('Seed failed');
+console.log('Local database ready on port 55432');
+const scheduleBackup=()=>{if(process.env.BACKUP_DIR&&process.env.BACKUP_SECRET)spawn(process.execPath,['--env-file=.env','scripts/backup.mjs','--if-due'],{stdio:'inherit'});};
+scheduleBackup();
+setInterval(scheduleBackup,24*60*60*1000);
+const stop=async()=>{await pg.stop();process.exit(0)};process.on('SIGINT',stop);process.on('SIGTERM',stop);setInterval(()=>{},10000);
