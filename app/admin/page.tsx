@@ -37,7 +37,7 @@ export default async function AdminDashboard() {
           <Link href="/admin/content">Настроить главную <span>→</span></Link>
           <Link href="/admin/news">Добавить новость <span>→</span></Link>
           <Link href="/admin/media">Обновить медиа <span>→</span></Link>
-          <Link href="/admin/backstage">Backstage <span>→</span></Link><Link href="/admin/live">Live Control <span>→</span></Link>
+          <Link href="/admin/backstage">Backstage <span>→</span></Link><Link href="/admin/live">Дизайн голосования <span>→</span></Link>
         </div>
       </section>
       <p className="admin-dashboard-footnote">В медиатеке сейчас {videos} {videos === 1 ? "видео" : "видео"}. Разделы доступны только после входа администратора.</p>

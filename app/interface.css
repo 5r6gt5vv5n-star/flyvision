@@ -548,3 +548,23 @@ body:has(.fv-header) .team-page{padding-top:clamp(145px,15vh,185px);padding-bott
 }
 .fv-copy-site-link{display:block;margin:10px auto 0;background:none;color:inherit;font:inherit;font-size:13px;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px;opacity:.8}.fv-copy-site-link:hover,.fv-copy-site-link:focus-visible{opacity:1}
 .admin-material-item form{display:grid;gap:8px;width:100%;margin-top:8px}.admin-material-item .admin-image-field{width:100%;min-width:0}.admin-material-item .admin-image-preview{max-height:140px}.admin-material-item .admin-primary-button{width:100%;justify-content:center}.admin-material-item{min-width:0;overflow-wrap:anywhere}.admin-material-item .admin-image-field input:not([type=file]){min-width:0;width:100%}
+.coming-soon-page{min-height:75vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px}
+.coming-soon-page h1{font-size:clamp(34px,6vw,68px);margin:0;line-height:1.12}
+.page-visibility-table td form{margin:0;white-space:nowrap}.page-visibility-table td a{color:inherit}.page-visibility-table td:first-child{min-width:180px}
+.country-flag {display:inline-block;width:26px;height:18px;object-fit:cover;border-radius:3px;box-shadow:0 2px 6px #0005;vertical-align:-3px;flex-shrink:0;margin-inline-end:3px}
+.fv-header .header-country-flag{width:26px;height:18px;margin:0;object-fit:cover;box-shadow:0 2px 6px #0005}
+@media (max-width:380px){.fv-header .header-country-flag{width:20px;height:14px}}
+.china-roster-page.groups-page {background:linear-gradient(180deg,#27101475 0%,#281013a8 40%,#190c10ee 80%,#150c10),var(--fv-roster-photo,url('/images/china-bg-4.jpg')) center top/cover no-repeat;background-color:var(--fv-page-bg,#241114);color:var(--fv-page-text,#fff3ef)}
+.china-roster-page .groups-hero-title {background:linear-gradient(135deg,#fff5e3,var(--fv-page-accent,#ffd661),#fff6df);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.china-roster-page .group-tile{--accent:var(--fv-page-accent,#b95a48)}
+.china-roster-page .group-tile-overlay{background:linear-gradient(180deg,#28141440 0%,#25121413 40%,#291016d9 100%)}
+.china-roster-page .group-tile-bg.fv-media-slot{height:100%;width:100%;aspect-ratio:auto!important}
+.china-roster-page .group-tile-bg.fv-media-slot--placeholder{background:#46312e}
+.china-roster-page .group-tile-city{white-space:normal;overflow-wrap:anywhere;line-height:1.15}
+.china-roster-page .group-tile-label{letter-spacing:.045em;text-transform:none;overflow-wrap:anywhere}
+.china-roster-page .groups-tabs a{text-decoration:none;display:inline-flex;align-items:center}
+.china-roster-page .groups-tabs a.active{background:color-mix(in srgb,var(--fv-page-accent,#ffd661) 18%,#702a2a);color:#fff}
+.china-profile.team-page{background:linear-gradient(#2b1418aa,#190b10ee),url('/images/china-bg-4.jpg') center/cover;padding-inline:clamp(20px,5vw,75px)}
+.china-profile .team-title{color:var(--fv-page-accent,#ffd661);background:none;-webkit-text-fill-color:initial;overflow-wrap:anywhere}
+.china-edition-home .explore-overlay{background:linear-gradient(transparent,#2a1217ee)}
+@media(max-width:550px){.china-roster-page .groups-hero{padding-block:30px}.china-roster-page .groups-tabs{max-width:100%;gap:4px;padding:5px}.china-roster-page .groups-tabs a{font-size:13px;padding:10px 12px}.china-roster-page .group-tile-arrow{width:32px;height:32px}.china-roster-page.groups-page{padding-bottom:70px}}

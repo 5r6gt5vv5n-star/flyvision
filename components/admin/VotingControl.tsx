@@ -1,7 +1,8 @@
+import CountryFlag from "@/components/CountryFlag";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { votingControlData } from "@/lib/voting-control";
-import { tiedLeaders, flagForCountry } from "@/lib/vote-results";
+import { tiedLeaders } from "@/lib/vote-results";
 import { AdminNotice } from "./AdminShell";
 import ConfirmSubmitButton from "./ConfirmSubmitButton";
 
@@ -167,7 +168,7 @@ export default async function VotingControl({
                     {rows.map((p) => (
                       <tr key={p.id}>
                         <td>
-                          {flagForCountry(p.countryCode)} {p.name}
+                          <CountryFlag code={p.countryCode}/> {p.name}
                           <small>{p.song}</small>
                         </td>
                         <td>{p.raw}</td>

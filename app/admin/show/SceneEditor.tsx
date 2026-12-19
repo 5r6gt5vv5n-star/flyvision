@@ -48,7 +48,7 @@ export default function SceneEditor({
   const targets = [
     ...performances.map((p) => ({
       id: `performance:${p.id}`,
-      label: `${p.flag} ${p.title}`,
+      label: `${p.country} · ${p.title}`,
     })),
     ...acts.map((a) => ({
       id: `backstage:${a.id}`,

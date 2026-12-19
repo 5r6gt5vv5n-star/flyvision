@@ -18,9 +18,6 @@ export type VoteResult=z.infer<typeof resultSchema>;
 export function isKnownGuest(name:string,eventSlug:string) {
   return eventSlug==="china-2027" && /(?:\b(?:lady\s+gaga|ariana\s+grande)\b|леди\s+гага|ариан[аы]\s+гранде)/i.test(name);
 }
-export function flagForCountry(code:string) {
-  return /^[A-Z]{2}$/.test(code.toUpperCase()) ? String.fromCodePoint(...Array.from(code.toUpperCase(),c=>127397+c.charCodeAt(0))) : code;
-}
 export function tiedLeaders(result:VoteResult) {
   const max=Math.max(0,...result.rows.map(row=>row.count));
   return max===0?result.rows:result.rows.filter(row=>row.count===max);

@@ -9,16 +9,6 @@ function refresh() {
   for (const path of ["/vote", "/", "/admin/live", "/backstage"])
     revalidatePath(path);
 }
-export async function adminVotingAction(action: string, form: FormData) {
-  const admin = await requireAdmin();
-  form.set("action", action);
-  const error = await changeVoting(form, admin.email);
-  refresh();
-  redirect(
-    "/admin/live" +
-      (error ? "?error=" + encodeURIComponent(error) : "?saved=1"),
-  );
-}
 export async function backstageVotingAction(action: string, form: FormData) {
   const slot = await backstageSession();
   if (!slot || (slot.number !== 0 && !slot.canManageVoting))

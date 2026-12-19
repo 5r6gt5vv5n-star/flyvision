@@ -8,11 +8,12 @@ import MediaSlot from "@/components/MediaSlot";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import CountryFlag from "./CountryFlag";
 import land from "@/lib/globe-land.json";
 
 export type GlobeStop = {
   id: string; country: string; lat: number; lon: number;
-  photo: string; description: string; href: string; number?: string;
+  photo: string; description: string; href: string; number?: string; countryCode?: string;
 };
 const rad = Math.PI / 180;
 // Equal-distance land samples from Natural Earth's public-domain 1:110m outline.
@@ -114,7 +115,7 @@ export default function ConcertGlobe({ stops, title, intro, route = false }: {
     </div>
     <label className="orbit-picker"><SiteText contentId="visual:text:components_ConcertGlobe:14ood89" fallback={"Выберите точку"}/><select value={selectedId??""} onChange={e=>{const stop=stops.find(p=>p.id===e.target.value);if(stop)choose(stop);else setSelectedId(null);}}><option value="">{publicText("Все участники",uiLocale)}</option>{stops.map(p=><option key={p.id} value={p.id}><SiteValue scope="components_ConcertGlobe" value={p.country}/></option>)}</select></label>
     {selected&&<div className="orbit-detail"><button className="orbit-close" type="button" aria-label={publicText("Закрыть сведения",uiLocale)} onClick={()=>{setSelectedId(null);setPaused(false);}}>×</button>
-      <article key={selected.id}><MediaSlot src={selected.photo} ratio="3 / 2" className="orbit-detail-photo"/><div className="orbit-detail-copy">{selected.number && <small><SiteValue scope="components_ConcertGlobe" value={selected.number}/></small>}<h2><SiteValue scope="components_ConcertGlobe" value={selected.country}/></h2><p><SiteValue scope="components_ConcertGlobe" value={selected.description}/></p><Link href={selected.href}><SiteText contentId="visual:text:components_ConcertGlobe:1qf7mea" fallback={"Подробнее →"}/></Link></div></article>
+      <article key={selected.id}><MediaSlot src={selected.photo} ratio="3 / 2" className="orbit-detail-photo"/><div className="orbit-detail-copy">{selected.number && <small><SiteValue scope="components_ConcertGlobe" value={selected.number}/></small>}<h2>{selected.countryCode&&<CountryFlag code={selected.countryCode}/>} <SiteValue scope="components_ConcertGlobe" value={selected.country}/></h2><p><SiteValue scope="components_ConcertGlobe" value={selected.description}/></p><Link href={selected.href}><SiteText contentId="visual:text:components_ConcertGlobe:1qf7mea" fallback={"Подробнее →"}/></Link></div></article>
     </div>}
   </section>;
 }

@@ -375,14 +375,13 @@ export async function saveHomeDraftAction(form:FormData,expectedRevision:number)
   }catch{return {ok:false as const,error:"Черновик изменён в другой сессии или не сохранён. Обновите страницу."};}
 }
 
-export async function saveMaintenanceAction(form:FormData){
+export async function saveMaintenanceAction(enabled:boolean,form:FormData){
  const admin=await requireAdmin();
- const enabled=checked(form,"maintenanceEnabled"),message=text(form,"maintenanceMessage",500);
+ const message=text(form,"maintenanceMessage",500);
  const value=enabled?(message||"Мы обновляем сайт. Пожалуйста, зайдите немного позже."):"";
  try{await prisma.$transaction(async tx=>{
-   if(enabled&&await tx.voting.findFirst({where:{state:"OPEN",event:{status:"LIVE"}}})&&form.get("confirmMaintenance")!=="on")throw Error("Подтвердите остановку публичного доступа во время голосования.");
    await tx.siteSetting.upsert({where:{key:"site.maintenance"},create:{key:"site.maintenance",value},update:{value}});
    await tx.adminAuditLog.create({data:{actorEmail:admin.email,action:"maintenance",entity:"site",details:{enabled}}});
- });}catch{redirect("/admin/settings?maintenance=confirm");}
+ });}catch{redirect("/admin/settings?maintenance=error");}
  revalidatePath("/","layout");redirect("/admin/settings?maintenance=ok");
 }

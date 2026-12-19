@@ -73,7 +73,7 @@ function ActForm({
           <option value="">Отдельный рабочий номер</option>
           {performances.map((p) => (
             <option key={p.id} value={p.id}>
-              {p.flag} {p.title}
+              {p.country} · {p.title}
             </option>
           ))}
         </select>

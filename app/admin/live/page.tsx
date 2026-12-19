@@ -1,9 +1,10 @@
 import { requireAdmin } from "@/lib/admin-auth";
-import { AdminShell, AdminPageHeading } from "@/components/admin/AdminShell";
-import VotingControl from "@/components/admin/VotingControl";
+import { AdminShell, AdminPageHeading, AdminNotice } from "@/components/admin/AdminShell";
+import Link from "next/link";
+import SiteEditor from "../site/SiteEditor";
+import { getVisualContent, getVisualEditorFields } from "@/lib/visual-content-server";
 import { getVoteDesign } from "@/lib/vote-design";
-import { adminVotingAction, saveVoteDesign } from "./actions";
-import RefreshStatus from "@/app/vote/RefreshStatus";
+import { saveVoteDesign } from "./actions";
 import "@/app/backstage/backstage.css";
 export const dynamic = "force-dynamic";
 export default async function Live({
@@ -13,13 +14,15 @@ export default async function Live({
 }) {
   const admin = await requireAdmin(),
     { error, saved } = await searchParams;
-  const design = await getVoteDesign();
+  const [design,values,editor] = await Promise.all([getVoteDesign(),getVisualContent(),getVisualEditorFields()]);
+  const fields = editor.fields.filter(field=>field.page==="/vote"||field.pages?.includes("/vote"));
   return (
     <AdminShell email={admin.email} active="live">
       <AdminPageHeading
-        title="Голосование"
-        description="Управление открытием, голосами, отсчётом и публикацией результатов."
+        title="Дизайн голосования"
+        description="Тексты, цвета, фотографии, размеры и расположение элементов голосования."
       />
+      {error&&<AdminNotice type="error">{error}</AdminNotice>}{saved&&<AdminNotice>Дизайн сохранён.</AdminNotice>}
       <section className="admin-panel-card vote-design-settings">
         <h2>Оформление страницы голосования</h2>
         <form action={saveVoteDesign.bind(null, false)} className="admin-form-grid">
@@ -30,8 +33,8 @@ export default async function Live({
           <div className="voting-button-row"><button className="admin-primary-button">Сохранить дизайн</button><button formAction={saveVoteDesign.bind(null, true)} className="admin-secondary-button">Вернуть стандартный</button></div>
         </form>
       </section>
-      <RefreshStatus />
-      <VotingControl action={adminVotingAction} error={error} saved={saved} />
+      <section className="admin-panel-card"><Link href="/backstage?section=voting" className="admin-secondary-button">Управление голосованием в Backstage ↗</Link></section>
+      <SiteEditor fields={fields} initialValues={{...values,...editor.recordValues}} initialPage="/vote" />
     </AdminShell>
   );
 }

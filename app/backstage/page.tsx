@@ -31,7 +31,7 @@ const navigation = [
     "M3 3h7v7H3z M14 3h7v7h-7z M14 14h7v7h-7z M3 14h7v7H3z",
   ],
   ["acts", "Концертные номера", "M4 5h16v14H4z M8 9h8 M8 13h5 M8 16h8"],
-  ["concert", "Управление концертом", "M4 5h16v16H4z M8 3v4 M16 3v4 M4 10h16"],
+  ["concert", "Постановка концерта", "M4 5h16v16H4z M8 3v4 M16 3v4 M4 10h16"],
   ["voting", "Голосование", "M5 19V9h3v10 M10 19V5h3v14 M15 19v-7h4v7"],
   ["chat", "Чат команды", "M3 4h18v13H9l-5 4v-4H3z"],
   [
@@ -98,7 +98,7 @@ export default async function Backstage({
   const names = {
     overview: "Обзор Backstage",
     acts: "Концертные номера",
-    concert: "Управление концертом",
+    concert: "Постановка концерта",
     voting: "Управление голосованием",
     chat: "Чат команды",
     archive: "Архив и корзина",
@@ -238,7 +238,7 @@ export default async function Backstage({
               </div>
             </>
           )}
-          {activeSection === "concert" && <ConcertOverview plan={plan} />}
+          {activeSection === "concert" && <ConcertOverview plan={plan} acts={active} />}
           {(activeSection === "acts" || activeSection === "archive") && (
             <ActForms
               acts={acts}

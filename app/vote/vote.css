@@ -46,3 +46,17 @@
   .vote-heading { margin-bottom: 22px; }
 }
 @media (max-width: 350px) { .vote-candidate-grid { grid-template-columns: 1fr; } }
+.vote-screen {--vote-accent:var(--fv-page-accent,var(--fv-accent,#9d7af1));color:var(--fv-page-text,var(--text));background-color:var(--fv-page-bg,transparent)}
+.vote-screen[data-accent] {--vote-accent:var(--fv-page-accent,var(--fv-accent,#9d7af1))}
+.vote-screen[data-accent="violet"] {--vote-accent:var(--fv-page-accent,#8969dc)}
+.vote-screen[data-accent="rose"] {--vote-accent:var(--fv-page-accent,#d34b83)}
+.vote-screen[data-accent="blue"] {--vote-accent:var(--fv-page-accent,#4482dc)}
+.vote-screen[data-background="plain"] {background:var(--fv-page-bg,var(--bg))}
+.vote-screen[data-background="soft"] {background:linear-gradient(145deg,color-mix(in srgb,var(--vote-accent) 23%,var(--fv-page-bg,var(--bg))),var(--fv-page-bg,var(--bg)) 72%)}
+.vote-screen .vote-candidate {background:var(--vote-card,color-mix(in srgb,var(--bg) 92%,var(--text)));border-color:var(--vote-border,color-mix(in srgb,var(--text) 13%,transparent))}
+.vote-screen .vote-waiting,.vote-screen .vote-dialog {background:var(--vote-dialog,color-mix(in srgb,var(--bg) 88%,var(--text)));border-color:var(--vote-border,color-mix(in srgb,var(--vote-accent) 30%,transparent));color:var(--fv-page-text,var(--text))}
+.vote-screen .vote-result-row {background:var(--vote-results,color-mix(in srgb,var(--bg) 90%,var(--text)));border-color:var(--vote-border,color-mix(in srgb,var(--text) 12%,transparent))}
+body:has(.fv-header):not(:has(.admin-shell)) .vote-screen .fv-button {background:var(--vote-button,var(--vote-accent));color:var(--vote-buttonText,#fff);border-radius:14px}
+body:has(.fv-header):not(:has(.admin-shell)) .vote-screen .fv-button:not(:disabled):hover {background:var(--vote-button,var(--vote-accent));color:var(--vote-buttonText,#fff);filter:brightness(1.12)}
+.vote-screen .vote-waiting strong {color:var(--vote-countdown,var(--fv-page-text,var(--text)))}
+.vote-screen :is(.vote-heading p,.vote-candidate p,.vote-waiting p,.vote-result-row small){color:var(--vote-muted,inherit)}

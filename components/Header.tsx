@@ -3,6 +3,7 @@ import { SiteImage, SiteText } from "@/components/VisualContent";
 
 
 import Link from "next/link";
+import CountryFlag from "./CountryFlag";
 import { LanguageSwitch, useTranslate } from "./LocaleProvider";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, useRef } from "react";
@@ -41,6 +42,7 @@ export default function Header() {
     <header className={`fv-header ${china ? "fv-header--china" : archive ? "fv-header--archive" : "fv-header--base"} ${scrolled ? "fv-header--compact" : ""} ${menu ? "fv-header--open" : ""}`}>
       <div className="fv-header-inner">
         <Link href="/" className={`fv-header-logo${!china&&!archive?" fv-header-logo--base":""}`} aria-label={t("Flyvision — главная","Flyvision home")} onClick={() => setMenu(null)}><SiteImage contentId={china?"visual:image:header:china":archive?"visual:image:header:archive":"visual:image:header:base"} src={china?"/images/china-2027-logo.png":archive?"/images/flyvision-2026-logo.png":"/images/flyvision-logo.png"} alt={china?"Flyvision Beijing 2027":archive?"Flyvision Ulyanovsk 2026":"Flyvision Song Contest"}/></Link>
+        {(china||archive)&&<CountryFlag code={china?"CN":"RU"} className="header-country-flag"/>}
         <span className="fv-header-divider" aria-hidden="true" />
         <nav className="fv-desktop-nav" aria-label={t("Основная навигация","Main navigation")}><button type="button" aria-expanded={menu === "contests"} aria-controls="fv-expanded-menu" onClick={() => setMenu(menu === "contests" ? null : "contests")}><SiteText contentId="visual:text:components_Header:2h1gjv" fallback={t("Конкурсы","Contests")}/> <svg className="fv-nav-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"/></svg></button><button type="button" aria-expanded={menu === "learn"} aria-controls="fv-expanded-menu" onClick={() => setMenu(menu === "learn" ? null : "learn")}><SiteText contentId="visual:text:components_Header:1wd3by" fallback={t("Узнать","Discover")}/> <svg className="fv-nav-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"/></svg></button></nav>
         <Link href="/search" onClick={() => setMenu(null)} className="fv-search-icon" aria-label={t("Поиск","Search")}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5" strokeLinecap="round"/></svg></Link>

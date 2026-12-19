@@ -4811,5 +4811,170 @@
     "page": "/journey",
     "label": "Карта Земли · фоновое изображение",
     "initial": "/images/history-bg-earth.jpg"
+  },
+  {
+    "id": "visual:text:china.guests.title",
+    "kind": "text",
+    "page": "/china-2027/guests",
+    "label": "Заголовок гостей",
+    "initial": "Гости концерта",
+    "english": "Concert guests"
+  },
+  {
+    "id": "visual:text:china.guests.empty",
+    "kind": "text",
+    "page": "/china-2027/guests",
+    "label": "Пустой список гостей",
+    "initial": "Гостевые номера будут опубликованы здесь.",
+    "english": "Guest performances will be announced here."
+  },
+  {
+    "id": "visual:text:china.roster.subtitle",
+    "kind": "text",
+    "page": "/china-2027/guests",
+    "label": "Подзаголовок состава",
+    "initial": "FLYVISION CHINA · 2027",
+    "pages": [
+      "/china-2027/participants",
+      "/china-2027"
+    ]
+  },
+  {
+    "id": "visual:text:china.roster.contestants",
+    "kind": "text",
+    "page": "/china-2027/guests",
+    "label": "Раздел конкурсантов",
+    "initial": "Участники",
+    "pages": [
+      "/china-2027/participants",
+      "/china-2027"
+    ],
+    "english": "Contestants"
+  },
+  {
+    "id": "visual:text:china.roster.guests",
+    "kind": "text",
+    "page": "/china-2027/guests",
+    "label": "Раздел гостей",
+    "initial": "Гости концерта",
+    "pages": [
+      "/china-2027/participants",
+      "/china-2027"
+    ],
+    "english": "Concert guests"
+  },
+  {
+    "id": "visual:text:china.home.story",
+    "kind": "text",
+    "page": "/china-2027",
+    "label": "Заголовок о выпуске",
+    "initial": "Flyvision China 2027"
+  },
+  {
+    "id": "visual:text:china.home.contestants.description",
+    "kind": "text",
+    "page": "/china-2027",
+    "label": "Описание участников",
+    "initial": "Конкурсные номера"
+  },
+  {
+    "id": "visual:text:china.home.guests.description",
+    "kind": "text",
+    "page": "/china-2027",
+    "label": "Описание гостей",
+    "initial": "Гостевые выступления"
+  },
+  {
+    "id": "visual:image:china.home.hero",
+    "kind": "background",
+    "page": "/china-2027",
+    "label": "Главный фон China 2027",
+    "initial": "/images/hero-bg-china.jpg"
+  },
+  {
+    "id": "visual:image:china.home.participants",
+    "kind": "background",
+    "page": "/china-2027",
+    "label": "Фото участников China 2027",
+    "initial": "/images/china-section-1.jpg"
+  },
+  {
+    "id": "visual:image:china.home.guests",
+    "kind": "background",
+    "page": "/china-2027",
+    "label": "Фото гостей China 2027",
+    "initial": "/images/china-section-2.jpg"
+  },
+  {
+    "id": "visual:image:asset:1qth9f1",
+    "kind": "image",
+    "page": "/china-2027/participants",
+    "label": "Флаг CN",
+    "initial": "/images/flags/cn.png",
+    "pages": [
+      "/china-2027/guests",
+      "/vote",
+      "/flyvision-2026/groups"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1ybf1w7",
+    "kind": "image",
+    "page": "/china-2027/participants",
+    "label": "Флаг ES",
+    "initial": "/images/flags/es.webp",
+    "pages": [
+      "/china-2027/guests",
+      "/vote",
+      "/flyvision-2026/groups"
+    ]
+  },
+  {
+    "id": "visual:image:asset:15epd2g",
+    "kind": "image",
+    "page": "/china-2027/participants",
+    "label": "Флаг US",
+    "initial": "/images/flags/us.png",
+    "pages": [
+      "/china-2027/guests",
+      "/vote",
+      "/flyvision-2026/groups"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1obf9cw",
+    "kind": "image",
+    "page": "/china-2027/participants",
+    "label": "Флаг GE",
+    "initial": "/images/flags/ge.png",
+    "pages": [
+      "/china-2027/guests",
+      "/vote",
+      "/flyvision-2026/groups"
+    ]
+  },
+  {
+    "id": "visual:image:asset:11xtn5h",
+    "kind": "image",
+    "page": "/china-2027/participants",
+    "label": "Флаг GR",
+    "initial": "/images/flags/gr.png",
+    "pages": [
+      "/china-2027/guests",
+      "/vote",
+      "/flyvision-2026/groups"
+    ]
+  },
+  {
+    "id": "visual:image:asset:1iruqov",
+    "kind": "image",
+    "page": "/china-2027/participants",
+    "label": "Флаг FR",
+    "initial": "/images/flags/fr.webp",
+    "pages": [
+      "/china-2027/guests",
+      "/vote",
+      "/flyvision-2026/groups"
+    ]
   }
 ]
