@@ -17,7 +17,7 @@ export async function middleware(request:NextRequest){
  if(token&&process.env.SESSION_SECRET){
    try{
      const {payload}=await jwtVerify(token,new TextEncoder().encode(process.env.SESSION_SECRET),{algorithms:["HS256"]});
-     if(payload.sub&&await prisma.adminUser.findFirst({where:{id:payload.sub,role:"ADMIN"},select:{id:true}})&&request.nextUrl.searchParams.get("preview")==="1")return NextResponse.next();
+     if(payload.sub&&await prisma.adminUser.findFirst({where:{id:payload.sub,role:"ADMIN"},select:{id:true}})&&(request.nextUrl.searchParams.get("preview")==="1"||pathname.startsWith("/api/media/")))return NextResponse.next();
    }catch{}
  }
  if(hidden&&!maintenance){
