@@ -1,12 +1,236 @@
-import { requireAdmin } from '@/lib/admin-auth';
-import { prisma } from '@/lib/prisma';
-import { lookup } from '@/lib/backstage';
-import argon2 from 'argon2';
-import { AdminShell } from '@/components/admin/AdminShell';
-import { revalidatePath } from 'next/cache';
-async function slotAction(f:FormData){'use server';await requireAdmin();const number=Number(f.get('number'));if(!Number.isInteger(number)||number<1||number>50)return;const password=String(f.get('password')||'');if(password.length>=16){const data={passwordHash:await argon2.hash(password),lookupHash:lookup(password),enabled:true};await prisma.backstageSlot.upsert({where:{number},create:{number,...data},update:{...data,version:{increment:1}}});}else if(f.get('disable'))await prisma.backstageSlot.updateMany({where:{number},data:{enabled:false,version:{increment:1}}});revalidatePath('/admin/backstage');}
-async function act(f:FormData){'use server';await requireAdmin();const field=(k:string)=>String(f.get(k)||'').slice(0,1000);if(field('title'))await prisma.backstageAct.create({data:{title:field('title'),song:field('song'),country:field('country'),description:field('description'),people:field('people')}});revalidatePath('/admin/backstage');}
-async function announce(f:FormData){'use server';await requireAdmin();const value=String(f.get('text')||'').slice(0,2000);await prisma.siteSetting.upsert({where:{key:'backstage.announcement'},create:{key:'backstage.announcement',value},update:{value}});revalidatePath('/admin/backstage');}
-async function moderate(f:FormData){'use server';await requireAdmin();await prisma.teamMessage.updateMany({where:{id:String(f.get('id')),deletedAt:null},data:{text:"",deletedAt:new Date()}});revalidatePath('/admin/backstage');}
-async function archive(f:FormData){'use server';await requireAdmin();await prisma.backstageAct.updateMany({where:{id:String(f.get('id'))},data:{archived:true}});revalidatePath('/admin/backstage');}
-export default async function AdminBackstage(){const a=await requireAdmin();const [slots,acts,messages]=await Promise.all([prisma.backstageSlot.findMany(),prisma.backstageAct.findMany(),prisma.teamMessage.findMany({where:{deletedAt:null},orderBy:{createdAt:'desc'},take:50})]);return <AdminShell email={a.email} active="backstage"><h1>Backstage</h1><section className="admin-panel-card"><h2>Общее объявление</h2><form action={announce}><textarea name="text"/><button>Опубликовать</button></form><h2>Добавить номер</h2><form action={act}>{['title','country','song','people','description'].map((k,i)=><label key={k}>{['Персонаж','Страна','Песня','Команда и роли','Описание'][i]}<input name={k}/></label>)}<button>Добавить</button></form></section><h2>Номера</h2>{acts.map(a=><form action={archive} key={a.id}><input type="hidden" name="id" value={a.id}/><span>{a.title} · {a.archived?"Архив":"В работе"}</span>{!a.archived&&<button>В архив</button>}</form>)}<h2>Модерация чата</h2>{messages.map(m=><form action={moderate} key={m.id}><input type="hidden" name="id" value={m.id}/><span>{m.author}: {m.text}</span><button>Удалить</button></form>)}<h2>50 рабочих слотов</h2><div className="admin-slot-grid">{Array.from({length:50},(_,i)=>{const s=slots.find(x=>x.number===i+1);return <form action={slotAction} className="admin-panel-card" key={i}><input type="hidden" name="number" value={i+1}/><p>Слот {i+1} · {s?.nickname||'Свободен'} · {s?.enabled?'Активен':'Отключён'}</p><input name="password" type="password" placeholder="Новый уникальный пароль, 16+ символов" minLength={16}/><button>Выдать / сменить</button><button name="disable" value="1">Отключить</button></form>})}</div></AdminShell>}
+import { requireAdmin } from "@/lib/admin-auth";
+import { prisma } from "@/lib/prisma";
+import { lookup } from "@/lib/backstage";
+import argon2 from "argon2";
+import { AdminShell, AdminPageHeading } from "@/components/admin/AdminShell";
+import { revalidatePath } from "next/cache";
+import Link from "next/link";
+import type { BackstageSlot } from "@prisma/client";
+import "@/app/backstage/backstage.css";
+
+async function slotAction(action: string, f: FormData) {
+  "use server";
+  await requireAdmin();
+  const number = Number(f.get("number"));
+  if (!Number.isInteger(number) || number < 1 || number > 50) return;
+  if (action === "password") {
+    const password = String(f.get("password") || "");
+    if (password.length < 16 || password.length > 200) return;
+    const data = {
+      passwordHash: await argon2.hash(password),
+      lookupHash: lookup(password),
+      enabled: true,
+    };
+    await prisma.backstageSlot.upsert({
+      where: { number },
+      create: { number, ...data },
+      update: { ...data, version: { increment: 1 } },
+    });
+  } else if (action === "disable")
+    await prisma.backstageSlot.updateMany({
+      where: { number },
+      data: { enabled: false, version: { increment: 1 } },
+    });
+  else if (action === "enable")
+    await prisma.backstageSlot.updateMany({
+      where: { number, passwordHash: { not: null } },
+      data: { enabled: true, version: { increment: 1 } },
+    });
+  else if (action === "permissions")
+    await prisma.backstageSlot.updateMany({
+      where: { number },
+      data: { canManageVoting: f.get("canManageVoting") === "on" },
+    });
+  revalidatePath("/admin/backstage");
+  revalidatePath("/backstage");
+}
+async function announce(f: FormData) {
+  "use server";
+  await requireAdmin();
+  const value = String(f.get("text") || "").slice(0, 2000);
+  await prisma.siteSetting.upsert({
+    where: { key: "backstage.announcement" },
+    create: { key: "backstage.announcement", value },
+    update: { value },
+  });
+  revalidatePath("/admin/backstage");
+  revalidatePath("/backstage");
+}
+async function moderate(f: FormData) {
+  "use server";
+  await requireAdmin();
+  await prisma.teamMessage.updateMany({
+    where: { id: String(f.get("id")), deletedAt: null },
+    data: { text: "", deletedAt: new Date() },
+  });
+  revalidatePath("/admin/backstage");
+}
+function SlotCard({ number, slot }: { number: number; slot?: BackstageSlot }) {
+  const used = !!(slot?.lastLoginAt || slot?.nickname);
+  return (
+    <section className="admin-panel-card">
+      <h3>
+        Слот {number} · {slot?.nickname || "Свободен"}
+      </h3>
+      <p>
+        {used ? "Вход выполнен" : "Пароль ещё не введён"} ·{" "}
+        {slot?.enabled ? "Активен" : "Отключён"}
+      </p>
+      {slot?.lastLoginAt && (
+        <small>Последний вход {slot.lastLoginAt.toLocaleString("ru-RU")}</small>
+      )}
+      <form action={slotAction.bind(null, "password")}>
+        <input type="hidden" name="number" value={number} />
+        <label className="admin-field">
+          <span>Новый уникальный пароль</span>
+          <input
+            name="password"
+            type="password"
+            placeholder="16+ символов"
+            minLength={16}
+          />
+        </label>
+        <div className="voting-button-row">
+          <button>Выдать / сменить</button>
+          {slot?.enabled ? (
+            <button
+              formAction={slotAction.bind(null, "disable")}
+              formNoValidate
+            >
+              Отключить
+            </button>
+          ) : (
+            slot?.passwordHash && (
+              <button
+                formAction={slotAction.bind(null, "enable")}
+                formNoValidate
+              >
+                Включить
+              </button>
+            )
+          )}
+        </div>
+      </form>
+      {slot && (
+        <form action={slotAction.bind(null, "permissions")}>
+          <input type="hidden" name="number" value={number} />
+          <label className="admin-field admin-field--check">
+            <input
+              type="checkbox"
+              name="canManageVoting"
+              defaultChecked={slot.canManageVoting}
+            />
+            <span>Управление голосованием</span>
+          </label>
+          <button>Сохранить права</button>
+        </form>
+      )}
+    </section>
+  );
+}
+export default async function AdminBackstage() {
+  const admin = await requireAdmin();
+  const [slots, acts, messages, announcement] = await Promise.all([
+    prisma.backstageSlot.findMany({
+      where: { number: { gt: 0 } },
+      orderBy: { number: "asc" },
+    }),
+    prisma.backstageAct.findMany({ where: { deletedAt: null } }),
+    prisma.teamMessage.findMany({
+      where: { deletedAt: null },
+      orderBy: { createdAt: "desc" },
+      take: 50,
+    }),
+    prisma.siteSetting.findUnique({ where: { key: "backstage.announcement" } }),
+  ]);
+  const cards = Array.from({ length: 50 }, (_, i) => ({
+    number: i + 1,
+    slot: slots.find((s) => s.number === i + 1),
+  }));
+  const entered = cards
+    .filter(({ slot }) => slot?.lastLoginAt || slot?.nickname)
+    .sort(
+      (a, b) =>
+        (b.slot?.lastLoginAt?.getTime() ?? 0) -
+          (a.slot?.lastLoginAt?.getTime() ?? 0) || a.number - b.number,
+    );
+  const notEntered = cards.filter(
+    ({ slot }) => !slot?.lastLoginAt && !slot?.nickname,
+  );
+  return (
+    <AdminShell email={admin.email} active="backstage">
+      <AdminPageHeading
+        title="Backstage"
+        description="Доступы команды, объявления и модерация."
+      />
+      <section className="admin-panel-card">
+        <h2>Общее объявление</h2>
+        <form action={announce}>
+          <label className="admin-field">
+            <textarea
+              name="text"
+              defaultValue={
+                typeof announcement?.value === "string"
+                  ? announcement.value
+                  : ""
+              }
+            />
+          </label>
+          <button className="admin-primary-button">Сохранить объявление</button>
+        </form>
+      </section>
+      <section className="admin-panel-card">
+        <h2>Концертные номера</h2>
+        <p>
+          {acts.filter((a) => !a.archived).length} в работе ·{" "}
+          {acts.filter((a) => a.archived).length} в архиве
+        </p>
+        <Link className="admin-primary-button" href="/backstage?section=acts">
+          Управлять номерами ↗
+        </Link>
+      </section>
+      <section className="admin-panel-card">
+        <h2>Модерация чата</h2>
+        {messages.length ? (
+          messages.map((m) => (
+            <form action={moderate} className="voting-button-row" key={m.id}>
+              <input type="hidden" name="id" value={m.id} />
+              <span>
+                {m.author}: {m.text}
+              </span>
+              <button>Удалить</button>
+            </form>
+          ))
+        ) : (
+          <p>Сообщений пока нет.</p>
+        )}
+      </section>
+      <div className="backstage-stat-grid">
+        <div className="admin-panel-card backstage-stat">
+          <span>Ввели пароль</span>
+          <strong>{entered.length}</strong>
+        </div>
+        <div className="admin-panel-card backstage-stat">
+          <span>Ещё не вошли</span>
+          <strong>{notEntered.length}</strong>
+        </div>
+        <div className="admin-panel-card backstage-stat">
+          <span>Активных доступов</span>
+          <strong>{slots.filter((s) => s.enabled).length}</strong>
+        </div>
+      </div>
+      <h2>Ввели пароль ({entered.length})</h2>
+      <div className="backstage-slot-status">
+        {entered.map((c) => (
+          <SlotCard key={c.number} {...c} />
+        ))}
+      </div>
+      <h2>Ещё не вошли ({notEntered.length})</h2>
+      <div className="backstage-slot-status">
+        {notEntered.map((c) => (
+          <SlotCard key={c.number} {...c} />
+        ))}
+      </div>
+    </AdminShell>
+  );
+}

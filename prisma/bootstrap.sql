@@ -242,6 +242,8 @@ CREATE TABLE "BackstageSlot" (
     "nickname" TEXT,
     "enabled" BOOLEAN NOT NULL DEFAULT false,
     "version" INTEGER NOT NULL DEFAULT 0,
+    "lastLoginAt" TIMESTAMP(3),
+    "canManageVoting" BOOLEAN NOT NULL DEFAULT false,
 
     CONSTRAINT "BackstageSlot_pkey" PRIMARY KEY ("number")
 );
@@ -301,6 +303,10 @@ CREATE TABLE "BackstageAct" (
     "costume" INTEGER NOT NULL DEFAULT 0,
     "character" INTEGER NOT NULL DEFAULT 0,
     "archived" BOOLEAN NOT NULL DEFAULT false,
+    "deletedAt" TIMESTAMP(3),
+    "showPerformanceId" TEXT,
+    "guest" BOOLEAN NOT NULL DEFAULT false,
+    "countryCode" TEXT,
 
     CONSTRAINT "BackstageAct_pkey" PRIMARY KEY ("id")
 );

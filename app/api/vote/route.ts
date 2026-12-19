@@ -21,15 +21,15 @@ export async function POST(request:NextRequest) {
     await prisma.$transaction(async tx=>{
       await tx.$queryRaw`SELECT id FROM "Voting" WHERE id = ${votingId} FOR UPDATE`;
       const existing=await tx.vote.findUnique({where:{votingId_emailHash:{votingId,emailHash:hash}}});
-      if(existing){if(existing.participantId!==participantId)throw new Error("already");return;}
+      if(existing?.confirmedAt){if(existing.participantId!==participantId)throw new Error("already");return;}
       const voting=await tx.voting.findUnique({where:{id:votingId},include:{event:true}});
       if(!voting||voting.state!=="OPEN"||voting.event.status!=="LIVE"||!voting.event.published||voting.event.deletedAt)throw new Error("closed");
-      const participant=await tx.participant.findFirst({where:{id:participantId,eventId:voting.eventId,visible:true,deletedAt:null}});
+      const participant=await tx.participant.findFirst({where:{id:participantId,eventId:voting.eventId}});
       const saved=await tx.siteSetting.findUnique({where:{key:rosterKey(votingId)}});
       const roster=rosterSchema.safeParse(saved?.value);
       const guest=await tx.siteSetting.findUnique({where:{key:guestKey(participantId)}});
-      if(!participant||guest?.value===true||isKnownGuest(participant.name,voting.event.slug)||(roster.success&&!roster.data.some(p=>p.id===participantId)))throw new Error("invalid");
-      await tx.vote.create({data:{votingId,participantId,emailHash:hash,tokenHash:hash,confirmedAt:new Date()}});
+      if(!participant||(roster.success?!roster.data.some(p=>p.id===participantId):(!participant.visible||!!participant.deletedAt||guest?.value===true||isKnownGuest(participant.name,voting.event.slug))))throw new Error("invalid");
+      await tx.vote.upsert({where:{votingId_emailHash:{votingId,emailHash:hash}},create:{votingId,participantId,emailHash:hash,tokenHash:hash,confirmedAt:new Date()},update:{participantId,tokenHash:hash,confirmedAt:new Date()}});
     });
     return reply({ok:true});
   }catch(error){return reply({error:error instanceof Error&&error.message==="already"?"Ваш голос уже принят.":"Голосование закрыто или выбор недоступен"},409);}
@@ -40,7 +40,7 @@ export async function GET(request:NextRequest){
   let voted=false;
   if(token&&tokenPattern.test(token)&&votingId&&votingId.length<=100&&process.env.DATABASE_URL){
     const hash=createHash("sha256").update(token).digest("hex");
-    voted=!!await prisma.vote.findUnique({where:{votingId_emailHash:{votingId,emailHash:hash}},select:{id:true}}).catch(()=>null);
+    voted=!!await prisma.vote.findUnique({where:{votingId_emailHash:{votingId,emailHash:hash}},select:{confirmedAt:true}}).then(v=>v?.confirmedAt).catch(()=>null);
   }
   const response=reply({ok:true,voted});
   if(!token||!tokenPattern.test(token))response.cookies.set("fv-voter",randomBytes(32).toString("hex"),{httpOnly:true,sameSite:"lax",secure:process.env.NODE_ENV==="production",path:"/",maxAge:31536000});

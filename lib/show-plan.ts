@@ -20,6 +20,14 @@ const performanceSchema = z.object({
   roles: z.array(z.object({ artistId: id, role: name })).max(50),
 });
 const cueCommandsSchema = z.object({ light: z.string().max(500), audio: z.string().max(500), screen: z.string().max(500), trigger: z.enum(["auto","manual"]), color: z.string().regex(/^#[0-9a-f]{6}$/i) });
+const sceneColor = z.string().regex(/^#[0-9a-f]{6}$/i);
+export const stageSceneSchema = z.object({
+  id, name, floor: sceneColor, screenColor: sceneColor, screenText: z.string().max(120),
+  lights: z.array(sceneColor).length(6), notes: z.string().max(2000),
+  objects: z.array(z.object({id, label: name, x:z.number().min(0).max(100), y:z.number().min(0).max(100), color:sceneColor, kind:z.enum(["artist","prop"])})).max(35),
+  target: z.string().max(150).nullable(),
+});
+export type StageScene = z.infer<typeof stageSceneSchema>;
 export const showPlanSchema = z.object({
   revision: z.number().int().nonnegative(),
   settings: settingsSchema,
@@ -27,6 +35,7 @@ export const showPlanSchema = z.object({
   performances: z.array(performanceSchema).length(9),
   overrides: z.record(id, seconds.min(30).max(240)),
   commands: z.record(id, cueCommandsSchema),
+  scenes: z.array(stageSceneSchema).max(100).default([]),
 }).superRefine((plan, ctx) => {
   const fail = (message: string) => ctx.addIssue({ code: "custom", message });
   const artistIds = new Set(plan.artists.map(artist => artist.id));
@@ -40,6 +49,7 @@ export const showPlanSchema = z.object({
     if (new Set(p.roles.map(r => r.artistId)).size !== p.roles.length || p.roles.some(r => !artistIds.has(r.artistId))) fail("Проверьте состав номера " + p.title);
     if (!p.castComplete && !p.unknownRoles.trim()) fail("Укажите неизвестные роли: " + p.title);
   }
+  if (new Set(plan.scenes.map(s => s.id)).size !== plan.scenes.length || new Set(plan.scenes.flatMap(s=>s.target?[s.target]:[])).size !== plan.scenes.filter(s=>s.target).length) fail("Проверьте привязки сцен.");
   if (plan.settings.targetEnd <= plan.settings.start) fail("Конец слота должен быть позже начала.");
 });
 export type ShowPlan = z.infer<typeof showPlanSchema>;
@@ -65,7 +75,7 @@ export function initialShowPlan(): ShowPlan {
       {id:"belarus",country:"Беларусь",flag:"🇧🇾",title:"Завируха",guest:false,duration:180,castComplete:false,unknownRoles:"Состав TBD",roles:[]},
       {id:"russia",country:"Россия",flag:"🇷🇺",title:"Лететь",guest:false,duration:180,castComplete:false,unknownRoles:"Вожатский отряд — состав TBD",roles:[]},
     ],
-    overrides: {}, commands: {},
+    overrides: {}, commands: {}, scenes: [],
   };
 }
 const performanceLights: Record<string, [string,string]> = {

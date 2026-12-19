@@ -35,7 +35,7 @@ export default function Header() {
     onScroll(); window.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("keydown", onKey);
     return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("keydown", onKey); };
   }, []);
-  if (pathname.startsWith("/admin") || pathname.startsWith("/backstage")) return null;
+  if (pathname.startsWith("/admin") || pathname.startsWith("/backstage")||pathname==="/maintenance") return null;
   return <>
     {menu && <button className="fv-menu-backdrop" type="button" aria-label={t("Закрыть меню","Close menu")} onClick={() => setMenu(null)} />}
     <header className={`fv-header ${china ? "fv-header--china" : archive ? "fv-header--archive" : "fv-header--base"} ${scrolled ? "fv-header--compact" : ""} ${menu ? "fv-header--open" : ""}`}>

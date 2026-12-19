@@ -376,12 +376,11 @@ export async function saveHomeDraftAction(form:FormData,expectedRevision:number)
 export async function saveMaintenanceAction(form:FormData){
  const admin=await requireAdmin();
  const enabled=checked(form,"maintenanceEnabled"),message=text(form,"maintenanceMessage",500);
- if(enabled&&!message)redirect("/admin/settings?maintenance=error");
- const value=enabled?message:"";
- await prisma.$transaction(async tx=>{
+ const value=enabled?(message||"Мы обновляем сайт. Пожалуйста, зайдите немного позже."):"";
+ try{await prisma.$transaction(async tx=>{
    if(enabled&&await tx.voting.findFirst({where:{state:"OPEN",event:{status:"LIVE"}}})&&form.get("confirmMaintenance")!=="on")throw Error("Подтвердите остановку публичного доступа во время голосования.");
    await tx.siteSetting.upsert({where:{key:"site.maintenance"},create:{key:"site.maintenance",value},update:{value}});
    await tx.adminAuditLog.create({data:{actorEmail:admin.email,action:"maintenance",entity:"site",details:{enabled}}});
- });
+ });}catch{redirect("/admin/settings?maintenance=confirm");}
  revalidatePath("/","layout");redirect("/admin/settings?maintenance=ok");
 }

@@ -17,7 +17,7 @@ export default async function VotePage(){
   if(voting?.state==="RESULTS"&&remaining!==null&&remaining<=0){
     const snapshot=await prisma.siteSetting.findUnique({where:{key:resultKey(voting.id)}});
     const parsed=resultSchema.safeParse(snapshot?.value);
-    if(parsed.success)result=parsed.data;
+    if(parsed.success)result={...parsed.data,rows:parsed.data.rows.map(p=>({...p,photoUrl:voting.event.participants.find(current=>current.id===p.id)?.photoUrl??p.photoUrl}))};
     else {
       const counts=await prisma.vote.groupBy({by:["participantId"],where:{votingId:voting.id,confirmedAt:{not:null}},_count:{_all:true}});
       result=makeResult(voting.event.participants,Object.fromEntries(counts.map(c=>[c.participantId,c._count._all])));

@@ -26,7 +26,7 @@ export async function DELETE(request:NextRequest,{params}:{params:Promise<{id:st
       const item=await tx.backstageMaterial.findUnique({where:{id}});
       if(!item)throw Error();
       await tx.$queryRaw`SELECT id FROM "BackstageAct" WHERE id=${item.actId} FOR UPDATE`;
-      if(!await tx.backstageAct.findFirst({where:{id:item.actId,archived:false}}))throw Error();
+      if(!await tx.backstageAct.findFirst({where:{id:item.actId,archived:false,deletedAt:null}}))throw Error();
       return tx.backstageMaterial.delete({where:{id}});
     });
     if(isCloudStorageKey(material.storageKey))await deleteCloudFile("material",material.storageKey).catch(()=>{});

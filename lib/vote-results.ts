@@ -2,6 +2,8 @@ import { z } from "zod";
 
 export const guestKey = (participantId:string) => "private:guest:"+participantId;
 export const resultKey = (votingId:string) => "private:vote-results:"+votingId;
+export const adjustmentKey = (votingId:string) => "private:vote-adjustments:"+votingId;
+export const adjustmentSchema = z.record(z.number().int());
 export const rosterKey = (votingId:string) => "private:vote-roster:"+votingId;
 export const votePersonSchema = z.object({ id:z.string(),name:z.string(),song:z.string(),countryCode:z.string(),photoUrl:z.string().nullable() });
 export const rosterSchema = z.array(votePersonSchema);

@@ -1,4 +1,5 @@
 "use client";
+import CopySiteLink from "./CopySiteLink";
 import { SiteImage, SiteText, SiteValue } from "@/components/VisualContent";
 
 
@@ -18,7 +19,7 @@ export default function Footer() {
   const locale=useLocale();
   const translations:Record<string,string>={"О проекте":"About","История концертов":"Contest history","Путешествие Flyvision":"Flyvision Journey","Контакты":"Contact","Выпуски":"Contests","Все выпуски":"All contests","Разделы":"Explore","Новости":"News","Участники":"Participants","Медиа":"Media","Календарь":"Calendar","Площадка":"Venue","Видео и голосование":"Video and voting","Информация":"Information","Конфиденциальность":"Privacy","Условия использования":"Terms","О конкурсе":"About the contest","Информация о выпуске":"Contest information","Выпуск 2027":"2027 contest","Новости выпуска":"Contest news","Сувенирный билет":"Souvenir ticket","Администратор":"Administrator"};
   const t=(text:string)=>locale==="en"?translations[text]??text:text;
-  if (pathname.startsWith("/admin") || pathname.startsWith("/backstage")) return null;
+  if (pathname.startsWith("/admin") || pathname.startsWith("/backstage")||pathname==="/maintenance") return null;
   const china = pathname.startsWith("/china-2027") || ["/venue", "/tickets", "/news/beijing"].includes(pathname);
   const archive=pathname.startsWith("/flyvision-2026")||pathname.startsWith("/editions/flyvision-2026");
   const currentGroups = china ? [
@@ -43,6 +44,6 @@ export default function Footer() {
         <span><SiteText contentId="visual:text:components_Footer:2sc82w" fallback={"© Flyvision Song Contest"}/></span>
         <div className="fv-footer-controls"><Link href="/backstage"><SiteText contentId="visual:text:components_Footer:18avdzq" fallback={"Backstage"}/></Link><Link href="/admin/login"><SiteText contentId="visual:text:components_Footer:h95c5z" fallback={t("Администратор")}/></Link><LanguageSwitch /></div>
       </div>
-    </footer>
+    <CopySiteLink/></footer>
   );
 }

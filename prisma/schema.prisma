@@ -217,6 +217,8 @@ model BackstageSlot {
   nickname String?
   enabled Boolean @default(false)
   version Int @default(0)
+  lastLoginAt DateTime?
+  canManageVoting Boolean @default(false)
   messages TeamMessage[]
   reactions TeamReaction[]
   receipts TeamReceipt[]
@@ -275,6 +277,10 @@ model BackstageAct {
   costume Int @default(0)
   character Int @default(0)
   archived Boolean @default(false)
+  deletedAt DateTime?
+  showPerformanceId String?
+  guest Boolean @default(false)
+  countryCode String?
   materials BackstageMaterial[]
 }
 model BackstageMaterial {

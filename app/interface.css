@@ -546,3 +546,5 @@ body:has(.fv-header) .team-page{padding-top:clamp(145px,15vh,185px);padding-bott
   .admin-shell .admin-sidebar-bottom :is(.admin-view-site,.admin-logout) { min-height: 38px; white-space: normal; }
   .admin-shell .admin-topbar { flex-wrap: wrap; padding-block: 12px; gap: 5px 16px; }
 }
+.fv-copy-site-link{display:block;margin:10px auto 0;background:none;color:inherit;font:inherit;font-size:13px;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px;opacity:.8}.fv-copy-site-link:hover,.fv-copy-site-link:focus-visible{opacity:1}
+.admin-material-item form{display:grid;gap:8px;width:100%;margin-top:8px}.admin-material-item .admin-image-field{width:100%;min-width:0}.admin-material-item .admin-image-preview{max-height:140px}.admin-material-item .admin-primary-button{width:100%;justify-content:center}.admin-material-item{min-width:0;overflow-wrap:anywhere}.admin-material-item .admin-image-field input:not([type=file]){min-width:0;width:100%}

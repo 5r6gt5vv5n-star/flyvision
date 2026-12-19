@@ -58,5 +58,5 @@ export function visualPage(pathname:string, pages:string[]) {
 
 export const fieldColorId=(id:string)=>`visual:color:field:${id}`;
 
-export type VisualRecord = {model:"event"|"news"|"participant";id:string;property:string;localized?:boolean;required?:boolean};
+export type VisualRecord = {model:"event"|"news"|"participant"|"video"|"winner"|"photo";id:string;property:string;localized?:boolean;required?:boolean};
 export const recordVisualId=(model:VisualRecord["model"],id:string,property:string)=>`visual:record:${model}:${id}:${property}`;

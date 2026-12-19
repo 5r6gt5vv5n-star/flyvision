@@ -8,7 +8,7 @@ import "./show.css";
 export const dynamic = "force-dynamic";
 export default async function ShowPage() {
   const admin = await requireAdmin();
-  const saved = await prisma.siteSetting.findUnique({where:{key:SHOW_PLAN_KEY}});
+  const [saved,acts] = await Promise.all([prisma.siteSetting.findUnique({where:{key:SHOW_PLAN_KEY}}),prisma.backstageAct.findMany({where:{deletedAt:null},select:{id:true,title:true,showPerformanceId:true}})]);
   const plan = saved ? showPlanSchema.parse(saved.value) : initialShowPlan();
-  return <AdminShell email={admin.email} active="show"><ShowWorkspace initialPlan={plan}/></AdminShell>;
+  return <AdminShell email={admin.email} active="show"><ShowWorkspace initialPlan={plan} backstageActs={acts}/></AdminShell>;
 }

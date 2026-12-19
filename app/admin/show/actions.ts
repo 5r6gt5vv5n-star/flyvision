@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { Prisma } from "@prisma/client";
 import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
@@ -24,6 +25,7 @@ export async function saveShowPlan(input: unknown) {
       }
       await tx.adminAuditLog.create({data:{actorEmail:admin.email,action:"UPDATE",entity:"ShowPlan",entityId:"china-2027",details:{revision:next.revision}}});
     },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});
+    revalidatePath("/backstage");
     return {ok:true as const, revision:next.revision};
   } catch (error) {
     if (error instanceof Error && (error.message==="CONFLICT" || ("code" in error && (error.code==="P2034" || error.code==="P2002")))) return {ok:false as const,error:"План изменён в другой сессии. Обновите страницу перед повторным сохранением."};

@@ -1,0 +1,340 @@
+.backstage-content {
+  max-width: 1450px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+.backstage-shell .admin-topbar {
+  position: relative;
+}
+.backstage-shell .backstage-profile {
+  position: relative;
+}
+.backstage-shell .backstage-profile > form {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  top: calc(100% + 15px);
+  padding: 16px;
+  min-width: 220px;
+  background: var(--admin-card, #222);
+  border: 1px solid #9995;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px #0003;
+}
+.backstage-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.backstage-stat-grid .admin-panel-card {
+  margin: 0;
+}
+.backstage-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.backstage-stat > span,
+.backstage-info-grid span {
+  opacity: 0.68;
+  font-size: 13px;
+}
+.backstage-stat > strong {
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.2;
+}
+.backstage-shell progress,
+.voting-controls progress {
+  height: 7px;
+  accent-color: #9271e3;
+  width: 100%;
+  border-radius: 8px;
+}
+.backstage-home-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 16px;
+}
+.backstage-announcement {
+  white-space: pre-wrap;
+}
+.backstage-overview-act {
+  display: grid;
+  grid-template-columns: minmax(90px, 1fr) 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #9993;
+}
+.backstage-home-grid .admin-secondary-button {
+  display: inline-flex;
+  margin-top: 16px;
+}
+.backstage-table-scroll {
+  overflow: auto;
+  max-width: 100%;
+  margin: 12px 0;
+}
+.backstage-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+.backstage-data-table th,
+.backstage-data-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #9993;
+  vertical-align: middle;
+}
+.backstage-data-table th {
+  font-size: 12px;
+  opacity: 0.72;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.backstage-data-table td small {
+  display: block;
+  font-size: 12px;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+.backstage-data-table td progress {
+  min-width: 70px;
+  margin-top: 5px;
+}
+.backstage-timeline {
+  display: flex;
+  gap: 2px;
+  height: 30px;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.backstage-timeline span {
+  flex-basis: 0;
+  min-width: 3px;
+}
+.backstage-artist-table {
+  min-width: 600px;
+}
+.backstage-gantt {
+  position: relative;
+  height: 18px;
+  background: #8882;
+  border-radius: 4px;
+  min-width: 220px;
+}
+.backstage-gantt span {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  border-radius: 3px;
+}
+.backstage-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 10px 0;
+}
+.backstage-info-grid > div {
+  padding: 10px 0;
+}
+.backstage-info-grid strong {
+  display: block;
+  margin-top: 6px;
+}
+.backstage-info-grid p {
+  white-space: pre-wrap;
+}
+.backstage-add summary,
+.backstage-edit-panel summary,
+.voting-adjustment summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.backstage-add form,
+.backstage-edit-panel form,
+.voting-adjustment form {
+  margin-top: 16px;
+}
+.backstage-work-act {
+  margin-bottom: 12px;
+}
+.backstage-act-score {
+  display: flex;
+  flex-direction: column;
+  min-width: 82px;
+  gap: 4px;
+  text-align: right;
+}
+.backstage-slider-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.backstage-slider {
+  padding: 12px;
+  border: 1px solid #9994;
+  border-radius: 10px;
+  display: grid;
+  gap: 8px;
+}
+.backstage-slider label {
+  display: grid;
+  gap: 10px;
+}
+.backstage-slider label span {
+  display: flex;
+  justify-content: space-between;
+}
+.backstage-slider input[type="range"] {
+  width: 100%;
+  min-height: 20px;
+  accent-color: #9271e3;
+  padding: 0;
+  cursor: pointer;
+}
+.backstage-slider button {
+  justify-self: end;
+}
+.backstage-edit-panel {
+  margin: 16px 0;
+  padding-top: 12px;
+  border-top: 1px solid #9994;
+}
+.backstage-shell .backstage-materials {
+  margin-top: 16px;
+  border-top: 1px solid #9994;
+  padding-top: 12px;
+}
+.stage-scene-preview {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  margin: 12px auto;
+}
+.voting-button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+  margin: 12px 0;
+}
+.voting-button-row .admin-field {
+  max-width: 180px;
+}
+.voting-event {
+  margin-top: 16px;
+}
+.voting-adjustment {
+  margin: 14px 0;
+  padding-top: 12px;
+  border-top: 1px solid #9994;
+}
+.backstage-content .backstage-chat {
+  max-width: none;
+  min-height: 400px;
+}
+.backstage-content .admin-primary-button,
+.backstage-content .admin-secondary-button {
+  width: fit-content;
+}
+.backstage-slot-status {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+@media (max-width: 720px) {
+  .backstage-home-grid {
+    grid-template-columns: 1fr;
+  }
+  .backstage-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .backstage-artist-table {
+    min-width: 560px;
+  }
+  .backstage-shell .admin-sidebar {
+    position: relative;
+  }
+  .backstage-shell .admin-content {
+    padding: 16px;
+  }
+  .backstage-shell .admin-topbar > span:first-child {
+    display: none;
+  }
+  .backstage-shell .admin-topbar {
+    justify-content: flex-end;
+  }
+  .backstage-shell .admin-nav {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .backstage-shell .admin-nav a {
+    white-space: nowrap;
+  }
+  .backstage-shell .admin-sidebar-bottom {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .backstage-slider-grid {
+    grid-template-columns: 1fr;
+  }
+  .backstage-data-table th,
+  .backstage-data-table td {
+    padding: 8px;
+  }
+}
+.backstage-shell .backstage-chat {
+  background: #242424;
+  border: 1px solid #3c3c3c;
+  border-radius: 14px;
+  color: #eee;
+}
+.backstage-shell .backstage-message {
+  background: #333;
+  border-color: #444;
+  color: #eee;
+}
+.backstage-shell .backstage-chat textarea,
+.backstage-shell .backstage-chat input {
+  background: #191919;
+  border: 1px solid #505050;
+  border-radius: 8px;
+  color: #eee;
+  padding: 10px;
+}
+.backstage-shell .backstage-chat button {
+  background: #393939;
+  color: #eee;
+  border: 1px solid #555;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+.backstage-shell progress,
+.voting-controls progress,
+.backstage-slider input[type="range"] {
+  accent-color: #a1a1aa;
+}
+.backstage-content .backstage-profile {
+  width: auto;
+}
+.backstage-slot-status .admin-panel-card {
+  margin: 0;
+}
+.backstage-slot-status {
+  margin: 12px 0 30px;
+}
+
+.voting-qr {
+  display: block;
+  width: min(240px, 100%);
+  height: auto;
+  padding: 6px;
+  border-radius: 10px;
+  background: #fff;
+  margin-top: 12px;
+}

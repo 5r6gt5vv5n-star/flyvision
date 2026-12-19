@@ -14,7 +14,7 @@ type Access=NonNullable<Awaited<ReturnType<typeof materialAccess>>>;
 async function saveMaterial(access:Access,fields:{actId:string;name:string;mediaType:string;bytes:number;storageKey:string}){
   await prisma.$transaction(async tx=>{
     await tx.$queryRaw`SELECT id FROM "BackstageAct" WHERE id=${fields.actId} FOR UPDATE`;
-    if(!await tx.backstageAct.findFirst({where:{id:fields.actId,archived:false}}))throw Error('archived');
+    if(!await tx.backstageAct.findFirst({where:{id:fields.actId,archived:false,deletedAt:null}}))throw Error('archived');
     if(access.member){const member=await tx.backstageSlot.findUnique({where:{number:access.member.number}});if(!member?.enabled||member.version!==access.member.version)throw Error('access');}
     await tx.backstageMaterial.upsert({where:{storageKey:fields.storageKey},create:fields,update:{}});
   });
@@ -29,7 +29,7 @@ export async function POST(request:NextRequest){
     if(body?.mode==='prepare'){
       const input=uploadInput(body);
       if(!input.success||!input.data.actId||!types.has(input.data.mimeType)||input.data.bytes>MAX)return response({error:'Выберите поддерживаемый файл до 40 МБ'},400);
-      if(!await prisma.backstageAct.findFirst({where:{id:input.data.actId,archived:false},select:{id:true}}))return response({error:'Номер не найден или в архиве'},409);
+      if(!await prisma.backstageAct.findFirst({where:{id:input.data.actId,archived:false,deletedAt:null},select:{id:true}}))return response({error:'Номер не найден или в архиве'},409);
       if(!objectStorageReady())return response({local:true});
       try{return response(await beginObjectUpload({...input.data,name:cleanName(input.data.name),kind:'material',owner}));}catch{return response({error:'Не удалось подготовить загрузку'},500);}
     }
