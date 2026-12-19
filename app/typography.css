@@ -84,3 +84,46 @@ body .team-chat .team-message-actions details button[aria-pressed=true] { box-sh
   body:has(.fv-header) .fv-section-head { flex-wrap:wrap; gap:12px; }
   body:has(.fv-header) .groups-page .groups-hero-title { font-size:min(var(--type-page),7.3vw); }
 }
+
+/* Administration */
+.panel-shell .panel-mobile {display:none}
+.panel-shell .admin-nav {display:block;scrollbar-width:thin}
+.panel-shell .admin-nav a {min-height:39px;padding:8px 10px;white-space:normal;gap:9px}
+.panel-shell .admin-nav a svg {flex:none}
+.panel-shell .admin-nav a.active {box-shadow:inset 3px 0 #b8a4ff}
+.panel-group strong {display:block;margin:20px 10px 6px;color:#bbaedb;font-size:12px;letter-spacing:.09em;text-transform:uppercase}
+.panel-start,.panel-shortcuts,.panel-tasks strong,.panel-state {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.panel-start,.panel-tasks strong {justify-content:space-between}
+.panel-start h1,.panel-tasks h2 {margin:0}
+.panel-start a,.panel-shortcuts a,.panel-tasks a {text-decoration:none;color:#f7f6fc}
+.panel-state {font-size:14px;padding:10px 14px;border:1px solid #444;border-radius:20px}
+.panel-state:before {content:"";width:8px;height:8px;border-radius:50%;background:#79daa9}
+.panel-state[data-closed=true]:before {background:#ffc069}
+.panel-shortcuts {margin:22px 0 32px}
+.panel-shortcuts a {padding:13px 16px;border-radius:12px;background:#353239;font-size:14px;font-weight:600}
+.panel-shortcuts a:first-child {background:#ddceff;color:#241934}
+.panel-tasks {margin-bottom:28px}
+.panel-tasks>div {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:10px;margin-top:12px}
+.panel-tasks a {background:#242426;border:1px solid #39393e;border-radius:15px;padding:18px}
+.panel-tasks strong {font-size:16px;line-height:1.35;font-weight:600}
+.panel-tasks small {color:#dccefe;background:#3c354a;padding:3px 8px;border-radius:10px;font-size:13px}
+.panel-tasks span {display:block;margin-top:7px;line-height:1.5;color:#bbb9c3;font-size:14px}
+.panel-shell :is(.panel-shortcuts,.panel-tasks,.panel-start) a:is(:hover,:focus-visible){outline:2px solid #bba3eb;outline-offset:1px}
+#maintenance {scroll-margin-top:160px}
+@media(max-width:850px){
+  .panel-shell .admin-sidebar>.admin-nav,.panel-shell .admin-topbar {display:none}
+  .panel-shell .panel-mobile {display:block;min-width:0;width:100%}
+  .panel-shell .panel-mobile:not([open]) ~ .admin-sidebar-bottom {display:none}
+  .panel-shell .admin-sidebar {display:block;height:auto;max-height:85svh;overflow:auto}
+  .panel-shell .admin-brand {display:none}
+  .panel-shell .admin-sidebar-bottom {position:static}
+  .panel-mobile summary {cursor:pointer;background:#333039;border-radius:10px;padding:13px;font-size:15px}
+  .panel-shell .panel-mobile .admin-nav {display:block;overflow:visible}
+  .panel-shell .panel-mobile .admin-nav a {min-height:44px}
+  .panel-shell .admin-sidebar-bottom {display:flex;justify-content:space-between;gap:4px}
+  .panel-shell .admin-sidebar-bottom :is(.admin-view-site,.admin-logout){font-size:12px;padding:4px;gap:4px}
+  .panel-shortcuts {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .panel-shortcuts a {font-size:13px;padding:12px 10px;display:flex;align-items:center;line-height:1.35}
+}
+
+.panel-shell .panel-start h1,.panel-shell .panel-tasks h2 {font-family:var(--font);font-weight:600;letter-spacing:-.02em}

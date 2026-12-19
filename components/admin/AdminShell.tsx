@@ -3,23 +3,30 @@ import ImageField from "./ImageField";
 import Link from "next/link";
 import { logoutAction } from "@/app/admin/actions";
 
-const navigation = [
-  ["/admin", "Обзор", "overview"],
-  ["/admin/show", "Управление концертом", "show"],
-  ["/admin/site", "Весь сайт", "site"],
-  ["/admin/pages", "Видимость страниц", "pages"],
-  ["/admin/content", "Главная и версии", "content"],
-  ["/admin/events", "Выпуски", "events"],
-  ["/admin/participants", "Участники", "people"],
-  ["/admin/news", "Новости", "news"],
-  ["/admin/media", "Медиа", "media"],
-  ["/admin/materials", "Недостающие материалы", "materials"],
-  ["/admin/live", "Дизайн голосования", "live"],
-  ["/admin/backstage", "Backstage", "backstage"],
-  ["/admin/activity", "История изменений", "activity"],
-  ["/admin/trash", "Корзина", "trash"],
-  ["/admin/settings", "Безопасность", "settings"],
+export const adminGroups = [
+  { title: "Сайт", items: [
+    ["site", "Редактор сайта", "Тексты, фотографии и цвета страниц"],
+    ["content", "Главная страница", "Черновики, версии и публикация"],
+    ["pages", "Видимость страниц", "Показать страницу или поставить заглушку"],
+    ["news", "Новости", "Создать или изменить публикацию"],
+    ["media", "Медиатека", "Видео и материалы выпусков"],
+    ["materials", "Недостающие фото", "Найти и заполнить пустые карточки"],
+  ]},
+  { title: "Концерт", items: [
+    ["events", "Выпуски", "Города, даты и информация о концертах"],
+    ["people", "Участники и гости", "Состав, фотографии и описания"],
+    ["show", "Постановка", "Номера, сцены и расписание"],
+    ["backstage", "Команда и комнаты", "Доступы Backstage, роли и назначения"],
+    ["live", "Дизайн голосования", "Оформление и надписи на странице"],
+  ]},
+  { title: "Управление", items: [
+    ["settings", "Настройки и техработы", "Закрыть или открыть сайт, сменить пароль, создать копию"],
+    ["inbox", "Обращения", "Сообщения посетителей"],
+    ["activity", "История изменений", "Кто и что изменил"],
+    ["trash", "Корзина", "Восстановить удалённые записи"],
+  ]},
 ] as const;
+export const adminHref = (key:string) => key==="overview" ? "/admin" : "/admin/"+(key==="people"?"participants":key);
 
 const paths: Record<string, string> = {
   overview: "M3 3h7v7H3z M14 3h7v7h-7z M14 14h7v7h-7z M3 14h7v7H3z",
@@ -49,21 +56,31 @@ export function AdminShell({
   email: string;
   children: React.ReactNode;
 }) {
+  const current = adminGroups.flatMap(g=>[...g.items]).find(item=>item[0]===active);
+  const itemLink = (icon:string,label:string) => (
+    <Link key={icon} href={adminHref(icon)} aria-current={active===icon?"page":undefined} className={active===icon?"active":""}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={paths[icon]} /></svg>{label}
+    </Link>
+  );
+  const menu = <nav className="admin-nav" aria-label="Разделы панели">
+    {itemLink("overview","Обзор")}
+    {adminGroups.map(group=><div className="panel-group" key={group.title}>
+      <strong>{group.title}</strong>
+      {group.items.map(([icon,label])=>itemLink(icon,label))}
+    </div>)}
+  </nav>;
   return (
-    <div className="admin-shell">
+    <div className="admin-shell panel-shell">
       <aside className="admin-sidebar">
         <Link href="/admin" className="admin-brand">
           <img className="admin-brand-logo" src="/images/flyvision-header-logo.png" alt="Flyvision" />
-          <span><small>Control Center</small></span>
+          <span><small>Админка</small></span>
         </Link>
-        <nav className="admin-nav" aria-label="Разделы панели">
-          {navigation.map(([href, label, icon]) => (
-            <Link key={href} href={href} className={active === icon ? "active" : ""}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={paths[icon]} /></svg>
-              {label}
-            </Link>
-          ))}
-        </nav>
+        {menu}
+        <details className="panel-mobile" key={active}>
+          <summary>Меню · {current?.[1]??"Обзор"}</summary>
+          {menu}
+        </details>
         <div className="admin-sidebar-bottom">
           <Link href="/backstage" className="admin-view-site"><LinkArrow/> <span>Войти в Backstage</span></Link>
           <Link href="/" className="admin-view-site"><LinkArrow/> <span>Открыть сайт</span></Link>
@@ -74,7 +91,7 @@ export function AdminShell({
       </aside>
       <div className="admin-main">
         <header className="admin-topbar">
-          <span>Администрирование сайта</span>
+          <span>{current?.[1]??"Обзор"}</span>
           <span className="admin-account"><i />{email}</span>
         </header>
         <div className="admin-content">{children}</div>

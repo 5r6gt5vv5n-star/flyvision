@@ -28,7 +28,7 @@ export default async function MapPage() {
 
   return <>
     <main className="concert-orbit"><ConcertGlobe stops={stops} title={publicText("География первого концерта",uiLocale)} intro={publicText("16 июня 2026 года в Ульяновске девять отрядов представили музыкальные номера. Выберите точку, чтобы познакомиться с её историей.",uiLocale)} />
-    <p className="orbit-credit"><SiteText contentId="visual:text:app_flyvision-2026_map_page:rh268z" fallback={"Авторы проекта — Екатерина Тарасова и Михаил Бабаев. Образы гостей из Греции, Грузии и США исполнили участники Flyvision."}/></p></main>
+    <p className="orbit-credit"><SiteText contentId="visual:text:app_flyvision-2026_map_page:rh268z" fallback={"Автор проекта — Екатерина Тарасова. Генеральный продюсер — Михаил Бабаев. Образы гостей из Греции, Грузии и США исполнили участники Flyvision."}/></p></main>
       <section className="after-map">
         <div className="hosts-section">
           <div className="hosts-text">

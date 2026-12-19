@@ -1,47 +1,46 @@
-import LinkArrow from "@/components/LinkArrow";
 import Link from "next/link";
+import LinkArrow from "@/components/LinkArrow";
 import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
-import { AdminPageHeading, AdminShell } from "@/components/admin/AdminShell";
+import { AdminShell, adminGroups, adminHref } from "@/components/admin/AdminShell";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboard() {
   const admin = await requireAdmin();
-  const [events, participants, news, unread, videos] = await Promise.all([
-    prisma.event.count(),
-    prisma.participant.count(),
-    prisma.news.count(),
-    prisma.backstageSlot.count({ where: { enabled: true, number: { gte: 1, lte: 50 } } }),
+  const [maintenance,events,people,news,slots,videos] = await Promise.all([
+    prisma.siteSetting.findUnique({where:{key:"site.maintenance"}}),
+    prisma.event.count({where:{deletedAt:null}}),
+    prisma.participant.count({where:{deletedAt:null}}),
+    prisma.news.count({where:{deletedAt:null}}),
+    prisma.backstageSlot.count({where:{enabled:true,number:{gte:1,lte:50}}}),
     prisma.video.count(),
   ]);
-  const stats = [
-    ["Выпуски", events, "/admin/events", "02"],
-    ["Участники", participants, "/admin/participants", "03"],
-    ["Новости", news, "/admin/news", "04"],
-    ["Рабочие доступы", unread, "/admin/backstage", "05"],
-  ];
+  const closed = typeof maintenance?.value==="string" && !!maintenance.value;
+  const counts:Record<string,number>={events,people,news,backstage:slots,media:videos};
   return (
     <AdminShell active="overview" email={admin.email}>
-      <AdminPageHeading eyebrow="РАБОЧЕЕ ПРОСТРАНСТВО" title="Добро пожаловать" description="Редактируйте сайт, следите за материалами и подготовкой." />
-      <div className="admin-stats-grid">
-        {stats.map(([label, count, href, number]) => (
-          <Link href={String(href)} className="admin-stat-card" key={String(number)}>
-            <span className="admin-stat-number">{String(number)}</span>
-            <strong>{String(count)}</strong><span>{String(label)}</span><i aria-hidden="true"><LinkArrow/></i>
-          </Link>
-        ))}
+      <div className="panel-start">
+        <h1>Панель управления</h1>
+        <Link href="/admin/settings#maintenance" className="panel-state" data-closed={closed}>
+          {closed?"Сайт закрыт на техработы":"Сайт открыт"} <LinkArrow/>
+        </Link>
       </div>
-      <section className="admin-panel-card admin-welcome-card">
-        <div><p className="admin-eyebrow">БЫСТРЫЙ ДОСТУП</p><h2>Что будем обновлять?</h2><p>Правки текста и фотографий появятся на сайте сразу после сохранения.</p></div>
-        <div className="admin-quick-links">
-          <Link href="/admin/content">Настроить главную <span>→</span></Link>
-          <Link href="/admin/news">Добавить новость <span>→</span></Link>
-          <Link href="/admin/media">Обновить медиа <span>→</span></Link>
-          <Link href="/admin/backstage">Backstage <span>→</span></Link><Link href="/admin/live">Дизайн голосования <span>→</span></Link>
-        </div>
-      </section>
-      <p className="admin-dashboard-footnote">В медиатеке сейчас {videos} {videos === 1 ? "видео" : "видео"}. Разделы доступны только после входа администратора.</p>
+      <nav className="panel-shortcuts" aria-label="Быстрые действия">
+        <Link href="/admin/site">Изменить сайт</Link>
+        <Link href="/admin/materials">Добавить фото</Link>
+        <Link href="/admin/backstage">Назначить роли</Link>
+        <Link href="/backstage?section=voting">Управлять голосованием <LinkArrow/></Link>
+      </nav>
+      {adminGroups.map(group=><section className="panel-tasks" key={group.title}>
+        <h2>{group.title}</h2>
+        <div>{group.items.map(([key,label,description])=>
+          <Link href={adminHref(key)} key={key}>
+            <strong>{label}{counts[key]!=null && <small>{counts[key]}</small>}</strong>
+            <span>{description}</span>
+          </Link>
+        )}</div>
+      </section>)}
     </AdminShell>
   );
 }
