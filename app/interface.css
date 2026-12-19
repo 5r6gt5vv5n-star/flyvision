@@ -533,3 +533,16 @@ body:has(.fv-header) .team-page{padding-top:clamp(145px,15vh,185px);padding-bott
   .fv-mobile-menu-tabs :is(a,button) { padding-inline: 9px; }
   .fv-home .fv-hero h1 { font-size: 32px; }
 }
+
+/* Keep the administrator's Backstage and sign-out controls reachable on short screens. */
+.admin-shell .admin-sidebar { min-height: 0; }
+.admin-shell .admin-brand, .admin-shell .admin-sidebar-bottom { flex-shrink: 0; }
+.admin-shell .admin-nav { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.admin-shell .admin-sidebar-bottom { margin-top: 12px; }
+@media (max-width: 850px) {
+  .admin-shell .admin-sidebar { padding: 12px; }
+  .admin-shell .admin-nav { overflow-x: auto; overflow-y: hidden; }
+  .admin-shell .admin-sidebar-bottom { position: static; width: auto; flex-wrap: wrap; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--admin-line); justify-content: flex-start; }
+  .admin-shell .admin-sidebar-bottom :is(.admin-view-site,.admin-logout) { min-height: 38px; white-space: normal; }
+  .admin-shell .admin-topbar { flex-wrap: wrap; padding-block: 12px; gap: 5px 16px; }
+}
