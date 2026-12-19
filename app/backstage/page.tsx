@@ -5,12 +5,16 @@ import {
   initialShowPlan,
   SHOW_PLAN_KEY,
   showPlanSchema,
-  clockLabel,
+  clockLabel, durationLabel,
   getShowSummary,
 } from "@/lib/show-plan";
 import { activeVoting } from "@/lib/live";
 import { AdminPageHeading } from "@/components/admin/AdminShell";
 import { login, logout, nickname } from "./actions";
+import {roleKey,getRole,getRooms} from "@/lib/rooms";
+import RoomChat from "./RoomChat";
+import Materials from "./Materials";
+import ProgressSlider from "./ProgressSlider";
 import TeamChat from "./TeamChat";
 import ActForms, { readiness } from "./ActForms";
 import ConcertOverview from "./ConcertOverview";
@@ -33,6 +37,7 @@ const navigation = [
   ["acts", "Концертные номера", "M4 5h16v14H4z M8 9h8 M8 13h5 M8 16h8"],
   ["concert", "Постановка концерта", "M4 5h16v16H4z M8 3v4 M16 3v4 M4 10h16"],
   ["voting", "Голосование", "M5 19V9h3v10 M10 19V5h3v14 M15 19v-7h4v7"],
+  ["rooms", "Мои комнаты", "M3 4h18v16H3z M9 4v16 M9 12h12"],
   ["chat", "Чат команды", "M3 4h18v13H9l-5 4v-4H3z"],
   [
     "archive",
@@ -44,10 +49,10 @@ const navigation = [
 export default async function Backstage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string; section?: string; saved?: string }>;
+  searchParams: Promise<{ error?: string; section?: string; saved?: string; room?:string }>;
 }) {
   const session = await backstageSession();
-  const { error, section, saved } = await searchParams;
+  const { error, section, saved, room } = await searchParams;
   if (!session)
     return (
       <main className="backstage-login">
@@ -77,14 +82,14 @@ export default async function Backstage({
     );
   const activeSection =
     navigation.find((n) => n[0] === section)?.[0] ?? "overview";
-  const [acts, announcement, setting, voting] = await Promise.all([
+  const [acts, announcement, setting, voting, rooms, role] = await Promise.all([
     prisma.backstageAct.findMany({
-      include: { materials: { select: { id: true, name: true, bytes: true } } },
+      include: { materials: { select: { id: true, name: true, bytes: true, mediaType:true } } },
       orderBy: { title: "asc" },
     }),
     prisma.siteSetting.findUnique({ where: { key: "backstage.announcement" } }),
     prisma.siteSetting.findUnique({ where: { key: SHOW_PLAN_KEY } }),
-    activeVoting(),
+    activeVoting(),getRooms(),getRole(session.number),
   ]);
   const plan = showPlanSchema.parse(setting?.value ?? initialShowPlan());
   const summary = getShowSummary(plan);
@@ -94,12 +99,18 @@ export default async function Backstage({
         active.reduce((sum, a) => sum + readiness(a), 0) / active.length,
       )
     : 0;
+  const accessibleActs=acts.filter(a=>session.number===0||!rooms[a.id]||(rooms[a.id].enabled&&rooms[a.id].members.includes(session.number)));
+  const myRooms=active.filter(a=>rooms[a.id]?.enabled&&(session.number===0||rooms[a.id].members.includes(session.number)));
+  const selectedRoom=myRooms.find(a=>a.id===room)??null;
+  const roomMembers=selectedRoom?await prisma.backstageSlot.findMany({where:{number:{in:rooms[selectedRoom.id].members}},select:{number:true,nickname:true}}):[];
+  const roomRoles=roomMembers.length?await prisma.siteSetting.findMany({where:{key:{in:roomMembers.map(m=>roleKey(m.number))}}}):[];
   const canVote = session.number === 0 || session.canManageVoting;
   const names = {
     overview: "Обзор Backstage",
     acts: "Концертные номера",
     concert: "Постановка концерта",
     voting: "Управление голосованием",
+    rooms: "Мои комнаты",
     chat: "Чат команды",
     archive: "Архив и корзина",
   };
@@ -117,7 +128,7 @@ export default async function Backstage({
           </span>
         </Link>
         <nav className="admin-nav" aria-label="Разделы Backstage">
-          {navigation.map(([id, label, icon]) => (
+          {navigation.filter(([id])=>id!=="rooms"||myRooms.length>0||session.number===0).map(([id, label, icon]) => (
             <Link
               className={id === activeSection ? "active" : ""}
               key={id}
@@ -151,7 +162,7 @@ export default async function Backstage({
           <details className="backstage-profile">
             <summary className="admin-account">
               <i />
-              {session.nickname ?? "Команда"}
+              {session.nickname ?? "Команда"}{role&&<small> · {role}</small>}
             </summary>
             {session.number !== 0 && (
               <form action={nickname}>
@@ -241,7 +252,7 @@ export default async function Backstage({
           {activeSection === "concert" && <ConcertOverview plan={plan} acts={active} />}
           {(activeSection === "acts" || activeSection === "archive") && (
             <ActForms
-              acts={acts}
+              acts={accessibleActs}
               performances={plan.performances}
               scenes={plan.scenes}
               archive={activeSection === "archive"}
@@ -274,6 +285,11 @@ export default async function Backstage({
               )}
             </>
           )}
+          {activeSection === "rooms" && <>
+            <div className="backstage-stat-grid">{myRooms.map(a=><Link className="admin-panel-card backstage-room-link" key={a.id} href={`/backstage?section=rooms&room=${a.id}`}><strong>{rooms[a.id].name}</strong><span>{a.title} · {a.song}</span></Link>)}</div>
+            {!myRooms.length&&<p>Комнаты пока не назначены.</p>}
+            {selectedRoom&&(()=>{const a=selectedRoom;const cue=summary.schedule.find(c=>c.kind==="performance"&&c.performance?.id===a.showPerformanceId);return <><section className="admin-panel-card"><h2>{rooms[a.id].name}</h2><p>{a.title} · {a.song}</p><p>{cue?`${clockLabel(cue.start)} – ${clockLabel(cue.end)} · ${durationLabel(cue.duration)}`:"Время номера ещё не назначено."}</p><p>{a.description}</p><h3>Команда комнаты</h3><ul>{roomMembers.map(m=><li key={m.number}>{m.nickname||`Слот ${m.number}`} {String(roomRoles.find(r=>r.key===roleKey(m.number))?.value??"")}</li>)}</ul><div className="backstage-slider-grid"><ProgressSlider id={a.id} field="music" label="Музыка" initial={a.music} disabled={false}/><ProgressSlider id={a.id} field="costume" label="Костюмы" initial={a.costume} disabled={false}/></div></section><RoomChat key={a.id} id={a.id} admin={session.number===0}/><section className="admin-panel-card"><Materials actId={a.id} items={a.materials} archived={false} grouped/></section><section className="admin-panel-card"><h2>Порядок концерта</h2><div className="backstage-table-scroll"><table className="backstage-data-table"><thead><tr><th>Время</th><th>Номер</th><th>Длительность</th></tr></thead><tbody>{summary.schedule.map(c=><tr key={c.id} className={cue?.id===c.id?"room-current-cue":""}><td>{clockLabel(c.start)}</td><td>{c.title}</td><td>{durationLabel(c.duration)}</td></tr>)}</tbody></table></div></section></>;})()}
+          </>}
           {activeSection === "chat" && <TeamChat />}
         </main>
       </div>

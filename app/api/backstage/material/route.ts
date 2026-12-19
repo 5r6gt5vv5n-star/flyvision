@@ -3,6 +3,7 @@ import { NextRequest,NextResponse } from 'next/server';
 import { mkdir,writeFile,unlink } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import { materialAccess,materialsDir,materialPath } from '@/lib/private-material';
+import {canAccessAct} from "@/lib/rooms";
 import { prisma } from '@/lib/prisma';
 import { authorizeObjectUpload,beginObjectUpload,cloudStorageKey,completeObjectUpload,deleteCloudFile,objectStorageReady,putCloudFile,removePendingUpload,uploadInput } from '@/lib/object-storage';
 
@@ -15,7 +16,7 @@ async function saveMaterial(access:Access,fields:{actId:string;name:string;media
   await prisma.$transaction(async tx=>{
     await tx.$queryRaw`SELECT id FROM "BackstageAct" WHERE id=${fields.actId} FOR UPDATE`;
     if(!await tx.backstageAct.findFirst({where:{id:fields.actId,archived:false,deletedAt:null}}))throw Error('archived');
-    if(access.member){const member=await tx.backstageSlot.findUnique({where:{number:access.member.number}});if(!member?.enabled||member.version!==access.member.version)throw Error('access');}
+    if(access.member){if(!await canAccessAct(fields.actId,access.member.number,tx))throw Error("access");const member=await tx.backstageSlot.findUnique({where:{number:access.member.number}});if(!member?.enabled||member.version!==access.member.version)throw Error('access');}
     await tx.backstageMaterial.upsert({where:{storageKey:fields.storageKey},create:fields,update:{}});
   });
 }
@@ -30,12 +31,14 @@ export async function POST(request:NextRequest){
       const input=uploadInput(body);
       if(!input.success||!input.data.actId||!types.has(input.data.mimeType)||input.data.bytes>MAX)return response({error:'Выберите поддерживаемый файл до 40 МБ'},400);
       if(!await prisma.backstageAct.findFirst({where:{id:input.data.actId,archived:false,deletedAt:null},select:{id:true}}))return response({error:'Номер не найден или в архиве'},409);
+      if(access.member&&!await canAccessAct(input.data.actId,access.member.number))return response({error:"Доступ к комнате закрыт"},403);
       if(!objectStorageReady())return response({local:true});
       try{return response(await beginObjectUpload({...input.data,name:cleanName(input.data.name),kind:'material',owner}));}catch{return response({error:'Не удалось подготовить загрузку'},500);}
     }
     if(body?.mode==='complete'){
       const info=await authorizeObjectUpload(body.token,owner,'material');
       if(!info||!info.actId||!types.has(info.mimeType)||info.bytes>MAX)return response({error:'Загрузка недействительна'},400);
+      if(access.member&&!await canAccessAct(info.actId,access.member.number))return response({error:"Доступ к комнате закрыт"},403);
       const storageKey=cloudStorageKey(info.id);
       try{
         const existing=await prisma.backstageMaterial.findUnique({where:{storageKey},select:{id:true}});
@@ -52,6 +55,7 @@ export async function POST(request:NextRequest){
   if(length>MAX+65536)return response({error:'Максимальный размер — 40 МБ'},413);
   const form=await request.formData().catch(()=>null),actId=form?.get('actId'),file=form?.get('file');
   if(typeof actId!=='string'||actId.length>100||!(file instanceof File)||!file.size||file.size>MAX||!types.has(file.type))return response({error:'Выберите поддерживаемый файл до 40 МБ'},400);
+  if(access.member&&!await canAccessAct(actId,access.member.number))return response({error:"Доступ к комнате закрыт"},403);
   const id=randomUUID(),destination=materialPath(id),bytes=new Uint8Array(await file.arrayBuffer());
   let storageKey:string=id;
   try{

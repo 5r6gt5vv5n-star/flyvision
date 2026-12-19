@@ -51,7 +51,7 @@ export async function uploadFile(endpoint: string, original: File, actId?: strin
   };
   // Photos use the site's own upload endpoint. This avoids browser-specific
   // failures with cross-origin, presigned PUT requests.
-  if (photo && file.size <= directLimit) return multipart();
+  if (file.size <= directLimit) return multipart();
   const fields = { name: file.name.slice(0, 200), mimeType: file.type, bytes: file.size, actId };
   const send = async (body: object) => responseData(await fetch(endpoint, {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),

@@ -5,6 +5,8 @@ import argon2 from "argon2";
 import { AdminShell, AdminPageHeading } from "@/components/admin/AdminShell";
 import { revalidatePath } from "next/cache";
 import Link from "next/link";
+import RoomManager,{saveRole} from "./RoomManager";
+import {roleKey} from "@/lib/rooms";
 import type { BackstageSlot } from "@prisma/client";
 import "@/app/backstage/backstage.css";
 
@@ -65,7 +67,7 @@ async function moderate(f: FormData) {
   });
   revalidatePath("/admin/backstage");
 }
-function SlotCard({ number, slot }: { number: number; slot?: BackstageSlot }) {
+function SlotCard({ number, slot, role }: { number: number; slot?: BackstageSlot; role?:string }) {
   const used = !!(slot?.lastLoginAt || slot?.nickname);
   return (
     <section className="admin-panel-card">
@@ -111,6 +113,7 @@ function SlotCard({ number, slot }: { number: number; slot?: BackstageSlot }) {
           )}
         </div>
       </form>
+      <form action={saveRole.bind(null,number)}><label className="admin-field"><span>Роль в команде</span><input name="role" defaultValue={role??""} placeholder="Например: танцор, костюмер" maxLength={120}/></label><button>Сохранить роль</button></form>
       {slot && (
         <form action={slotAction.bind(null, "permissions")}>
           <input type="hidden" name="number" value={number} />
@@ -143,6 +146,8 @@ export default async function AdminBackstage() {
     }),
     prisma.siteSetting.findUnique({ where: { key: "backstage.announcement" } }),
   ]);
+  const roleSettings=await prisma.siteSetting.findMany({where:{key:{startsWith:"private:backstage-role:"}}});
+  const roles=Object.fromEntries(roleSettings.map(r=>[r.key,typeof r.value==="string"?r.value:""]));
   const cards = Array.from({ length: 50 }, (_, i) => ({
     number: i + 1,
     slot: slots.find((s) => s.number === i + 1),
@@ -163,6 +168,7 @@ export default async function AdminBackstage() {
         title="Backstage"
         description="Доступы команды, объявления и модерация."
       />
+      <RoomManager acts={acts} slots={slots}/>
       <section className="admin-panel-card">
         <h2>Общее объявление</h2>
         <form action={announce}>
@@ -222,13 +228,13 @@ export default async function AdminBackstage() {
       <h2>Ввели пароль ({entered.length})</h2>
       <div className="backstage-slot-status">
         {entered.map((c) => (
-          <SlotCard key={c.number} {...c} />
+          <SlotCard key={c.number} {...c} role={roles[roleKey(c.number)]} />
         ))}
       </div>
       <h2>Ещё не вошли ({notEntered.length})</h2>
       <div className="backstage-slot-status">
         {notEntered.map((c) => (
-          <SlotCard key={c.number} {...c} />
+          <SlotCard key={c.number} {...c} role={roles[roleKey(c.number)]} />
         ))}
       </div>
     </AdminShell>

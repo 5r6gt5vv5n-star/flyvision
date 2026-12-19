@@ -1,5 +1,6 @@
 "use server";
 import argon2 from "argon2";
+import {canAccessAct,getRoom} from "@/lib/rooms";
 import { prisma } from "@/lib/prisma";
 import { isKnownGuest } from "@/lib/vote-results";
 import { backstageSession, lookup, setBackstageSession } from "@/lib/backstage";
@@ -63,7 +64,8 @@ export async function nickname(f: FormData) {
   refresh();
 }
 export async function progress(f: FormData) {
-  if (!(await backstageSession())) return;
+  const session=await backstageSession();
+  if(!session||!await canAccessAct(str(f,"id"),session.number))return;
   const field = str(f, "field");
   if (!["music", "dance", "costume", "character"].includes(field)) return;
   const value = Number(f.get("value"));
@@ -75,8 +77,10 @@ export async function progress(f: FormData) {
   refresh();
 }
 export async function saveAct(f: FormData) {
-  if (!(await backstageSession())) return;
-  const id = str(f, "id");
+  const session=await backstageSession();
+  if(!session)return;
+  const id=str(f,"id");
+  if(id&&!await canAccessAct(id,session.number))return;
   const showPerformanceId = str(f, "showPerformanceId") || null;
   const data = {
     title: str(f, "title"),
@@ -110,8 +114,10 @@ export async function saveAct(f: FormData) {
   refresh();
 }
 export async function updateActStatus(action: string, f: FormData) {
-  if (!(await backstageSession())) return;
-  const id = str(f, "id");
+  const session=await backstageSession();
+  if(!session)return;
+  const id=str(f,"id");
+  if(session.number!==0&&await getRoom(id))return;
   if (!id) return;
   if (action === "delete")
     await prisma.backstageAct.updateMany({

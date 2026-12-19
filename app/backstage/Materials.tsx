@@ -2,8 +2,8 @@
 import {useState} from "react";
 import {uploadFile} from "@/lib/upload-file";
 import {useRouter} from "next/navigation";
-type Material={id:string;name:string;bytes:number};
-export default function Materials({actId,items,archived}:{actId:string;items:Material[];archived:boolean}){
+type Material={id:string;name:string;bytes:number;mediaType?:string};
+export default function Materials({actId,items,archived,grouped=false}:{actId:string;items:Material[];archived:boolean;grouped?:boolean}){
   const [message,setMessage]=useState("");
   const [busy,setBusy]=useState(false);
   const router=useRouter();
@@ -20,5 +20,7 @@ export default function Materials({actId,items,archived}:{actId:string;items:Mat
     catch(error){setMessage(error instanceof Error?error.message:"Ошибка");}
     finally{setBusy(false);}
   }
-  return <div className="backstage-materials"><h3>Материалы</h3>{items.length===0&&<p>Материалов пока нет.</p>}{items.map(item=><div key={item.id}><a href={"/api/backstage/material/"+item.id}>{item.name}</a><span>{(item.bytes/1024/1024).toFixed(1)} МБ</span>{!archived&&<button type="button" disabled={busy} onClick={()=>remove(item.id)}>Удалить</button>}</div>)}{!archived&&<form onSubmit={e=>{e.preventDefault();void send(e.currentTarget);}}><input type="hidden" name="actId" value={actId}/><label>Добавить материал<input type="file" name="file" required accept="image/jpeg,image/png,image/webp,audio/mpeg,audio/wav,audio/mp4,video/mp4,video/quicktime,application/pdf,.docx,.pptx"/></label><button disabled={busy}>{busy?"Загрузка…":"Загрузить"}</button></form>}{message&&<p role="status">{message}</p>}</div>;
+  const category=(item:Material)=>item.mediaType?.startsWith("audio/")?"Музыка":item.mediaType?.startsWith("video/")?"Видео":item.mediaType?.startsWith("image/")?"Костюмы и фото":"Документы";
+  const groups=grouped?["Музыка","Видео","Костюмы и фото","Документы"].map(name=>({name,items:items.filter(i=>category(i)===name)})):[{name:"",items}];
+  return <div className="backstage-materials"><h3>Материалы</h3>{groups.map(group=><section key={group.name}>{group.name&&<h4>{group.name}</h4>}{group.items.length===0&&<p>Материалов пока нет.</p>}{group.items.map(item=><div key={item.id}><a href={"/api/backstage/material/"+item.id}>{item.name}</a><span>{(item.bytes/1024/1024).toFixed(1)} МБ</span>{!archived&&<button type="button" disabled={busy} onClick={()=>remove(item.id)}>Удалить</button>}</div>)}</section>)}{!archived&&<form onSubmit={e=>{e.preventDefault();void send(e.currentTarget);}}><input type="hidden" name="actId" value={actId}/><label>Добавить материал<input type="file" name="file" required accept="image/jpeg,image/png,image/webp,audio/mpeg,audio/wav,audio/mp4,video/mp4,video/quicktime,application/pdf,.docx,.pptx"/></label><button disabled={busy}>{busy?"Загрузка…":"Загрузить"}</button></form>}{message&&<p role="status">{message}</p>}</div>;
 }

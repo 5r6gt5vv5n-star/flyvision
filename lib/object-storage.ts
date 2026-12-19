@@ -32,7 +32,7 @@ export const uploadInput=(value:unknown)=>inputSchema.safeParse(value);
 export async function beginObjectUpload(input:Omit<UploadInfo,'id'>) {
   if(!process.env.SESSION_SECRET||process.env.SESSION_SECRET.length<32)throw Error('Session secret is not configured');
   const info:UploadInfo={...input,id:randomUUID()};
-  const url=await getSignedUrl(s3(),new PutObjectCommand({Bucket:bucket,Key:pendingKey(info.id),ContentType:info.mimeType,ContentLength:info.bytes}),{expiresIn:900,signableHeaders:new Set(['content-type','content-length'])});
+  const url=await getSignedUrl(s3(),new PutObjectCommand({Bucket:bucket,Key:pendingKey(info.id),ContentType:info.mimeType}),{expiresIn:900,signableHeaders:new Set(['content-type'])});
   const token=await new SignJWT(info).setProtectedHeader({alg:'HS256'}).setAudience('flyvision-upload').setExpirationTime('20m').sign(secret());
   return {url,token};
 }
