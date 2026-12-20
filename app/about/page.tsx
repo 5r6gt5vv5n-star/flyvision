@@ -85,7 +85,7 @@ export default function AboutPage() {
           <div className="about-text">
             <h2 className="about-title"><SiteText contentId="visual:text:app_about_page:sx3es0" fallback={"И это только начало"}/></h2>
             <p><SiteText contentId="visual:text:app_about_page:1qbf0ov" fallback={"Flyvision продолжает расти: каждый новый выпуск открывает сцену для новых участников и музыкальных историй."}/></p>
-            <p><SiteText contentId="visual:text:app_about_page:12a18lx" fallback={"Следующий выпуск получит творческую айдентику Flyvision China · Пекин 2027. Это тема оформления, а не место проведения концерта."}/></p>
+            <p><SiteText contentId="visual:text:app_about_page:12a18lx" fallback={"Выпуск 2027 года называется «Flyvision в Пекине»."}/></p>
           </div>
           <SiteBox contentId="visual:image:app_about_page:1azwobt" as="div" className="about-image" style={{ backgroundImage: 'url("/images/about-7.jpg")' }} />
         </div>

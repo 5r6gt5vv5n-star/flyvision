@@ -16,20 +16,20 @@ function EventForm({ event }: { event?: { id: string; slug: string; year: number
         <AdminField label="Название" name="title" defaultValue={title} required />
         <AdminField label="Название (EN)" name="titleEn" defaultValue={event?localized(event.titleI18n,"en"):""}/>
         <label className="admin-field admin-field--check"><input type="checkbox" name="published" defaultChecked={event?.published??false}/><span>Опубликовать выпуск</span></label>
-        <AdminField label="Город айдентики" name="conceptCity" defaultValue={event?.conceptCity??""}/>
-        <AdminField label="Страна айдентики" name="conceptCountry" defaultValue={event?.conceptCountry??""}/>
-        <AdminField label="Широта города айдентики" name="latitude" defaultValue={event?.latitude??""}/>
-        <AdminField label="Долгота города айдентики" name="longitude" defaultValue={event?.longitude??""}/>
+        <AdminField label="Город в оформлении" name="conceptCity" defaultValue={event?.conceptCity??""}/>
+        <AdminField label="Страна в оформлении" name="conceptCountry" defaultValue={event?.conceptCountry??""}/>
+        <AdminField label="Широта города на карте" name="latitude" defaultValue={event?.latitude??""}/>
+        <AdminField label="Долгота города на карте" name="longitude" defaultValue={event?.longitude??""}/>
         <AdminField label="Логотип (путь в public)" name="logoUrl" defaultValue={event?.logoUrl??""}/>
         <AdminField label="Hero (путь в public)" name="heroUrl" defaultValue={event?.heroUrl??""}/>
         <label className="admin-field"><span>Описание выпуска</span><textarea name="description" defaultValue={event?localized(event.descriptionI18n):""}/></label>
         <label className="admin-field"><span>Описание (EN)</span><textarea name="descriptionEn" defaultValue={event?localized(event.descriptionI18n,"en"):""}/></label>
         <AdminField label="Адрес в URL (латиницей)" name="slug" defaultValue={event?.slug ?? "flyvision-2026"} required />
         <AdminField label="Год" name="year" type="number" defaultValue={event?.year ?? 2026} required />
-        <AdminField label="Город" name="city" defaultValue={event?.city ?? "Ульяновск"} required />
-        <AdminField label="Страна" name="country" defaultValue={event?.country ?? "Россия"} required />
+        <AdminField label="Город выпуска" name="city" defaultValue={event?.city ?? "Ульяновск"} required />
+        <AdminField label="Страна выпуска" name="country" defaultValue={event?.country ?? "Россия"} required />
         <AdminField label="Название на местном языке" name="localName" defaultValue={event?.localName ?? ""} />
-        <AdminField label="Площадка" name="venue" defaultValue={event?.venue ?? ""} />
+        <AdminField label="Площадка и адрес" name="venue" defaultValue={event?.venue ?? ""} />
         <AdminField label="Дата и время" name="startsAt" type="datetime-local" defaultValue={event?.startsAt ? new Date(event.startsAt.getTime() - event.startsAt.getTimezoneOffset() * 60000).toISOString().slice(0, 16) : ""} />
         <label className="admin-field"><span>Статус</span><select name="status" defaultValue={event?.status ?? "PAST"}><option value="UPCOMING">Предстоящий</option><option value="LIVE">Идёт сейчас</option><option value="PAST">Завершён</option></select></label>
         <AdminField label="Цвет акцента" name="accent" defaultValue={event?.accent ?? "#806b98"} />

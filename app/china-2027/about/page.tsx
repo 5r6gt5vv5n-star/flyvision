@@ -25,7 +25,7 @@ const sections = [
   {
     eyebrow: "КОМАНДА",
     title: "Участники",
-    description: "Состав будет опубликован после подтверждения.",
+    description: "Артисты, песни и гостевые номера.",
     href: "/china-2027/participants",
     image: null,
     imageAlt: "",
@@ -33,9 +33,9 @@ const sections = [
   {
     eyebrow: "ПЕКИН · КИТАЙ",
     title: "Место проведения",
-    description: "Точный адрес появится после подтверждения площадки.",
+    description: "Пекин, Китай. Информация о городе и контакты команды.",
     href: "/venue",
-    image: null,
+    image: "/images/china-venue-3.jpg",
     imageAlt: "",
   },
 ];
@@ -47,7 +47,7 @@ export default function ChinaAboutPage() {
         <header className="edition-intro">
           <p className="fv-eyebrow"><SiteText contentId="visual:text:app_china-2027_about_page:1fk5ugc" fallback={"FLYVISION CHINA · ПЕКИН 2027"}/></p>
           <h1><SiteText contentId="visual:text:app_china-2027_about_page:ujjg8u" fallback={"Информация о выпуске"}/></h1>
-          <p className="fv-media-intro"><SiteText contentId="visual:text:app_china-2027_about_page:2e849m" fallback={"Даты, программа и участники появятся после подтверждения."}/></p>
+          <p className="fv-media-intro"><SiteText contentId="visual:text:app_china-2027_about_page:2e849m" fallback={"Пекин, Китай · Новости, участники и место проведения."}/></p>
         </header>
 
         <div className="china-about-grid">

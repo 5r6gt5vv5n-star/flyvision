@@ -13,9 +13,9 @@ export const categories = [
   ["character", "Образ"],
 ] as const;
 export function readiness(act: BackstageAct) {
-  return Math.round(
+  return Math.min(categories.every(([key])=>act[key]===100)?100:99, Math.round(
     categories.reduce((sum, [key]) => sum + act[key], 0) / categories.length,
-  );
+  ));
 }
 type Act = BackstageAct & {
   materials: { id: string; name: string; bytes: number }[];
@@ -98,11 +98,13 @@ export default function ActForms({
   acts,
   performances,
   scenes,
+  selected,
   archive = false,
 }: {
   acts: Act[];
   performances: Performance[];
   scenes: StageScene[];
+  selected?: string;
   archive?: boolean;
 }) {
   const visible = acts.filter((a) =>
@@ -133,7 +135,7 @@ export default function ActForms({
           );
         const score = readiness(act);
         return (
-          <details className="admin-record backstage-work-act" key={act.id}>
+          <details id={`act-${act.id}`} open={selected===act.id} className="admin-record backstage-work-act" key={act.id}>
             <summary>
               <span className="admin-record-title">
                 <strong>{act.title}</strong>
@@ -149,7 +151,7 @@ export default function ActForms({
                       ? "В архиве"
                       : `${score}%`}
                 </strong>
-                {!archive && <progress value={score} max={100} />}
+                {!archive && <progress aria-label={act.title} value={score} max={100} />}
               </span>
             </summary>
             <div className="admin-record-body">

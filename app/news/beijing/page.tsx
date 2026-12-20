@@ -24,7 +24,7 @@ export default async function BeijingNewsPage() {
           <div className="beijing-news-text">
             <p className="beijing-news-kicker"><SiteText contentId="visual:text:app_news_beijing_page:lg733h" fallback={"СЛЕДУЮЩИЙ ВЫПУСК · 2027"}/></p>
             <h1 className="beijing-news-title"><SiteText contentId="visual:text:app_news_beijing_page:wc2kpb" fallback={"FLYVISION CHINA В ПЕКИНЕ"}/></h1>
-            <p><SiteText contentId="visual:text:app_news_beijing_page:91oy5v" fallback={"Пекин — творческая айдентика следующего выпуска. Дата, фактическая площадка и программа появятся после подтверждения."}/></p>
+            <p><SiteText contentId="visual:text:app_news_beijing_page:91oy5v" fallback={"Город выпуска Flyvision 2027 — Пекин. Концерт пройдёт в Ульяновске."}/></p>
             <Link href="/china-2027" className="beijing-news-link"><SiteText contentId="visual:text:app_news_beijing_page:1rfj6og" fallback={"О проекте Flyvision China "}/><span aria-hidden="true"><LinkArrow/></span>
             </Link>
           </div>

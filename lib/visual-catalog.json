@@ -255,8 +255,8 @@
     "id": "visual:text:app_about_page:12a18lx",
     "kind": "text",
     "page": "/about",
-    "label": "Следующий выпуск получит творческую айдентику Flyvision China · Пекин 2027. Это тема оформления, а н",
-    "initial": "Следующий выпуск получит творческую айдентику Flyvision China · Пекин 2027. Это тема оформления, а не место проведения концерта."
+    "label": "Выпуск 2027 года называется «Flyvision в Пекине».",
+    "initial": "Выпуск 2027 года называется «Flyvision в Пекине»."
   },
   {
     "id": "visual:image:app_about_page:1azwobt",
@@ -399,11 +399,11 @@
     "initial": "Участники"
   },
   {
-    "id": "visual:text:value:app_china-2027_about_page:1wts210",
+    "id": "visual:text:value:app_china-2027_about_page:1vjc72w",
     "kind": "text",
     "page": "/china-2027/about",
-    "label": "Состав будет опубликован после подтверждения.",
-    "initial": "Состав будет опубликован после подтверждения."
+    "label": "Артисты, песни и гостевые номера.",
+    "initial": "Артисты, песни и гостевые номера."
   },
   {
     "id": "visual:text:value:app_china-2027_about_page:1m3leao",
@@ -420,11 +420,11 @@
     "initial": "Место проведения"
   },
   {
-    "id": "visual:text:value:app_china-2027_about_page:9xhfrp",
+    "id": "visual:text:value:app_china-2027_about_page:1x0alt3",
     "kind": "text",
     "page": "/china-2027/about",
-    "label": "Точный адрес появится после подтверждения площадки.",
-    "initial": "Точный адрес появится после подтверждения площадки."
+    "label": "Пекин, Китай. Информация о городе и контакты команды.",
+    "initial": "Пекин, Китай. Информация о городе и контакты команды."
   },
   {
     "id": "visual:text:app_china-2027_about_page:1fk5ugc",
@@ -444,8 +444,8 @@
     "id": "visual:text:app_china-2027_about_page:2e849m",
     "kind": "text",
     "page": "/china-2027/about",
-    "label": "Даты, программа и участники появятся после подтверждения.",
-    "initial": "Даты, программа и участники появятся после подтверждения."
+    "label": "Пекин, Китай · Новости, участники и место проведения.",
+    "initial": "Пекин, Китай · Новости, участники и место проведения."
   },
   {
     "id": "visual:text:app_china-2027_about_page:h0pmw4",
@@ -556,8 +556,8 @@
     "id": "visual:text:app_china-2027_page:1kijn6b",
     "kind": "text",
     "page": "/china-2027",
-    "label": "Пекин — тема оформления следующего выпуска. Фактическое место проведения, программа и состав появятс",
-    "initial": "Пекин — тема оформления следующего выпуска. Фактическое место проведения, программа и состав появятся после подтверждения."
+    "label": "Пекин принимает Flyvision 2027. Знакомьтесь с участниками, гостями и городом проведения концерта",
+    "initial": "«Flyvision в Пекине» — выпуск 2027 года. Концерт пройдёт в ЦДТ №2 в Ульяновске."
   },
   {
     "id": "visual:text:app_china-2027_page:1wkyo9q",
@@ -2399,8 +2399,8 @@
     "id": "visual:text:app_news_beijing_page:91oy5v",
     "kind": "text",
     "page": "/news/beijing",
-    "label": "Пекин — творческая айдентика следующего выпуска. Дата, фактическая площадка и программа появятся пос",
-    "initial": "Пекин — творческая айдентика следующего выпуска. Дата, фактическая площадка и программа появятся после подтверждения."
+    "label": "Город выпуска Flyvision 2027 — Пекин. Концерт пройдёт в Ульяновске.",
+    "initial": "Город выпуска Flyvision 2027 — Пекин. Концерт пройдёт в Ульяновске."
   },
   {
     "id": "visual:text:app_news_beijing_page:1rfj6og",
@@ -2572,9 +2572,9 @@
     "id": "visual:text:app_page:191wcxt",
     "kind": "text",
     "page": "/",
-    "label": "Пекин — творческая айдентика выпуска",
-    "initial": "Пекин — творческая айдентика выпуска",
-    "english": "Beijing is the creative identity of the contest"
+    "label": "Пекин, Китай · 2027",
+    "initial": "Пекин, Китай · 2027",
+    "english": "Beijing, China · 2027"
   },
   {
     "id": "visual:text:app_page:1g8tsod",
@@ -3184,22 +3184,22 @@
     "id": "visual:text:app_venue_page:me67ai",
     "kind": "text",
     "page": "/venue",
-    "label": "Площадка",
-    "initial": "Площадка"
+    "label": "Место проведения",
+    "initial": "Место проведения"
   },
   {
     "id": "visual:text:app_venue_page:1jni5to",
     "kind": "text",
     "page": "/venue",
-    "label": "Место проведения следующего концерта пока не объявлено. Пекин — творческая айдентика выпуска, а не п",
-    "initial": "Место проведения следующего концерта пока не объявлено. Пекин — творческая айдентика выпуска, а не подтверждённая площадка."
+    "label": "Концерт «Flyvision в Пекине» пройдёт в Ульяновске.",
+    "initial": "Концерт «Flyvision в Пекине» пройдёт в Ульяновске."
   },
   {
     "id": "visual:image:app_venue_page:16ncos0",
     "kind": "image",
     "page": "/venue",
-    "label": "Фото в пустом месте",
-    "initial": ""
+    "label": "Панорама Пекина",
+    "initial": "/images/venue-bg-new.jpg"
   },
   {
     "id": "visual:text:app_vote_CountdownResults:d1mjiw",
@@ -4785,7 +4785,7 @@
     "kind": "image",
     "page": "/china-2027/about",
     "label": "Карточка площадки",
-    "initial": ""
+    "initial": "/images/china-venue-3.jpg"
   },
   {
     "id": "visual:text:archive:watch-vk",

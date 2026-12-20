@@ -17,7 +17,7 @@ import RoomChat from "./RoomChat";
 import Materials from "./Materials";
 import ProgressSlider from "./ProgressSlider";
 import TeamChat from "./TeamChat";
-import ActForms, { readiness } from "./ActForms";
+import ActForms, { readiness, categories } from "./ActForms";
 import ConcertOverview from "./ConcertOverview";
 import VotingControl from "@/components/admin/VotingControl";
 import { backstageVotingAction } from "@/app/admin/live/actions";
@@ -50,17 +50,17 @@ const navigation = [
 export default async function Backstage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string; section?: string; saved?: string; room?:string }>;
+  searchParams: Promise<{ error?: string; section?: string; saved?: string; room?:string; act?:string }>;
 }) {
   const session = await backstageSession();
-  const { error, section, saved, room } = await searchParams;
+  const { error, section, saved, room, act } = await searchParams;
   if (!session)
     return (
       <main className="backstage-login">
         <section className="backstage-signin">
           <img src="/images/flyvision-header-logo.png" alt="Flyvision" />
           <h1>Backstage</h1>
-          <p>Рабочее пространство команды</p>
+          <p>Flyvision в Пекине · 2027</p>
           <form action={login}>
             <label>
               Никнейм при первом входе
@@ -96,9 +96,9 @@ export default async function Backstage({
   const summary = getShowSummary(plan);
   const active = acts.filter((a) => !a.archived && !a.deletedAt);
   const total = active.length
-    ? Math.round(
+    ? Math.min(active.every(a=>readiness(a)===100)?100:99,Math.round(
         active.reduce((sum, a) => sum + readiness(a), 0) / active.length,
-      )
+      ))
     : 0;
   const accessibleActs=acts.filter(a=>session.number===0||!rooms[a.id]||(rooms[a.id].enabled&&rooms[a.id].members.includes(session.number)));
   const myRooms=active.filter(a=>rooms[a.id]?.enabled&&(session.number===0||rooms[a.id].members.includes(session.number)));
@@ -128,10 +128,13 @@ export default async function Backstage({
             <small>Backstage</small>
           </span>
         </Link>
+        <details className="bs-menu" key={activeSection}>
+          <summary>Меню · {names[activeSection]}</summary>
+        </details>
         <nav className="admin-nav" aria-label="Разделы Backstage">
           {navigation.filter(([id])=>id!=="rooms"||myRooms.length>0||session.number===0).map(([id, label, icon]) => (
             <Link
-              className={id === activeSection ? "active" : ""}
+              aria-current={id===activeSection?"page":undefined} className={id === activeSection ? "active" : ""}
               key={id}
               href={`/backstage?section=${id}`}
             >
@@ -159,7 +162,7 @@ export default async function Backstage({
       </aside>
       <div className="admin-main">
         <header className="admin-topbar">
-          <span>Flyvision · Рабочее пространство</span>
+          <span>Рабочее пространство команды</span>
           <details className="backstage-profile">
             <summary className="admin-account">
               <i />
@@ -181,9 +184,15 @@ export default async function Backstage({
           </details>
         </header>
         <main className="admin-content backstage-content">
-          <AdminPageHeading title={names[activeSection]} />
+          <AdminPageHeading eyebrow="Flyvision в Пекине · 2027" title={names[activeSection]} />
           {activeSection === "overview" && (
             <>
+              <nav className="bs-actions" aria-label="Быстрые действия">
+                {myRooms.length>0 && <Link href="/backstage?section=rooms">Мои комнаты · {myRooms.length}</Link>}
+                <Link href="/backstage?section=acts">Обновить прогресс</Link>
+                <Link href="/backstage?section=concert">План концерта</Link>
+                <Link href="/backstage?section=chat">Чат команды</Link>
+              </nav>
               <div className="backstage-stat-grid">
                 {[
                   ["Общая готовность", `${total}%`],
@@ -195,7 +204,7 @@ export default async function Backstage({
                     <span>{label}</span>
                     <strong>{value}</strong>
                     {label === "Общая готовность" && (
-                      <progress value={total} max={100} />
+                      <progress aria-label="Общая готовность" value={total} max={100} />
                     )}
                   </div>
                 ))}
@@ -211,13 +220,20 @@ export default async function Backstage({
               <div className="backstage-home-grid">
                 <section className="admin-panel-card">
                   <h2>Подготовка номеров</h2>
-                  {active.map((a) => (
-                    <div className="backstage-overview-act" key={a.id}>
-                      <span>{a.title}</span>
-                      <progress value={readiness(a)} max={100} />
-                      <strong>{readiness(a)}%</strong>
-                    </div>
-                  ))}
+                  {active.length>0 && <p className="bs-summary">Готово {active.filter(a=>categories.every(([k])=>a[k]===100)).length} из {active.length} · Сначала номера с меньшим прогрессом</p>}
+                  {[...active].sort((a,b)=>readiness(a)-readiness(b)).map(a=>{
+                    const score=readiness(a);
+                    const next=[...categories].sort(([x],[y])=>a[x]-a[y])[0];
+                    const allowed=accessibleActs.some(item=>item.id===a.id);
+                    const row=<>
+                      <strong>{a.title}</strong><b>{score}%</b>
+                      <progress aria-label={a.title} value={score} max={100}/>
+                      <small>{a[next[0]]===100?"Номер готов":next[1]+" · "+a[next[0]]+"%"}</small>
+                      {allowed && <span>Открыть →</span>}
+                    </>;
+                    return allowed ? <Link key={a.id} className="bs-readiness" href={`/backstage?section=acts&act=${a.id}#act-${a.id}`}>{row}</Link>
+                      : <div key={a.id} className="bs-readiness">{row}</div>;
+                  })}
                   {!active.length && <p>Номера ещё не добавлены.</p>}
                   <Link
                     className="admin-secondary-button"
@@ -253,6 +269,7 @@ export default async function Backstage({
           {activeSection === "concert" && <ConcertOverview plan={plan} acts={active} />}
           {(activeSection === "acts" || activeSection === "archive") && (
             <ActForms
+              selected={act}
               acts={accessibleActs}
               performances={plan.performances}
               scenes={plan.scenes}

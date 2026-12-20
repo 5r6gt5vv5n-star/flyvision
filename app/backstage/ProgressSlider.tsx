@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, useTransition } from "react";
+import { type CSSProperties, useEffect, useState, useTransition } from "react";
 import { progress } from "./actions";
 
 export default function ProgressSlider({
@@ -23,6 +23,10 @@ export default function ProgressSlider({
   return (
     <form
       className="backstage-slider"
+      data-field={field}
+      data-dirty={value!==initial}
+      data-complete={value===100}
+      style={{"--level":value+"%"} as CSSProperties}
       action={(data) =>
         startTransition(async () => {
           await progress(data);
@@ -37,6 +41,8 @@ export default function ProgressSlider({
         </span>
         <input
           type="range"
+          aria-label={label}
+          aria-valuetext={value+"%"}
           name="value"
           min={0}
           max={100}
@@ -46,6 +52,7 @@ export default function ProgressSlider({
           disabled={disabled || pending}
         />
       </label>
+      <small aria-live="polite">{value!==initial?"Изменения не сохранены":value===100?"Готово":value===0?"Ещё не начато":"В работе"}</small>
       {!disabled && (
         <button
           className="admin-secondary-button"
