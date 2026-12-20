@@ -1,3 +1,5 @@
+import ConcertReadiness from "@/components/ConcertReadiness";
+import { getConcertReadiness } from "@/lib/concert-readiness";
 import LinkArrow from "@/components/LinkArrow";
 import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
@@ -169,6 +171,7 @@ export default async function AdminBackstage() {
         title="Backstage"
         description="Доступы команды, объявления и модерация."
       />
+      <ConcertReadiness data={await getConcertReadiness()} editable />
       <RoomManager acts={acts} slots={slots}/>
       <section className="admin-panel-card">
         <h2>Общее объявление</h2>

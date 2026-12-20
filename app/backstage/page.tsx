@@ -17,7 +17,9 @@ import RoomChat from "./RoomChat";
 import Materials from "./Materials";
 import ProgressSlider from "./ProgressSlider";
 import TeamChat from "./TeamChat";
-import ActForms, { readiness, categories } from "./ActForms";
+import ActForms from "./ActForms";
+import { getConcertReadiness, readiness, categories } from "@/lib/concert-readiness";
+import ConcertReadiness from "@/components/ConcertReadiness";
 import ConcertOverview from "./ConcertOverview";
 import VotingControl from "@/components/admin/VotingControl";
 import { backstageVotingAction } from "@/app/admin/live/actions";
@@ -35,6 +37,7 @@ const navigation = [
     "Обзор",
     "M3 3h7v7H3z M14 3h7v7h-7z M14 14h7v7h-7z M3 14h7v7H3z",
   ],
+  ["readiness", "Готовность концерта", "M4 19V9h3v10 M10 19V5h3v14 M16 19V2h3v17"],
   ["acts", "Концертные номера", "M4 5h16v14H4z M8 9h8 M8 13h5 M8 16h8"],
   ["concert", "Постановка концерта", "M4 5h16v16H4z M8 3v4 M16 3v4 M4 10h16"],
   ["voting", "Голосование", "M5 19V9h3v10 M10 19V5h3v14 M15 19v-7h4v7"],
@@ -95,11 +98,8 @@ export default async function Backstage({
   const plan = showPlanSchema.parse(setting?.value ?? initialShowPlan());
   const summary = getShowSummary(plan);
   const active = acts.filter((a) => !a.archived && !a.deletedAt);
-  const total = active.length
-    ? Math.min(active.every(a=>readiness(a)===100)?100:99,Math.round(
-        active.reduce((sum, a) => sum + readiness(a), 0) / active.length,
-      ))
-    : 0;
+  const preparation = await getConcertReadiness();
+  const total = preparation.total;
   const accessibleActs=acts.filter(a=>session.number===0||!rooms[a.id]||(rooms[a.id].enabled&&rooms[a.id].members.includes(session.number)));
   const myRooms=active.filter(a=>rooms[a.id]?.enabled&&(session.number===0||rooms[a.id].members.includes(session.number)));
   const selectedRoom=myRooms.find(a=>a.id===room)??null;
@@ -109,6 +109,7 @@ export default async function Backstage({
   const names = {
     overview: "Обзор Backstage",
     acts: "Концертные номера",
+    readiness: "Готовность концерта",
     concert: "Постановка концерта",
     voting: "Управление голосованием",
     rooms: "Мои комнаты",
@@ -189,7 +190,8 @@ export default async function Backstage({
             <>
               <nav className="bs-actions" aria-label="Быстрые действия">
                 {myRooms.length>0 && <Link href="/backstage?section=rooms">Мои комнаты · {myRooms.length}</Link>}
-                <Link href="/backstage?section=acts">Обновить прогресс</Link>
+                <Link href="/backstage?section=readiness">Готовность концерта</Link>
+                <Link href="/backstage?section=acts">Подготовка номеров</Link>
                 <Link href="/backstage?section=concert">План концерта</Link>
                 <Link href="/backstage?section=chat">Чат команды</Link>
               </nav>
@@ -209,6 +211,7 @@ export default async function Backstage({
                   </div>
                 ))}
               </div>
+              <ConcertReadiness data={preparation} />
               <section className="admin-panel-card">
                 <h2>Объявления команды</h2>
                 <p className="backstage-announcement">
@@ -266,6 +269,7 @@ export default async function Backstage({
               </div>
             </>
           )}
+          {activeSection === "readiness" && <ConcertReadiness data={preparation} editable={session.number === 0}/> }
           {activeSection === "concert" && <ConcertOverview plan={plan} acts={active} />}
           {(activeSection === "acts" || activeSection === "archive") && (
             <ActForms

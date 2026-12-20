@@ -198,3 +198,179 @@ body .team-chat .team-message-actions details button[aria-pressed=true] { box-sh
 @media(max-width:300px) {
   .admin-shell .admin-content :is(.backstage-concert-workspace .backstage-stat-grid,.show-metrics) {grid-template-columns:minmax(0,1fr)}
 }
+
+/* Home archive links and mobile controls. */
+body:has(.fv-header) .fv-home .fv-archive a.fv-archive-cta {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-height:46px;
+  padding:12px 22px;
+  border-radius:999px;
+  color:#fff;
+  background:#39353f;
+  text-decoration:none;
+  width:fit-content;
+  max-width:100%;
+}
+body:has(.fv-header) .fv-home .fv-archive a.fv-archive-cta span {
+  display:inline-flex;
+  align-items:center;
+  color:inherit;
+}
+body:has(.fv-header) .fv-home .fv-archive a.fv-archive-cta:hover {
+  background:#51485b;
+  color:#fff;
+}
+.fv-home .fv-home-archive-card h3 {margin-top:16px;}
+@media(max-width:850px) {
+  .fv-header .fv-menu-toggle {
+    color:#fff;
+    -webkit-text-fill-color:#fff;
+  }
+  .fv-header .fv-menu-toggle span {background-color:#fff;}
+}
+
+/* Concert readiness shares one layout across the public edition and workspaces. */
+.concert-readiness {
+  --bs-track:#403e4c;
+  --readiness-accent:#c7b1ff;
+  min-width:0;
+}
+.concert-readiness .readiness-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:15px;
+}
+.concert-readiness .readiness-heading h2 {
+  font-size:clamp(20px,3vw,30px);
+  margin:0;
+}
+.concert-readiness .readiness-heading > strong {
+  font-size:clamp(24px,4vw,36px);
+  color:var(--readiness-accent);
+  font-variant-numeric:tabular-nums;
+}
+.concert-readiness .readiness-note {
+  margin:10px 0 20px;
+  color:#bdb9cf;
+  font-size:14px;
+}
+.concert-readiness .readiness-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));
+  gap:12px;
+  align-items:stretch;
+}
+.concert-readiness :is(.readiness-item,.backstage-slider) {
+  --tint:#c3a5ff;
+  min-width:0;
+  margin:0;
+  background:#22212a;
+  border:1px solid #454250;
+  border-radius:16px;
+  padding:16px;
+  display:grid;
+  gap:10px;
+}
+.concert-readiness :is(.readiness-item,.backstage-slider)[data-field="equipment"] {--tint:#87ccff;}
+.concert-readiness :is(.readiness-item,.backstage-slider)[data-field="materials"] {--tint:#f3a5c5;}
+.concert-readiness :is(.readiness-item,.backstage-slider)[data-field="script"] {--tint:#ffb378;}
+.concert-readiness :is(.readiness-item,.backstage-slider)[data-field="music"] {--tint:#c3a5ff;}
+.concert-readiness :is(.readiness-item,.backstage-slider)[data-field="video"] {--tint:#94c8fb;}
+.concert-readiness :is(.readiness-item,.backstage-slider)[data-field="organization"] {--tint:#e7cc88;}
+.concert-readiness :is(.readiness-item,.backstage-slider)[data-complete=true] {--tint:#76e3bd;}
+.concert-readiness .readiness-item>div,
+.concert-readiness .backstage-slider label>span {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px;
+  font-size:14px;
+  line-height:1.35;
+}
+.concert-readiness :is(.readiness-item,.backstage-slider) strong {
+  flex:none;
+  color:var(--tint);
+  font-variant-numeric:tabular-nums;
+}
+.concert-readiness progress {
+  appearance:none;
+  -webkit-appearance:none;
+  width:100%;
+  height:10px;
+  overflow:hidden;
+  border:0;
+  border-radius:999px;
+  background:var(--bs-track);
+}
+.concert-readiness progress::-webkit-progress-bar {background:var(--bs-track);border-radius:999px;}
+.concert-readiness progress::-webkit-progress-value {background:var(--tint,var(--readiness-accent));border-radius:999px;}
+.concert-readiness progress::-moz-progress-bar {background:var(--tint,var(--readiness-accent));border-radius:999px;}
+.concert-readiness .readiness-total {height:13px;}
+.concert-readiness :is(.readiness-item,.backstage-slider) small {
+  color:#c1bed0;
+  font-size:12px;
+  overflow-wrap:anywhere;
+}
+.concert-readiness .backstage-slider {
+  grid-template-columns:minmax(0,1fr) max-content;
+  align-items:center;
+}
+.concert-readiness .backstage-slider label {grid-column:1/-1;min-width:0;}
+body .admin-shell .concert-readiness .backstage-slider input[type=range] {
+  appearance:none;
+  -webkit-appearance:none;
+  width:100%;
+  min-width:0;
+  height:36px;
+  padding:0;
+  margin:0;
+  border:0;
+  border-radius:8px;
+  background:linear-gradient(90deg,var(--tint) var(--level),var(--bs-track) var(--level)) center/100% 9px no-repeat;
+  accent-color:var(--tint);
+}
+.concert-readiness .backstage-slider input[type=range]::-webkit-slider-thumb {
+  appearance:none;
+  -webkit-appearance:none;
+  width:20px;
+  height:20px;
+  background:#fff;
+  border:4px solid var(--tint);
+  border-radius:50%;
+}
+.concert-readiness .backstage-slider input[type=range]::-moz-range-thumb {
+  width:13px;
+  height:13px;
+  background:#fff;
+  border:4px solid var(--tint);
+  border-radius:50%;
+}
+.concert-readiness .backstage-slider button {
+  min-height:40px;
+  padding:8px 12px;
+  border-radius:10px;
+  font-size:13px;
+}
+.concert-readiness .backstage-slider[data-dirty=true] {
+  border-color:var(--tint);
+}
+.concert-readiness .backstage-slider[data-dirty=true] button {background:var(--tint);color:#20172b;}
+.concert-readiness .backstage-slider button:disabled {background:#35353e;color:#b9b8c5;opacity:1;}
+.public-concert-readiness {
+  --readiness-accent:#ffcf91;
+  margin-block:24px 60px;
+  padding:clamp(18px,4vw,36px);
+  background:linear-gradient(135deg,#40202a,#24191f);
+  border:1px solid #ffffff24;
+  border-radius:24px;
+}
+.public-concert-readiness .readiness-item {background:#ffffff08;border-color:#ffffff20;}
+@media(max-width:540px) {
+  .concert-readiness .readiness-grid {grid-template-columns:minmax(0,1fr);}
+}

@@ -1,5 +1,6 @@
 "use server";
 import argon2 from "argon2";
+import { concertCategories, concertReadinessPrefix } from "@/lib/concert-readiness";
 import {canAccessAct,getRoom} from "@/lib/rooms";
 import { prisma } from "@/lib/prisma";
 import { isKnownGuest } from "@/lib/vote-results";
@@ -75,6 +76,24 @@ export async function progress(f: FormData) {
     data: { [field]: value },
   });
   refresh();
+}
+export async function concertProgress(f: FormData) {
+  const session = await backstageSession();
+  if (session?.number !== 0) return;
+  const field = str(f, "field");
+  if (!concertCategories.some(category => category.key === field)) return;
+  const raw = f.get("value");
+  if (typeof raw !== "string" || !/^\d+$/.test(raw)) return;
+  const value = Number(raw);
+  if (!Number.isInteger(value) || value < 0 || value > 100) return;
+  const key = concertReadinessPrefix + field;
+  await prisma.siteSetting.upsert({
+    where: { key },
+    create: { key, value },
+    update: { value },
+  });
+  refresh();
+  revalidatePath("/china-2027");
 }
 export async function saveAct(f: FormData) {
   const session=await backstageSession();

@@ -6,17 +6,8 @@ import ProgressSlider from "./ProgressSlider";
 import Materials from "./Materials";
 import StageScenePreview from "@/components/StageScenePreview";
 
-export const categories = [
-  ["music", "Песня"],
-  ["dance", "Танец"],
-  ["costume", "Костюм"],
-  ["character", "Образ"],
-] as const;
-export function readiness(act: BackstageAct) {
-  return Math.min(categories.every(([key])=>act[key]===100)?100:99, Math.round(
-    categories.reduce((sum, [key]) => sum + act[key], 0) / categories.length,
-  ));
-}
+import { readiness, categories } from "@/lib/concert-readiness";
+
 type Act = BackstageAct & {
   materials: { id: string; name: string; bytes: number }[];
 };

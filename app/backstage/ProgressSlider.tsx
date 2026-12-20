@@ -1,6 +1,6 @@
 "use client";
 import { type CSSProperties, useEffect, useState, useTransition } from "react";
-import { progress } from "./actions";
+import { progress, concertProgress } from "./actions";
 
 export default function ProgressSlider({
   id,
@@ -8,12 +8,14 @@ export default function ProgressSlider({
   label,
   initial,
   disabled,
+  concert = false,
 }: {
   id: string;
   field: string;
   label: string;
   initial: number;
   disabled: boolean;
+  concert?: boolean;
 }) {
   const [value, setValue] = useState(initial);
   const [pending, startTransition] = useTransition();
@@ -29,7 +31,7 @@ export default function ProgressSlider({
       style={{"--level":value+"%"} as CSSProperties}
       action={(data) =>
         startTransition(async () => {
-          await progress(data);
+          await (concert ? concertProgress(data) : progress(data));
         })
       }
     >
