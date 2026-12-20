@@ -88,7 +88,7 @@ export default function MapEditor({
         </label>
         <div className="map-fields">
           <label className="admin-field">
-            Цвет маршрутов
+            {atlas.scope === "journey" ? "Цвет точек и маршрута" : "Цвет точек"}
             <input
               type="color"
               value={draft.color}
@@ -106,14 +106,16 @@ export default function MapEditor({
               onChange={(e) => patch({ speed: +e.target.value })}
             />
           </label>
-          <label>
-            <input
-              type="checkbox"
-              checked={draft.routes}
-              onChange={(e) => patch({ routes: e.target.checked })}
-            />{" "}
-            Показывать маршруты
-          </label>
+          {atlas.scope === "journey" && (
+            <label>
+              <input
+                type="checkbox"
+                checked={draft.routes}
+                onChange={(e) => patch({ routes: e.target.checked })}
+              />{" "}
+              Показывать маршрут
+            </label>
+          )}
         </div>
         <div className="map-fields">
           <label className="admin-field">
@@ -167,7 +169,7 @@ export default function MapEditor({
               />
             </label>
             <label className="admin-field">
-              Код флага · RU, CN, FR
+              Код страны · RU, CN, FR
               <input
                 value={p.countryCode}
                 maxLength={2}

@@ -5,7 +5,7 @@ export const clamp = (n: number, a: number, b: number) =>
 export const wrap = (v: number) => ((((v + 180) % 360) + 360) % 360) - 180;
 export type Camera = { lon: number; lat: number; zoom: number };
 export const home = (flat: boolean, scope: Atlas["scope"]) => ({
-  lat: flat ? 0 : scope === "journey" ? 53 : 46,
+  lat: flat ? 0 : scope === "journey" ? 21 : 46,
   lon: flat ? 0 : scope === "journey" ? 82 : 47,
   zoom: 1,
 });
@@ -148,9 +148,9 @@ export function arc(a: GlobeStop, b: GlobeStop) {
         1,
       ),
     );
-  return Array.from({ length: 65 }, (_, i) => {
-    const t = i / 64,
-      h = Math.sin(Math.PI * t) * Math.min(0.13, angle * 0.15);
+  return Array.from({ length: 129 }, (_, i) => {
+    const t = i / 128,
+      h = Math.sin(Math.PI * t) * Math.min(0.075, angle * 0.09);
     const [x, y, z] = u.map(
       (n, j) => n * Math.sin((1 - t) * angle) + v[j] * Math.sin(t * angle),
     );

@@ -10,7 +10,7 @@ import {
   type Camera,
 } from "./earth";
 import type { Atlas, GlobeStop } from "@/lib/atlas";
-import CountryFlag from "./CountryFlag";
+
 import { useTranslate } from "./LocaleProvider";
 
 export default function EarthStage({
@@ -80,14 +80,16 @@ export default function EarthStage({
       H = 0,
       quick = false;
     const base = atlas.points.find((p) => p.id === "venue");
-    const lines = atlas.routes
-      ? atlas.points.flatMap((p, i) => {
-          const b = atlas.scope === "journey" ? atlas.points[i + 1] : base;
-          return b && p !== b && (p.lat !== b.lat || p.lon !== b.lon)
-            ? [{ p, b, path: arc(p, b) }]
-            : [];
-        })
-      : [];
+    const journey = atlas.scope === "journey";
+    const lines =
+      journey && atlas.routes
+        ? atlas.points.flatMap((p, i) => {
+            const b = atlas.points[i + 1];
+            return b && p !== b && (p.lat !== b.lat || p.lon !== b.lon)
+              ? [{ p, b, path: arc(p, b) }]
+              : [];
+          })
+        : [];
     function resize() {
       W = el.clientWidth;
       H = el.clientHeight;
@@ -147,17 +149,15 @@ export default function EarthStage({
       const project = geometry(c, flat, W, H);
       ink.clearRect(0, 0, W, H);
       ink.save();
+      ink.lineCap = "round";
+      ink.lineJoin = "round";
       for (const { p, b, path } of lines) {
-        const hot = selected === p || (selected === b && b !== base);
-        ink.strokeStyle = p.color || atlas.color;
-        ink.globalAlpha = hot ? 1 : selected && selected !== base ? 0.34 : 0.86;
-        ink.lineWidth = hot ? 2.3 : 1.35;
-        ink.shadowBlur = hot ? 10 : 4;
-        ink.shadowColor = p.color || atlas.color;
-        ink.beginPath();
+        const color = p.color || atlas.color;
+        const hot = !selected || selected === p || selected === b;
+        const trail = path.map((step) => project(step, step.h));
         let prev: number | undefined;
-        for (const step of path) {
-          const [x, y, z] = project(step, step.h);
+        ink.beginPath();
+        for (const [x, y, z] of trail) {
           if (z <= 0) {
             prev = undefined;
             continue;
@@ -167,7 +167,36 @@ export default function EarthStage({
           else ink.lineTo(x, y);
           prev = x;
         }
+        // A dark edge keeps the path readable over snow and sunlit clouds.
+        ink.globalAlpha = hot ? 0.68 : 0.25;
+        ink.lineWidth = 4;
+        ink.strokeStyle = "#071932";
         ink.stroke();
+        ink.globalAlpha = hot ? 1 : 0.45;
+        ink.strokeStyle = color;
+        ink.lineWidth = 2;
+        ink.shadowColor = color;
+        ink.shadowBlur = 6;
+        ink.stroke();
+        ink.shadowBlur = 0;
+        if (!flat && !paused && !selected && !reduced.current && atlas.speed) {
+          const progress = (now % 6200) / 5400;
+          if (progress < 1) {
+            const index = progress * (trail.length - 1),
+              k = Math.floor(index),
+              t = index - k;
+            const [x, y, z] = trail[k],
+              [nx, ny, nz] = trail[k + 1];
+            if (z > 0 && nz > 0) {
+              ink.beginPath();
+              ink.arc(x + (nx - x) * t, y + (ny - y) * t, 2.7, 0, Math.PI * 2);
+              ink.fillStyle = "#fff";
+              ink.shadowBlur = 10;
+              ink.fill();
+              ink.shadowBlur = 0;
+            }
+          }
+        }
       }
       ink.restore();
       const occupied: number[][] = [];
@@ -188,29 +217,27 @@ export default function EarthStage({
         if (pin.hidden) continue;
         let a = x,
           b = y;
-        for (let j = 0; j < 90; j++) {
-          const r = 10 * Math.sqrt(j);
-          a = clamp(x + r * Math.cos(j * 2.4), 20, W - 20);
-          b = clamp(y + r * Math.sin(j * 2.4), 18, H - 18);
-          if (
-            occupied.every(
-              ([u, v]) => Math.abs(a - u) > 38 || Math.abs(b - v) > 32,
-            )
-          )
-            break;
+        if (!journey) {
+          // Spread only overlapping dots. Route endpoints always stay at their coordinates.
+          for (let j = 0; j < 90; j++) {
+            const r = 6 * Math.sqrt(j);
+            a = clamp(x + r * Math.cos(j * 2.4), 9, W - 9);
+            b = clamp(y + r * Math.sin(j * 2.4), 9, H - 9);
+            if (occupied.every(([u, v]) => Math.hypot(a - u, b - v) > 17))
+              break;
+          }
+          occupied.push([a, b]);
         }
-        occupied.push([a, b]);
-        if (Math.hypot(a - x, b - y) > 5) {
-          ink.strokeStyle = "#ffffff99";
-          ink.lineWidth = 1;
-          ink.beginPath();
-          ink.moveTo(x, y);
-          ink.lineTo(a, b);
-          ink.stroke();
-          ink.fillStyle = p.color || atlas.color;
-          ink.beginPath();
-          ink.arc(x, y, 2.4, 0, 2 * Math.PI);
-          ink.fill();
+        if (journey) {
+          const label = pin.firstElementChild as HTMLElement | null;
+          if (label) {
+            const margin = label.offsetWidth / 2 + 5;
+            label.style.transform =
+              "translateX(" + (clamp(x, margin, W - margin) - x) + "px)";
+            label.dataset.above = String(
+              y > H - 46 || (i % 2 === 0 && y >= 46),
+            );
+          }
         }
         pin.style.setProperty(
           "transform",
@@ -319,16 +346,16 @@ export default function EarthStage({
             ref={(el) => {
               pins.current[i] = el;
             }}
-            style={{ borderColor: p.color || atlas.color }}
+            style={{ color: p.color || atlas.color }}
             aria-label={name(p)}
             title={name(p)}
             aria-pressed={p === selected}
             onClick={() => choose(p)}
           >
-            {p.countryCode ? (
-              <CountryFlag code={p.countryCode} />
-            ) : (
-              <span>●</span>
+            {atlas.scope === "journey" && (
+              <span className="earth-city" data-above={i % 2 === 0}>
+                {name(p)}
+              </span>
             )}
           </button>
         ))}

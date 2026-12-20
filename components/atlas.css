@@ -141,39 +141,69 @@
   filter: drop-shadow(0 0 7px #75bdff88)
     drop-shadow(0 0 20px color-mix(in srgb, var(--atlas) 35%, transparent));
 }
+
 .atlas .earth-pin {
   position: absolute;
   top: 0;
   left: 0;
   padding: 0;
-  width: 31px;
-  height: 23px;
+  width: 18px;
+  height: 18px;
   min-height: 0;
-  border: 2px solid;
-  border-radius: 7px;
-  box-shadow:
-    0 2px 6px #000b,
-    0 0 10px var(--atlas);
-  background: #121528;
+  background: transparent;
+  border-radius: 50%;
+  transition: none !important;
+  touch-action: manipulation;
 }
 .atlas .earth-pin[hidden],
 .atlas .earth-pin:not([style*="transform"]) {
   display: none;
 }
+.atlas .earth-pin::before,
+.atlas-dot {
+  content: "";
+  display: block;
+  width: 9px;
+  height: 9px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: currentColor;
+  border: 1.5px solid white;
+  box-shadow:
+    0 0 0 2px #0e1028ab,
+    0 0 9px 2px currentColor;
+}
+.atlas .earth-pin[data-hub="true"]::before,
+.atlas .earth-pin:has(.earth-city)::before {
+  width: 12px;
+  height: 12px;
+  box-shadow:
+    0 0 0 2px #0e1028a6,
+    0 0 0 4px #ffffff57,
+    0 0 14px 3px currentColor;
+}
 .atlas .earth-pin:is(:hover, [aria-pressed="true"], :focus-visible) {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
+  outline: 2px solid white;
+  outline-offset: 1px;
   z-index: 2;
 }
-.atlas .earth-pin img.country-flag {
-  position: static;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none;
-  object-fit: fill;
-  border-radius: 5px;
-  margin: 0;
-  transform: none;
+.earth-city {
+  position: absolute;
+  top: calc(100% + 6px);
+  color: white;
+  background: #060f20e8;
+  border: 1px solid #ffffff47;
+  padding: 5px 9px;
+  white-space: nowrap;
+  font-size: clamp(11px, 1vw, 13px);
+  line-height: 1.25;
+  font-weight: 600;
+  border-radius: 9px;
+  box-shadow: 0 3px 12px #02061c44;
+}
+.earth-city[data-above="true"] {
+  top: auto;
+  bottom: calc(100% + 6px);
 }
 .earth-status {
   position: absolute;
@@ -226,7 +256,7 @@
 }
 .atlas .atlas-list button {
   display: grid;
-  grid-template-columns: 30px 1fr 16px;
+  grid-template-columns: 16px 1fr 16px;
   width: 100%;
   gap: 12px;
   padding: 12px 6px;
@@ -246,16 +276,6 @@
   font-weight: 400;
   font-size: 13px;
   margin-top: 3px;
-}
-.atlas .atlas-panel img.country-flag {
-  position: static;
-  display: inline-block;
-  width: 28px !important;
-  height: 19px !important;
-  border-radius: 4px;
-  object-fit: fill;
-  margin: 0;
-  vertical-align: middle;
 }
 .atlas .atlas-back {
   padding-inline: 10px;
@@ -306,22 +326,6 @@
 
 .atlas-frame {
   scroll-margin-top: 135px;
-}
-.atlas .earth-pin {
-  transition: none !important;
-  touch-action: manipulation;
-}
-.atlas .earth-pin::after {
-  content: "";
-  position: absolute;
-  inset: -6px;
-}
-.atlas .earth-pin[data-hub="true"] {
-  outline: 2px solid white;
-  outline-offset: 3px;
-}
-.atlas .earth-pin img {
-  pointer-events: none;
 }
 .atlas .atlas-panel .atlas-list button {
   font-weight: 500;

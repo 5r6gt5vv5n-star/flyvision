@@ -6,7 +6,7 @@ import type { Atlas, GlobeStop } from "@/lib/atlas";
 import { publicText } from "@/lib/public-language";
 import { useLocale, useTranslate } from "./LocaleProvider";
 import { SiteText, SiteValue } from "./VisualContent";
-import CountryFlag from "./CountryFlag";
+
 import MediaSlot from "./MediaSlot";
 import "./atlas.css";
 const Stage = dynamic(() => import("./EarthStage"), {
@@ -196,12 +196,7 @@ export default function ConcertGlobe({
                           ? t("Точка на карте", "Location")
                           : t("Гости концерта", "Concert guests")}
               </small>
-              <h3>
-                {selected.countryCode && (
-                  <CountryFlag code={selected.countryCode} />
-                )}{" "}
-                {name(selected)}
-              </h3>
+              <h3>{name(selected)}</h3>
               <p>{subtitle(selected)}</p>
               {selected.href && (
                 <Link className="atlas-link" href={selected.href}>
@@ -241,11 +236,11 @@ export default function ConcertGlobe({
               <div className="atlas-list">
                 {matches.map((p) => (
                   <button type="button" key={p.id} onClick={() => choose(p)}>
-                    {p.countryCode ? (
-                      <CountryFlag code={p.countryCode} />
-                    ) : (
-                      <span>●</span>
-                    )}
+                    <i
+                      aria-hidden="true"
+                      className="atlas-dot"
+                      style={{ color: p.color || atlas.color }}
+                    />
                     <span>
                       {name(p)}
                       <small>{subtitle(p)}</small>
