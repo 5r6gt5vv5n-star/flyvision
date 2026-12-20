@@ -22,11 +22,25 @@ const settingAliases=new Map(editableHeroFields.flatMap(field=>{
 }));
 export const visualStorageKey=(id:string)=>settingAliases.get(id)??id;
 const additionalHomeFields:VisualField[]=[{id:"visual:text:china.home.calendar",kind:"text",page:"/china-2027",label:"Навигация · календарь",initial:"Календарь",english:"Calendar"},{id:"visual:text:china.home.news",kind:"text",page:"/china-2027",label:"Навигация · новости",initial:"Новости",english:"News"}];
+const newTextFields:VisualField[]=[
+  {id:"visual:text:concert.readiness.title",kind:"text",page:"/china-2027",label:"Готовность · заголовок",initial:"Готовность концерта",english:"Concert readiness"},
+  {id:"visual:text:concert.readiness.note",kind:"text",page:"/china-2027",label:"Готовность · пояснение",initial:"Общий процент рассчитывается по всем направлениям подготовки.",english:"Average across all preparation areas."},
+  {id:"visual:text:archive.guest.back",kind:"text",page:"/flyvision-2026/akylas-ferto",pages:["/flyvision-2026/bzikebi","/flyvision-2026/lady-gaga"],label:"Кнопка возврата к гостям",initial:"Гости концерта",english:"Concert guests"},
+  {id:"visual:text:venue.city",kind:"text",page:"/venue",label:"Место проведения · город",initial:"Китай / Пекин",english:"China / Beijing"},
+  {id:"visual:text:venue.city.zh",kind:"text",page:"/venue",label:"Город на китайском",initial:"中国 / 北京"},
+  {id:"visual:text:venue.contacts",kind:"text",page:"/venue",label:"Заголовок контактов",initial:"Адрес и контакты",english:"Address and contact"},
+  {id:"visual:text:venue.address.english",kind:"text",page:"/venue",label:"Адрес на английском",initial:"Russia, Ulyanovsk, Center for Children’s Creativity No. 2"},
+  {id:"visual:text:venue.address.zh",kind:"text",page:"/venue",label:"Адрес на китайском",initial:"俄罗斯，乌里扬诺夫斯克市，第二儿童创意中心"},
+  {id:"visual:text:venue.phone",kind:"text",page:"/venue",label:"Номер телефона",initial:"+86 137 1629 3796"},
+  {id:"visual:text:venue.contact.button",kind:"text",page:"/venue",label:"Кнопка связи с командой",initial:"Связаться с командой",english:"Contact the team"},
+  {id:"visual:text:venue.calendar.button",kind:"text",page:"/venue",label:"Кнопка календаря",initial:"Календарь",english:"Calendar"},
+  {id:"visual:text:china.calendar.location",kind:"text",page:"/china-2027/calendar",label:"Информация о месте проведения",initial:"Flyvision в Пекине · 2027 · Ульяновск, ЦДТ №2",english:"Flyvision in Beijing · 2027 · Ulyanovsk, Center for Children’s Creativity No. 2"},
+];
 const voteAppearanceFields:VisualField[]=[
   ["card","Цвет карточек участников","#2a2433"], ["border","Границы карточек","#64536d"], ["button","Цвет кнопок голосования","#8969dc"], ["buttonText","Текст кнопок","#ffffff"],
   ["dialog","Фон окна подтверждения и ожидания","#241d2a"], ["results","Фон строк результатов","#2a2433"], ["countdown","Цифры обратного отсчёта","#f7f5fa"], ["muted","Второстепенный текст","#c0b9cb"],
 ].map(([key,label,initial])=>({id:`visual:color:vote:${key}`,kind:"color",page:"/vote",label,initial}));
-const catalog=[...(fields as VisualField[]),...editableHeroFields,...additionalHomeFields,...voteAppearanceFields].map(field => {
+const catalog=[...(fields as VisualField[]),...editableHeroFields,...additionalHomeFields,...newTextFields,...voteAppearanceFields].map(field => {
   if(field.kind!=="text" || field.english) return field;
   const english=publicText(field.initial,"en");
   return english===field.initial?field:{...field,english};

@@ -3163,15 +3163,17 @@
     "id": "visual:text:value:app_venue_page:o6n0w",
     "kind": "text",
     "page": "/venue",
-    "label": "Площадка",
-    "initial": "Площадка"
+    "label": "Заголовок вкладки браузера",
+    "initial": "Место проведения · Пекин 2027",
+    "english": "Venue · Beijing 2027"
   },
   {
     "id": "visual:text:value:app_venue_page:fj7x81",
     "kind": "text",
     "page": "/venue",
-    "label": "Информация о месте проведения следующего выпуска Flyvision.",
-    "initial": "Информация о месте проведения следующего выпуска Flyvision."
+    "label": "Описание страницы в поиске",
+    "initial": "Информация о месте проведения концерта и контактах.",
+    "english": "Concert venue information and contacts."
   },
   {
     "id": "visual:text:app_venue_page:1we7wkn",

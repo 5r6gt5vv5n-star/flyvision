@@ -27,7 +27,7 @@ export default async function AdminDashboard() {
         </Link>
       </div>
       <nav className="panel-shortcuts" aria-label="Быстрые действия">
-        <Link href="/admin/site">Изменить сайт</Link>
+        <Link href="/admin/pages/text">Изменить тексты сайта</Link>
         <Link href="/admin/materials">Добавить фото</Link>
         <Link href="/admin/backstage">Назначить роли</Link>
         <Link href="/backstage?section=voting">Управлять голосованием <LinkArrow/></Link>

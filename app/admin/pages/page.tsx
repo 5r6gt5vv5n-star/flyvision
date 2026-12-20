@@ -38,8 +38,9 @@ export default async function Pages() {
   }
   const hidden = new Set(settings.filter(s=>s.value===false).map(s=>s.key));
   return <AdminShell email={admin.email} active="pages"><AdminPageHeading title="Видимость страниц" description="Скрытая страница остаётся доступной по адресу и показывает сообщение о скором появлении информации."/>
+    <div className="panel-shortcuts"><Link href="/admin/pages/text">Редактировать тексты страниц</Link></div>
     <section className="admin-panel-card"><div className="backstage-table-scroll"><table className="backstage-data-table page-visibility-table"><thead><tr><th>Страница</th><th>Статус</th><th>Действие</th></tr></thead><tbody>
-      {[...pages].map(([path,label])=>{const visible=!hidden.has(visibilityKey(path));return <tr key={path}><td><Link href={path} target="_blank">{label} <LinkArrow/></Link><small>{path}</small></td><td><span className={`admin-pill${visible?" admin-pill--unread":""}`}>{visible?"На сайте":"Скоро"}</span></td><td><form action={changeVisibility.bind(null,path,!visible)}><button className="admin-secondary-button">{visible?"Скрыть":"Показать"}</button></form></td></tr>;})}
+      {[...pages].map(([path,label])=>{const visible=!hidden.has(visibilityKey(path));return <tr key={path}><td><Link href={path} target="_blank">{label} <LinkArrow/></Link><small>{path}</small></td><td><span className={`admin-pill${visible?" admin-pill--unread":""}`}>{visible?"На сайте":"Скоро"}</span></td><td><div className="page-edit-actions"><Link className="admin-secondary-button" href={`/admin/pages/text?page=${encodeURIComponent(path)}`}>Изменить текст</Link><form action={changeVisibility.bind(null,path,!visible)}><button className="admin-secondary-button">{visible?"Скрыть":"Показать"}</button></form></div></td></tr>;})}
     </tbody></table></div></section>
   </AdminShell>;
 }

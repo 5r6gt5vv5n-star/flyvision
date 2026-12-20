@@ -9,6 +9,8 @@ export default function ProgressSlider({
   initial,
   disabled,
   concert = false,
+  color,
+  description,
 }: {
   id: string;
   field: string;
@@ -16,6 +18,8 @@ export default function ProgressSlider({
   initial: number;
   disabled: boolean;
   concert?: boolean;
+  color?: string;
+  description?: string;
 }) {
   const [value, setValue] = useState(initial);
   const [pending, startTransition] = useTransition();
@@ -28,7 +32,7 @@ export default function ProgressSlider({
       data-field={field}
       data-dirty={value!==initial}
       data-complete={value===100}
-      style={{"--level":value+"%"} as CSSProperties}
+      style={{"--level":value+"%", ...(color ? {"--tint":value===100?"#76e3bd":color} : {})} as CSSProperties}
       action={(data) =>
         startTransition(async () => {
           await (concert ? concertProgress(data) : progress(data));
@@ -54,6 +58,7 @@ export default function ProgressSlider({
           disabled={disabled || pending}
         />
       </label>
+      {description && <p className="readiness-description">{description}</p>}
       <small aria-live="polite">{value!==initial?"Изменения не сохранены":value===100?"Готово":value===0?"Ещё не начато":"В работе"}</small>
       {!disabled && (
         <button

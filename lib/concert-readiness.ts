@@ -19,27 +19,68 @@ export function readiness(act: ActReadiness) {
   return average(categories.map(([key]) => act[key]));
 }
 
-export const concertCategories = [
-  { key: "equipment", ru: "Оборудование", en: "Equipment" },
-  { key: "materials", ru: "Материалы", en: "Materials" },
-  { key: "script", ru: "Сценарий", en: "Script" },
-  { key: "music", ru: "Музыка", en: "Music" },
-  { key: "video", ru: "Видео", en: "Video" },
-  { key: "organization", ru: "Организационная подготовка", en: "Organization" },
-] as const;
+const defaultCategories = [
+  { key: "equipment", ru: "Оборудование", en: "Equipment", color: "#87ccff" },
+  { key: "materials", ru: "Материалы", en: "Materials", color: "#f3a5c5" },
+  { key: "script", ru: "Сценарий", en: "Script", color: "#ffb378" },
+  { key: "music", ru: "Музыка", en: "Music", color: "#c3a5ff" },
+  { key: "video", ru: "Видео", en: "Video", color: "#94c8fb" },
+  { key: "organization", ru: "Организационная подготовка", en: "Organization", color: "#e7cc88" },
+];
 
 export const concertReadinessPrefix = "private:concert-readiness:china-2027:";
+export const concertCategoryPrefix = "private:concert-readiness-category:china-2027:";
+
+export type ConcertCategory = {
+  key: string;
+  ru: string;
+  en: string;
+  color: string;
+  description: string;
+  enabled: boolean;
+};
+
+export function validCategoryKey(key: string) {
+  return defaultCategories.some(category => category.key === key) ||
+    /^custom-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(key);
+}
+
+function parseCategory(key: string, value: unknown): ConcertCategory | null {
+  if (!validCategoryKey(key) || !value || typeof value !== "object" || Array.isArray(value)) return null;
+  const row = value as Record<string, unknown>;
+  if (typeof row.ru !== "string" || !row.ru.trim() || typeof row.en !== "string" ||
+      typeof row.color !== "string" || !/^#[0-9a-f]{6}$/i.test(row.color) ||
+      typeof row.enabled !== "boolean" || typeof row.description !== "string") return null;
+  return { key, ru: row.ru, en: row.en || row.ru, color: row.color, description: row.description, enabled: row.enabled };
+}
+
+export async function getConcertCategories(): Promise<ConcertCategory[]> {
+  const rows = await prisma.siteSetting.findMany({
+    where: { key: { startsWith: concertCategoryPrefix } },
+    orderBy: { key: "asc" },
+  });
+  const result = new Map(defaultCategories.map(item => [
+    item.key, { ...item, description: "", enabled: true },
+  ]));
+  for (const row of rows) {
+    const key = row.key.slice(concertCategoryPrefix.length);
+    const category = parseCategory(key, row.value);
+    if (category) result.set(key, category);
+  }
+  return [...result.values()];
+}
 
 export async function getConcertReadiness() {
-  const [acts, settings] = await Promise.all([
+  const [acts, settings, configured] = await Promise.all([
     prisma.backstageAct.findMany({
       where: { archived: false, deletedAt: null },
       select: { music: true, dance: true, costume: true, character: true },
     }),
     prisma.siteSetting.findMany({ where: { key: { startsWith: concertReadinessPrefix } } }),
+    getConcertCategories(),
   ]);
   const numbers = average(acts.map(readiness));
-  const items = concertCategories.map(category => {
+  const items = configured.filter(category => category.enabled).map(category => {
     const saved = settings.find(item => item.key === concertReadinessPrefix + category.key)?.value;
     const value = typeof saved === "number" && Number.isInteger(saved) && saved >= 0 && saved <= 100 ? saved : 0;
     return { ...category, value };

@@ -211,7 +211,7 @@ export default async function Backstage({
                   </div>
                 ))}
               </div>
-              <ConcertReadiness data={preparation} />
+              <ConcertReadiness data={preparation} configure={session.number === 0} />
               <section className="admin-panel-card">
                 <h2>Объявления команды</h2>
                 <p className="backstage-announcement">
@@ -269,7 +269,7 @@ export default async function Backstage({
               </div>
             </>
           )}
-          {activeSection === "readiness" && <ConcertReadiness data={preparation} editable={session.number === 0}/> }
+          {activeSection === "readiness" && <ConcertReadiness data={preparation} editable={session.number === 0} configure={session.number === 0}/> }
           {activeSection === "concert" && <ConcertOverview plan={plan} acts={active} />}
           {(activeSection === "acts" || activeSection === "archive") && (
             <ActForms

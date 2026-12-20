@@ -171,7 +171,7 @@ export default async function AdminBackstage() {
         title="Backstage"
         description="Доступы команды, объявления и модерация."
       />
-      <ConcertReadiness data={await getConcertReadiness()} editable />
+      <ConcertReadiness data={await getConcertReadiness()} editable configure />
       <RoomManager acts={acts} slots={slots}/>
       <section className="admin-panel-card">
         <h2>Общее объявление</h2>

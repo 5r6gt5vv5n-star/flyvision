@@ -38,7 +38,7 @@ export async function getVisualRecords():Promise<{fields:VisualField[];values:Vi
     add({...base,property:"titleI18n",localized:true,required:true},"text",page,"Заголовок выпуска",event.titleI18n);
     add({...base,property:"descriptionI18n",localized:true},"text",page,"Описание выпуска",event.descriptionI18n);
     add({...base,property:event.conceptCity?"conceptCity":"city",required:true},"text",page,event.conceptCity?"Город айдентики":"Город проведения",event.conceptCity||event.city);
-    add({...base,property:"venue"},"text",page,"Площадка",event.venue);
+    add({...base,property:"venue"},"text",page,"Площадка",event.venue,event.slug==="china-2027"?["/venue"]:undefined);
     add({...base,property:"heroUrl"},"background",page,"Фотография выпуска",event.heroUrl);
     add({...base,property:"logoUrl"},"image",page,"Логотип выпуска",event.logoUrl);
     add({...base,property:"accent"},"color",page,"Цвет оформления выпуска",event.accent);
