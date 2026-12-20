@@ -9,6 +9,7 @@ export const adminGroups = [
     ["content", "Главная страница", "Черновики, версии и публикация"],
     ["pages/text", "Тексты страниц", "Редактировать надписи и описания"],
     ["pages", "Видимость страниц", "Показать страницу или поставить заглушку"],
+    ["maps","Карты и глобус","Точки, маршруты и вращение Земли"],
     ["news", "Новости", "Создать или изменить публикацию"],
     ["media", "Медиатека", "Видео и материалы выпусков"],
     ["materials", "Недостающие фото", "Найти и заполнить пустые карточки"],
@@ -31,6 +32,7 @@ export const adminGroups = [
 export const adminHref = (key:string) => key==="overview" ? "/admin" : "/admin/"+(key==="people"?"participants":key);
 
 const paths: Record<string, string> = {
+  maps:"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2Q3 12 12 22Q21 12 12 2",
   overview: "M3 3h7v7H3z M14 3h7v7h-7z M14 14h7v7h-7z M3 14h7v7H3z",
   show: "M4 5h16v14H4z M8 9h8 M8 13h5 M8 16h8",
   pages: "M3 5h18v14H3z M7 12l3 3 7-7",

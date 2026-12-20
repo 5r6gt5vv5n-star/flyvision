@@ -407,9 +407,9 @@ body:has(.fv-header) img[src$="/flyvision-logo.png"],body:has(.fv-header) img[sr
 .fv-hero .fv-hero-caption{z-index:2;color:#fff;opacity:.8;}
 .fv-header .fv-search-icon,.fv-header .fv-menu-toggle{background:#ffffff0b;}
 .fv-header .fv-mobile-menu-tabs button{background:#ffffff0c;}
-body:has(.fv-header):not(:has(.admin-shell)) main button:not(.fv-menu-toggle):not(.fv-menu-backdrop){font-weight:700;border-width:0;color:white;background:color-mix(in srgb,var(--glass,#655884) 40%,transparent);box-shadow:none;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:background .28s,transform .28s,color .28s;}
-body:has(.fv-header):not(:has(.admin-shell)) main button:not(:disabled):is(:hover,:focus-visible,[aria-pressed=true],.active,.selected){outline:0;box-shadow:none;background:color-mix(in srgb,var(--glass,#655884) 65%,transparent);transform:translateY(-2px);}
-body:has(.fv-header--china):not(:has(.admin-shell)) main button:not(:disabled):is(:hover,:focus-visible,[aria-pressed=true],.active,.selected){color:var(--fv-accent,#ffd661);}
+body:has(.fv-header):not(:has(.admin-shell)) main button:not(:where(.atlas *)):not(.fv-menu-toggle):not(.fv-menu-backdrop){font-weight:700;border-width:0;color:white;background:color-mix(in srgb,var(--glass,#655884) 40%,transparent);box-shadow:none;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:background .28s,transform .28s,color .28s;}
+body:has(.fv-header):not(:has(.admin-shell)) main button:not(:where(.atlas *)):not(:disabled):is(:hover,:focus-visible,[aria-pressed=true],.active,.selected){outline:0;box-shadow:none;background:color-mix(in srgb,var(--glass,#655884) 65%,transparent);transform:translateY(-2px);}
+body:has(.fv-header--china):not(:has(.admin-shell)) main button:not(:where(.atlas *)):not(:disabled):is(:hover,:focus-visible,[aria-pressed=true],.active,.selected){color:var(--fv-accent,#ffd661);}
 body:has(.fv-header) :is(.privacy-card,.participants-edition-card,.countdown-card,.orbit-detail,.fv-media-card,.signature-editorial-card){border-width:0;}
 body:has(.fv-header) :is(.journey-stats>div,.journey-history a,.signature-footer-bottom){border-bottom-width:3px;}
 @media(max-width:850px){.visual-editor-publish{top:auto;position:static;}}

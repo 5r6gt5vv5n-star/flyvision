@@ -1,3 +1,4 @@
+import {getAtlas} from "@/lib/atlas-server";
 import {localizePublicMetadata} from "@/lib/public-metadata";
 
 import {publicText} from "@/lib/public-language";
@@ -13,5 +14,5 @@ export default async function ChinaParticipants(){
   const uiLocale=await getLocale();
 
  const people=await getPublishedParticipants("china-2027");
- return <ParticipantViews people={people} slug="china-2027" title={publicText("География Flyvision China 2027",uiLocale)}/>;
+ return <ParticipantViews atlas={await getAtlas("participants")} people={people} slug="china-2027" title={publicText("География Flyvision China 2027",uiLocale)}/>;
 }
