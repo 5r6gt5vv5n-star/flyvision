@@ -18,7 +18,6 @@ const pages = [
   { href: "/china-2027/about", title: "О выпуске Flyvision в Пекине", kind: "Раздел" },
   { href: "/china-2027/calendar", title: "Календарь концерта 2027", kind: "Раздел" },
   { href: "/china-2027/news", title: "Новости выпуска 2027", kind: "Раздел" },
-  { href: "/china-2027#concert-readiness", title: "Готовность концерта 2027", kind: "Раздел" },
   { href: "/venue", title: "Место проведения и адрес площадки", kind: "Раздел" },
   { href: "/tickets", title: "Билеты · Сувенирный билет", kind: "Раздел" },
   { href: "/history-concerts", title: "История концертов", kind: "Раздел" },

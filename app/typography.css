@@ -362,15 +362,6 @@ body .admin-shell .concert-readiness .backstage-slider input[type=range] {
 }
 .concert-readiness .backstage-slider[data-dirty=true] button {background:var(--tint);color:#20172b;}
 .concert-readiness .backstage-slider button:disabled {background:#35353e;color:#b9b8c5;opacity:1;}
-.public-concert-readiness {
-  --readiness-accent:#ffcf91;
-  margin-block:24px 60px;
-  padding:clamp(18px,4vw,36px);
-  background:linear-gradient(135deg,#40202a,#24191f);
-  border:1px solid #ffffff24;
-  border-radius:24px;
-}
-.public-concert-readiness .readiness-item {background:#ffffff08;border-color:#ffffff20;}
 @media(max-width:540px) {
   .concert-readiness .readiness-grid {grid-template-columns:minmax(0,1fr);}
 }
