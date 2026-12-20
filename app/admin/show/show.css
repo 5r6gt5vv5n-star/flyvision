@@ -14,3 +14,13 @@
 @media(max-width:1000px){.show-columns{grid-template-columns:1fr;}.show-metrics{grid-template-columns:repeat(2,minmax(0,1fr));}} @media(max-width:620px){.show-performance-grid,.show-command-grid{grid-template-columns:1fr;}.show-card,.show-metrics>div{padding:14px;}.show-metrics strong{font-size:21px;}.show-time-list>div{grid-template-columns:70px 1fr 46px;gap:6px;}.show-time-list small{display:none;}}
 @media print{body:has(.show-workspace){background:white!important;color:black!important}.admin-sidebar,.admin-topbar,.show-tabs,.show-actions,.show-heading p{display:none!important}.admin-main{margin:0!important}.show-workspace,.show-card{color:black!important;background:white!important}.show-card{border:0}.show-workspace th,.show-workspace td{color:black!important}.show-table-scroll{overflow:visible}.show-workspace table{font-size:11px}}
 .stage-editor{grid-template-columns:minmax(210px,1fr) minmax(0,2.4fr)}.stage-scene-list-item{display:flex;flex-direction:column;text-align:left;width:100%;margin-top:8px;gap:6px}.stage-scene-list-item.selected{border-color:#9b86d2}.stage-scene-list-item small{opacity:.7}.stage-light-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:10px}.stage-object-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;padding:12px 0;border-bottom:1px solid #9995;align-items:end}.stage-scene-preview{display:block;width:100%;max-width:760px;margin:12px auto}.stage-editor input[type=color]{min-height:36px;width:100%}@media(max-width:850px){.stage-editor{grid-template-columns:1fr}}
+.show-workspace .show-tabs {flex-wrap:wrap}
+.show-workspace .show-tabs :is(a,button) {background:#ffffff08}
+.show-workspace .show-tabs button[aria-current] {background:#45375d;border-color:#ab96ce}
+.show-section-picker {display:none}
+@media(max-width:760px){
+  .show-workspace .show-tabs {display:none}
+  .show-section-picker {display:grid;gap:8px;margin-bottom:18px;color:#c9b8ee}
+  .show-section-picker select {width:100%;min-width:0;min-height:46px;color:white;background:#312b3a;border:1px solid #615474;padding:10px;border-radius:10px}
+  .show-section-picker a {min-height:44px;display:flex;align-items:center;gap:6px}
+}

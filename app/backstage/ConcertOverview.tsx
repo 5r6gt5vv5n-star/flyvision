@@ -58,7 +58,7 @@ export default function ConcertOverview({ plan, acts }: { plan: ShowPlan; acts: 
           ))}
         </div>
         <div className="backstage-table-scroll">
-          <table className="backstage-data-table">
+          <table className="backstage-data-table concert-rows">
             <thead>
               <tr>
                 <th>Начало</th>
@@ -70,10 +70,10 @@ export default function ConcertOverview({ plan, acts }: { plan: ShowPlan; acts: 
             <tbody>
               {summary.schedule.map((c) => (
                 <tr key={c.id}>
-                  <td>{clockLabel(c.start)}</td>
-                  <td>{clockLabel(c.end)}</td>
-                  <td>{c.title}</td>
-                  <td>{durationLabel(c.duration)}</td>
+                  <td data-label="Начало">{clockLabel(c.start)}</td>
+                  <td data-label="Конец">{clockLabel(c.end)}</td>
+                  <td data-label="Эпизод">{c.title}</td>
+                  <td data-label="Время">{durationLabel(c.duration)}</td>
                 </tr>
               ))}
             </tbody>
@@ -135,7 +135,7 @@ export default function ConcertOverview({ plan, acts }: { plan: ShowPlan; acts: 
           Индивидуальные нормативы включены в расчёт.
         </p>
         <div className="backstage-table-scroll">
-          <table className="backstage-data-table">
+          <table className="backstage-data-table concert-rows">
             <thead>
               <tr>
                 <th>Артист</th>
@@ -148,13 +148,13 @@ export default function ConcertOverview({ plan, acts }: { plan: ShowPlan; acts: 
             <tbody>
               {summary.changes.map((c) => (
                 <tr key={c.artist.id + c.previous.id + c.next.id}>
-                  <td>{c.artist.name}</td>
-                  <td>
+                  <td data-label="Артист">{c.artist.name}</td>
+                  <td data-label="Между номерами">
                     {c.previous.title} → {c.next.title}
                   </td>
-                  <td>{durationLabel(c.available)}</td>
-                  <td>{durationLabel(c.required)}</td>
-                  <td>
+                  <td data-label="Доступно">{durationLabel(c.available)}</td>
+                  <td data-label="Требуется">{durationLabel(c.required)}</td>
+                  <td data-label="Статус">
                     {c.conflict
                       ? "Не хватает " + durationLabel(c.required - c.available)
                       : "Достаточно"}

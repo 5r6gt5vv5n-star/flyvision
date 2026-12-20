@@ -126,7 +126,7 @@ export default function GroupsPage() {
         <div className="groups-hero-content">
           <h1 className="groups-hero-title"><SiteText contentId="visual:text:app_flyvision-2026_groups_page:1n7wcg7" fallback={"УЧАСТНИКИ"}/></h1>
           <p className="groups-hero-sub"><SiteText contentId="visual:text:app_flyvision-2026_groups_page:vbxrm1" fallback={"FLYVISION SONG CONTEST 2026"}/></p>
-          <p className="groups-hero-stats"><SiteText contentId="visual:text:app_flyvision-2026_groups_page:uplw6c" fallback={"9 отрядов  ·  9 городов"}/></p>
+          <p className="groups-hero-stats"><SiteText contentId="visual:text:app_flyvision-2026_groups_page:uplw6c" fallback={"9 отрядов"}/></p>
         </div>
         <div className="groups-hero-side">
           <span className="groups-hero-side-line" />

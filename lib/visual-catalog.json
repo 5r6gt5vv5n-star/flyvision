@@ -1,5 +1,12 @@
 [
   {
+    "id": "visual:text:china.calendar.pending",
+    "kind": "text",
+    "page": "/china-2027/calendar",
+    "label": "Дата ещё не назначена",
+    "initial": "Дата и время будут объявлены позже."
+  },
+  {
     "id": "visual:text:value:app_about_page:1xg9ic9",
     "kind": "text",
     "page": "/about",
@@ -992,8 +999,8 @@
     "id": "visual:text:app_flyvision-2026_groups_page:uplw6c",
     "kind": "text",
     "page": "/flyvision-2026/groups",
-    "label": "9 отрядов  ·  9 городов",
-    "initial": "9 отрядов  ·  9 городов"
+    "label": "9 отрядов",
+    "initial": "9 отрядов"
   },
   {
     "id": "visual:text:app_flyvision-2026_groups_page:1h4oq5e",
@@ -2778,8 +2785,8 @@
     "id": "visual:text:app_participants_page:tv2f3e",
     "kind": "text",
     "page": "/participants",
-    "label": "9 отрядов · 9 городов",
-    "initial": "9 отрядов · 9 городов"
+    "label": "9 отрядов",
+    "initial": "9 отрядов"
   },
   {
     "id": "visual:text:app_participants_page:k4efu9",
@@ -2813,8 +2820,8 @@
     "id": "visual:text:app_participants_page:1g57ojq",
     "kind": "text",
     "page": "/participants",
-    "label": "Состав появится после подтверждения участников.",
-    "initial": "Состав появится после подтверждения участников."
+    "label": "Участники конкурса и гости концерта представлены отдельно.",
+    "initial": "Участники конкурса и гости концерта представлены отдельно."
   },
   {
     "id": "visual:text:app_participants_page:1kzgjr",

@@ -434,3 +434,13 @@ a.bs-readiness:hover strong {color:var(--bs-accent)}
   .backstage-shell .backstage-work-act .backstage-info-grid {grid-template-columns:1fr}
   .backstage-slider-grid {grid-template-columns:minmax(0,1fr)}
 }
+@media(max-width:720px){
+  .backstage-shell .backstage-concert-nav {
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));
+    gap:6px;padding:8px;
+  }
+  .backstage-shell .backstage-concert-nav a {
+    display:grid;place-items:center;min-height:44px;padding:6px;
+    white-space:normal;overflow-wrap:anywhere;text-align:center;
+  }
+}
