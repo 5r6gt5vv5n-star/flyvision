@@ -127,3 +127,74 @@ body .team-chat .team-message-actions details button[aria-pressed=true] { box-sh
 }
 
 .panel-shell .panel-start h1,.panel-shell .panel-tasks h2 {font-family:var(--font);font-weight:600;letter-spacing:-.02em}
+
+/* Size figures against the usable width inside each card. */
+.admin-shell .admin-content :is(.backstage-stat-grid,.show-metrics) {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));
+  gap:12px;
+}
+.admin-shell .admin-content :is(.backstage-stat-grid > .backstage-stat,.show-metrics > div,.admin-stat-card) {
+  container-type:inline-size;
+  min-width:0;
+  padding:18px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.admin-shell .admin-content :is(.backstage-stat,.show-metrics > div,.admin-stat-card) > strong {
+  font-size:22px;
+  font-size:clamp(16px,19cqi,28px);
+  font-variant-numeric:tabular-nums;
+  line-height:1.2;
+  letter-spacing:-.02em;
+  margin-top:auto;
+  overflow-wrap:anywhere;
+}
+.admin-shell .admin-content :is(.backstage-stat,.show-metrics > div,.admin-stat-card) > span {
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+.admin-shell .admin-content :is(.admin-panel-card,.admin-record,.show-card,.backstage-info-grid > div,.admin-record-title,.admin-record-body,.admin-section-heading > div,.panel-tasks a) {
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.admin-shell .admin-content :is(input,textarea,select,fieldset,form) { min-width:0; max-width:100%; }
+.admin-shell .admin-content :is(.admin-record-title,.admin-record-title strong,.admin-record-title small) { white-space:normal; }
+.admin-shell .admin-content :is(.admin-primary-button,.admin-secondary-button,.admin-danger-button) {
+  max-width:100%;white-space:normal;overflow-wrap:anywhere;height:auto;
+}
+@media(max-width:720px) {
+  .admin-shell .admin-content :is(.backstage-stat-grid,.show-metrics) {
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+  }
+  .admin-shell .admin-content :is(.backstage-stat-grid > .backstage-stat,.show-metrics > div) { padding:14px 12px; }
+  .admin-shell .admin-content :is(.backstage-stat-grid,.show-metrics) > :last-child:nth-child(odd) {grid-column:1/-1}
+}
+@media(max-width:300px) {
+  .admin-shell .admin-content :is(.backstage-stat-grid,.show-metrics) {grid-template-columns:minmax(0,1fr)}
+}
+.admin-shell .admin-content :is(.admin-image-field,.admin-field:not(.admin-field--check),.admin-material-item form) {
+  min-width:0;
+  grid-template-columns:minmax(0,1fr);
+}
+.admin-shell .admin-content :is(.admin-image-field > *,.admin-file-input input,.admin-image-preview) {
+  min-width:0;
+  max-width:100%;
+}
+.admin-shell .admin-content .admin-file-input { flex-wrap:wrap; align-items:center; }
+.admin-shell .admin-content .admin-file-input input { flex:1 1 200px; width:100%; }
+/* Keep sets of six and eight in complete rows as the sidebar changes width. */
+.admin-shell .admin-content .show-metrics {grid-template-columns:repeat(4,minmax(0,1fr))}
+.admin-shell .admin-content .backstage-concert-workspace .backstage-stat-grid {grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:1410px) {
+  .admin-shell .admin-content .backstage-concert-workspace .backstage-stat-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:1000px) {
+  .admin-shell .admin-content .show-metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:590px) {
+  .admin-shell .admin-content .backstage-concert-workspace .backstage-stat-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:300px) {
+  .admin-shell .admin-content :is(.backstage-concert-workspace .backstage-stat-grid,.show-metrics) {grid-template-columns:minmax(0,1fr)}
+}
