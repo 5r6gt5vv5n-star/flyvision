@@ -74,23 +74,30 @@ export function VisualLayout({pathname,content,canPreview}:{pathname:string;cont
         catch { updateOverlay(null); }
       }
     }
+    const sizeObserver=new ResizeObserver(()=>reposition());
     function choose(event:MouseEvent){
       if(!enabled||!(event.target instanceof Element))return;
       let element:Element|null=event.target;
       while(element&&!(element instanceof HTMLElement))element=element.parentElement;
       if(!(element instanceof HTMLElement)||element===overlay||!document.body.contains(element))return;
-      event.preventDefault();event.stopImmediatePropagation();updateOverlay(element);
+      const marker=element.closest<HTMLElement>("[data-preview-text]");
+      const selected=marker?.parentElement??element;
+      event.preventDefault();event.stopImmediatePropagation();updateOverlay(selected);
+      sizeObserver.disconnect();sizeObserver.observe(selected);
       const elements=[];
-      for(let node:HTMLElement|null=element;node;node=node.parentElement){
+      for(let node:HTMLElement|null=selected;node;node=node.parentElement){
         const label=node.localName+(node.classList.length?" · "+Array.from(node.classList).slice(0,2).join(" "):"");
-        elements.push({selector:elementSelector(node),label,text:(node.innerText||node.getAttribute("alt")||"").trim().slice(0,70)});
+        const direct=node===selected?marker:null;
+        const fields=node.querySelectorAll<HTMLElement>("[data-preview-text]");
+        const field=direct??(fields.length===1&&node.textContent?.trim()===fields[0].textContent?.trim()?fields[0]:null);
+        elements.push({selector:elementSelector(node),label,fieldId:field?.dataset.previewText,fullText:field?.textContent?.trim(),text:(node.innerText||node.getAttribute("alt")||"").trim().slice(0,70)});
         if(node===document.body)break;
       }
       window.parent.postMessage({type:"flyvision-layout-picked",pathname,elements},window.location.origin);
     }
-    function reposition(){ if(highlighted)updateOverlay(highlighted); }
+    function reposition(){ if(highlighted)updateOverlay(highlighted.isConnected?highlighted:null); }
     window.addEventListener("message",receive);document.addEventListener("click",choose,true);window.addEventListener("scroll",reposition,true);window.addEventListener("resize",reposition);
-    return ()=>{window.removeEventListener("message",receive);document.removeEventListener("click",choose,true);window.removeEventListener("scroll",reposition,true);window.removeEventListener("resize",reposition);overlay.remove();};
+    return ()=>{sizeObserver.disconnect();window.removeEventListener("message",receive);document.removeEventListener("click",choose,true);window.removeEventListener("scroll",reposition,true);window.removeEventListener("resize",reposition);overlay.remove();};
   },[pathname,canPreview]);
   return null;
 }

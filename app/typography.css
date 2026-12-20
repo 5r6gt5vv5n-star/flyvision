@@ -475,3 +475,21 @@ body .admin-shell .concert-readiness .backstage-slider input[type=range] {
     background-size:16px;background-position:right 10px center;background-repeat:no-repeat;
   }
 }
+
+.visual-preview .picked-text {
+  display:grid;gap:12px;min-width:0;margin:16px 0;padding:clamp(12px,2vw,20px);
+  border:1px solid #736289;border-radius:16px;background:#282431;scroll-margin-block:180px 24px;
+}
+.picked-text label {display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600}
+.picked-text label small {color:#cdb8ed;font-weight:500}
+.admin-shell .picked-text textarea {
+  width:100%;min-width:0;min-height:100px;padding:12px 14px;resize:vertical;
+  background:#16151a;border:1px solid #62566e;color:white;border-radius:10px;font:inherit;font-size:16px;line-height:1.55;
+}
+.picked-text textarea:focus {outline:2px solid #c9abff;outline-offset:1px}
+.picked-text .visual-field-actions {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.picked-text .visual-field-actions button {min-height:44px}
+.picked-text .visual-field-actions button:disabled {opacity:.55}
+.picked-text [role=status] {color:#e0d4f1;font-size:14px}
+.admin-shell .picked-text .visual-field-actions .admin-primary-button {background:#ddcaff;color:#22192b}
+.admin-shell .picked-text .visual-field-actions .admin-primary-button:disabled {background:#464052;color:#d9d4e0;opacity:1}

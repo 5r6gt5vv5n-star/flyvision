@@ -4,18 +4,22 @@ import LinkArrow from "./LinkArrow";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {VisualLayout} from "./VisualLayout";
-import {useLocale} from "./LocaleProvider";
+import {LocaleProvider,useLocale} from "./LocaleProvider";
 import {publicText} from "@/lib/public-language";
 import {resolveVisualImage,replaceBackgroundUrls,valueId,pageAppearance,pageAppearanceId,pageBackgroundId,visualPage,fieldColorId,type VisualContent} from "@/lib/visual-content";
 
+const PreviewText=createContext(false);
 const Context=createContext<VisualContent>({});
 export function VisualContentProvider({content,children,pages,canPreview=false}:{content:VisualContent;children:ReactNode;pages:string[];canPreview?:boolean}){
   const pathname=usePathname();
+  const locale=useLocale();
+  const [previewLanguage,setPreviewLanguage]=useState<"ru"|"en"|null>(null);
   const [draft,setDraft]=useState<Record<string,string|null>>({});
   useEffect(()=>{
     if(!canPreview||window.parent===window)return;
     function receive(event:MessageEvent){
       if(event.origin!==window.location.origin||event.source!==window.parent||event.data?.type!=="flyvision-visual-preview")return;
+      if(event.data.language==="ru"||event.data.language==="en")setPreviewLanguage(event.data.language);
       if(event.data.changes&&typeof event.data.changes==="object")setDraft(event.data.changes);
     }
     window.addEventListener("message",receive);
@@ -50,7 +54,7 @@ export function VisualContentProvider({content,children,pages,canPreview=false}:
     for(const [key,value] of Object.entries(properties))root.style.setProperty(key,value);
     return ()=>{for(const key of Object.keys(properties))root.style.removeProperty(key);root.removeAttribute("data-visual-page-photo");};
   },[pathname,pages,content,draft]);
-  return <Context.Provider value={resolved}>{children}<VisualLayout pathname={pathname} content={resolved} canPreview={canPreview}/></Context.Provider>;
+  return <Context.Provider value={resolved}><PreviewText.Provider value={!!previewLanguage}><LocaleProvider locale={previewLanguage??locale}>{children}</LocaleProvider></PreviewText.Provider><VisualLayout pathname={pathname} content={resolved} canPreview={canPreview}/></Context.Provider>;
 }
 export function useVisualContent(){return useContext(Context);}
 
@@ -61,20 +65,22 @@ function linkLabel(value: ReactNode) {
   );
 }
 export function SiteText({contentId,fallback}:{contentId:string;fallback:ReactNode}){
-  const content=useVisualContent(),locale=useLocale();
+  const content=useVisualContent(),locale=useLocale(),preview=useContext(PreviewText);
   const localized=locale==="en"?content[contentId+":en"]:undefined;
   const value=localized??content[contentId];
   const text=value===undefined?fallback:typeof fallback==="string"?(fallback.match(/^\s*/)?.[0]??"")+value+(fallback.match(/\s*$/)?.[0]??""):value;
   const display=typeof text==="string"?publicText(text,locale):text;
   const color=content[fieldColorId(contentId)];
+  if(preview&&typeof display==="string")return <span data-preview-text={contentId} style={{display:"contents",color,WebkitTextFillColor:color}}>{linkLabel(display)}</span>;
   return color?<span style={{color,WebkitTextFillColor:color}}>{linkLabel(display)}</span>:<>{linkLabel(display)}</>;
 }
 export function SiteValue({scope,value}:{scope:string;value:ReactNode}){
-  const content=useVisualContent(),locale=useLocale();
+  const content=useVisualContent(),locale=useLocale(),preview=useContext(PreviewText);
   if(typeof value!=="string")return <>{value}</>;
   const id=valueId(scope,value);
   const display=publicText((locale==="en"?content[id+":en"]:undefined)??content[id]??value,locale);
   const color=content[fieldColorId(id)];
+  if(preview&&typeof display==="string")return <span data-preview-text={id} style={{display:"contents",color,WebkitTextFillColor:color}}>{linkLabel(display)}</span>;
   return color?<span style={{color,WebkitTextFillColor:color}}>{linkLabel(display)}</span>:<>{linkLabel(display)}</>;
 }
 

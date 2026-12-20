@@ -1,9 +1,9 @@
 "use client";
-import {useEffect,useState,type RefObject} from "react";
+import {useEffect,useState,useRef,type ReactNode,type RefObject} from "react";
 import {layoutId,parseLayout,isPublicLayoutPage,type ElementStyle,type LayoutRule} from "@/lib/visual-layout";
 
-type ElementChoice={selector:string;label:string;text:string};
-type Props={frame:RefObject<HTMLIFrameElement|null>;path:string;device:"desktop"|"phone";values:Record<string,string>;draft:Record<string,string|null>;update:(id:string,value:string|null)=>void;selecting:boolean};
+type ElementChoice={selector:string;label:string;text:string;fieldId?:string;fullText?:string};
+type Props={frame:RefObject<HTMLIFrameElement|null>;path:string;device:"desktop"|"phone";values:Record<string,string>;draft:Record<string,string|null>;update:(id:string,value:string|null)=>void;selecting:boolean;renderText:(fieldId:string,fullText?:string)=>ReactNode};
 const numberGroups:[string,[keyof ElementStyle,string,number?,number?,number?][]][]=[
   ["Текст",[["fontSize","Размер, px",1,300],["lineHeight","Межстрочный интервал",0.5,5,0.1],["letterSpacing","Межбуквенный, px",-30,100,0.5]]],
   ["Внешние отступы, px",[["marginTop","Сверху"],["marginRight","Справа"],["marginBottom","Снизу"],["marginLeft","Слева"]]],
@@ -11,7 +11,7 @@ const numberGroups:[string,[keyof ElementStyle,string,number?,number?,number?][]
   ["Размер и положение",[["width","Ширина, px",0],["height","Высота, px",0],["maxWidth","Макс. ширина, px",0],["x","Смещение вправо, px"],["y","Смещение вниз, px"],["order","Порядок в ряду",-100,100],["gap","Расстояние между элементами, px",0],["borderRadius","Скругление, px",0],["opacity","Непрозрачность",0,1,0.05]]],
 ];
 const defaultGradient={from:"#000000",to:"#000000",angle:90,fromOpacity:0.7,toOpacity:0};
-export default function LayoutEditor({frame,path,device,values,draft,update,selecting}:Props){
+export default function LayoutEditor({frame,path,device,values,draft,update,selecting,renderText}:Props){
   const [picked,setPicked]=useState<ElementChoice[]>([]),[selector,setSelector]=useState("");
   const [actualPath,setActualPath]=useState(path);
   useEffect(()=>{setPicked([]);setSelector("");setActualPath(path);},[path]);
@@ -24,6 +24,12 @@ export default function LayoutEditor({frame,path,device,values,draft,update,sele
     window.addEventListener("message",receive);return()=>window.removeEventListener("message",receive);
   },[frame]);
   useEffect(()=>{frame.current?.contentWindow?.postMessage({type:"flyvision-layout-select",enabled:selecting,selector},window.location.origin);},[frame,selecting,selector,path]);
+  const selected=picked.find(item=>item.selector===selector);
+  const card=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    if(!selected?.fieldId||!card.current)return;
+    card.current.scrollIntoView({block:"nearest"});
+  },[selected]);
   const id=layoutId(actualPath);
   const rules=parseLayout(Object.hasOwn(draft,id)?draft[id]:values[id])??[];
   const scope=device==="phone"?"mobile":"desktop";
@@ -44,7 +50,9 @@ export default function LayoutEditor({frame,path,device,values,draft,update,sele
     return <label key={key}>{label}<input type="number" placeholder="Авто" min={min} max={max} step={step} value={typeof val==="number"?val:""} onChange={event=>{const n=event.target.valueAsNumber;change(key,Number.isFinite(n)?Math.min(max,Math.max(min,n)):undefined);}}/></label>;
   }
   const gradient=typeof style.gradient==="object"?style.gradient:defaultGradient;
-  return <section className="layout-inspector">
+  return <>
+    {selected?.fieldId&&<div className="picked-text" ref={card}>{renderText(selected.fieldId,selected.fullText)}</div>}
+    <section className="layout-inspector">
     <h3>Оформление элементов</h3>
     <p>{selecting?"Нажмите на текст, фотографию, кнопку или блок в предпросмотре. Выберите более крупный блок из списка ниже.":"Включите выбор элемента над предпросмотром, чтобы изменить оформление."}</p>
     <div className="layout-inspector-selects">
@@ -66,5 +74,5 @@ export default function LayoutEditor({frame,path,device,values,draft,update,sele
       <details open><summary>Градиент фона</summary><div className="layout-inspector-group"><label>Режим<select value={style.gradient===undefined?"default":style.gradient==="none"?"none":"custom"} onChange={event=>change("gradient",event.target.value==="default"?undefined:event.target.value==="none"?"none":defaultGradient)}><option value="default">По умолчанию</option><option value="none">Без градиента</option><option value="custom">Свой градиент</option></select></label>{typeof style.gradient==="object"&&<><label>Начальный цвет<input type="color" value={gradient.from} onChange={event=>change("gradient",{...gradient,from:event.target.value})}/></label><label>Конечный цвет<input type="color" value={gradient.to} onChange={event=>change("gradient",{...gradient,to:event.target.value})}/></label>{([ ["angle","Угол",360,1],["fromOpacity","Начальная непрозрачность",1,0.05],["toOpacity","Конечная непрозрачность",1,0.05] ] as const).map(([key,label,max,step])=><label key={key}>{label}<input type="number" min="0" max={max} step={step} value={gradient[key]} onChange={event=>{const n=event.target.valueAsNumber;if(Number.isFinite(n))change("gradient",{...gradient,[key]:Math.min(max,Math.max(0,n))});}}/></label>)}</>}</div></details>
       <button type="button" disabled={!rule?.[scope]} onClick={()=>save({})}>Сбросить оформление элемента</button>
     </>}
-  </section>;
+  </section></>;
 }

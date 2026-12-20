@@ -28,7 +28,7 @@ function Field({field,current,draft,language,onChange,onPhotoSaved,onSave,saving
 }
 export default function SiteEditor({fields,initialValues,initialPage="/",textOnly=false}:{fields:VisualField[];initialValues:VisualContent;initialPage?:string;textOnly?:boolean}){
   const [values,setValues]=useState(initialValues),[draft,setDraft]=useState<Draft>({}),[page,setPage]=useState(initialPage),[kind,setKind]=useState(textOnly?"text":"all"),[query,setQuery]=useState(""),[language,setLanguage]=useState<"ru"|"en">("ru"),[device,setDevice]=useState<"desktop"|"phone">("desktop"),[preview,setPreview]=useState(false),[previewPath,setPreviewPath]=useState(initialPage),[busy,setBusy]=useState(false),[message,setMessage]=useState("");
-  const [selecting,setSelecting]=useState(false);
+  const [selecting,setSelecting]=useState(textOnly);
   const frame=useRef<HTMLIFrameElement>(null),previewArea=useRef<HTMLDivElement>(null);
   const [previewScale,setPreviewScale]=useState(1);
   const viewportWidth=device==="desktop"?1440:390,viewportHeight=device==="desktop"?900:844;
@@ -53,8 +53,9 @@ export default function SiteEditor({fields,initialValues,initialPage="/",textOnl
     setValues(old=>({...old,[id]:url}));setDraft(old=>{const next={...old};delete next[id];return next;});setMessage("Фото опубликовано");
     if(frame.current)frame.current.src=frame.current.src;
   }
-  function sendPreview(){frame.current?.contentWindow?.postMessage({type:"flyvision-visual-preview",changes:draft},window.location.origin);frame.current?.contentWindow?.postMessage({type:"flyvision-layout-select",enabled:selecting},window.location.origin);}
-  useEffect(()=>{if(!preview)return;sendPreview();function ready(event:MessageEvent){if(event.origin===window.location.origin&&event.source===frame.current?.contentWindow&&event.data?.type==="flyvision-preview-ready")sendPreview();}window.addEventListener("message",ready);return()=>window.removeEventListener("message",ready);},[preview,draft,previewPath,selecting]);
+  const publishedPreview=useRef<Draft>({});
+  function sendPreview(){frame.current?.contentWindow?.postMessage({type:"flyvision-visual-preview",language,changes:{...publishedPreview.current,...draft}},window.location.origin);frame.current?.contentWindow?.postMessage({type:"flyvision-layout-select",enabled:selecting},window.location.origin);}
+  useEffect(()=>{if(!preview)return;sendPreview();function ready(event:MessageEvent){if(event.origin===window.location.origin&&event.source===frame.current?.contentWindow&&event.data?.type==="flyvision-preview-ready")sendPreview();}window.addEventListener("message",ready);return()=>window.removeEventListener("message",ready);},[preview,draft,previewPath,selecting,language]);
   async function publish(onlyId?:string){
     if(onlyId && !Object.hasOwn(draft,onlyId))return;
     setBusy(true);setMessage("");
@@ -65,13 +66,30 @@ export default function SiteEditor({fields,initialValues,initialPage="/",textOnl
       setValues(old=>{const next={...old};for(const [id,value] of Object.entries(published)){if(value===null||value===""&&fields.some(field=>field.id===id&&field.record&&["image","background"].includes(field.kind)))delete next[id];else next[id]=value;}return next;});
       setDraft(old=>{const next={...old};for(const [id,value] of Object.entries(published))if(next[id]===value)delete next[id];return next;});
       setMessage("Изменения опубликованы");
-      if(frame.current)frame.current.src=frame.current.src;
+      if(onlyId)Object.assign(publishedPreview.current,published);
+      else if(frame.current){publishedPreview.current={};frame.current.src=frame.current.src;}
     }catch{setMessage("Не удалось опубликовать изменения");}finally{setBusy(false);}
+  }
+  function renderText(fieldId:string,fullText?:string){
+    const field=fields.find(item=>item.id===fieldId&&item.kind==="text");
+    if(!field)return <p>Эта надпись формируется автоматически. Выберите другой текст.</p>;
+    const id=language==="en"&&(!field.record||field.record.localized)?field.id+":en":field.id;
+    const initial=language==="en"&&id!==field.id?field.english??field.initial:field.initial;
+    const value=draft[id]===null?initial:draft[id]??values[id]??(language==="ru"?fullText:undefined)??initial;
+    return <>
+      <label htmlFor="picked-text-value">Изменить текст <small>{language==="en"?"English":"Русский"}</small></label>
+      <textarea key={id} id="picked-text-value" value={value} rows={Math.min(10,Math.max(3,Math.ceil(value.length/65)))} onChange={event=>update(id,event.target.value)}/>
+      <div className="visual-field-actions">
+        <button type="button" className="admin-primary-button" disabled={busy||draft[id]===undefined} onClick={()=>void publish(id)}>Сохранить текст</button>
+        {draft[id]!==undefined&&<button type="button" disabled={busy} onClick={()=>update(id,values[id]??null)}>Отменить правку</button>}
+        <span role="status">{message}</span>
+      </div>
+    </>;
   }
   const validPreview=/^\/(?!\/)(?!admin(?:\/|$)|backstage(?:\/|$)|api(?:\/|$))[A-Za-z0-9_./%\-]*$/.test(previewPath)&&!previewPath.includes("..");
   return <div className={`visual-editor${textOnly?" text-only-editor":""}`}><section className="admin-panel-card visual-editor-controls"><label>Страница<select value={page} onChange={event=>{setPage(event.target.value);if(event.target.value.startsWith("/"))setPreviewPath(event.target.value);}}><option value="all">Весь сайт ({fields.length})</option>{pages.map(p=><option key={p} value={p}>{pageName(p)}</option>)}</select></label>{!textOnly&&<label>Что изменить<select value={kind} onChange={event=>setKind(event.target.value)}><option value="all">Всё</option><option value="text">Тексты</option><option value="media">Фотографии и фоны</option><option value="background">Фоны</option><option value="color">Цвета</option></select></label>}<label>Поиск поля<input placeholder="Название, текст или файл" value={query} onChange={event=>setQuery(event.target.value)}/></label><label>Язык текста<select value={language} onChange={event=>setLanguage(event.target.value as "ru"|"en")}><option value="ru">Русский</option><option value="en">English</option></select></label></section>
   <div className="visual-editor-publish admin-panel-card"><strong>{count?`Черновик · ${count} изменений`:"Нет неопубликованных изменений"}</strong><button onClick={()=>setPreview(!preview)}>{preview?"Закрыть предпросмотр":"Предпросмотр и оформление"}</button><button disabled={!count||busy} onClick={()=>void publish()}>{busy?"Сохранение…":"Сохранить и опубликовать"}</button><button disabled={!count||busy} onClick={()=>{setDraft({});setMessage("");}}>Отменить черновик</button><span role="status">{message}</span></div>
-  {preview&&<section className="visual-preview admin-panel-card"><div className="visual-preview-toolbar"><label>Адрес страницы<input value={previewPath} onChange={event=>setPreviewPath(event.target.value)} placeholder="/china-2027"/></label><button aria-pressed={selecting} onClick={()=>setSelecting(!selecting)}>{selecting?"Завершить выбор":"Выбрать элемент"}</button><button aria-pressed={device==="desktop"} onClick={()=>setDevice("desktop")}>Компьютер</button><button aria-pressed={device==="phone"} onClick={()=>setDevice("phone")}>Телефон</button></div>{validPreview?<div className="visual-preview-area" ref={previewArea}><div className="visual-preview-sized" style={{width:viewportWidth*previewScale,height:viewportHeight*previewScale}}><iframe key={previewPath} ref={frame} title="Предпросмотр страницы" src={previewPath+"?preview=1"} onLoad={sendPreview} style={{width:viewportWidth,height:viewportHeight,transform:`scale(${previewScale})`}}/></div></div>:<p>Укажите адрес существующей публичной страницы без параметров шаблона.</p>}{validPreview&&<LayoutEditor frame={frame} path={previewPath} device={device} values={values} draft={draft} update={update} selecting={selecting}/>}</section>}
+  {preview&&<section className="visual-preview admin-panel-card"><div className="visual-preview-toolbar"><label>Адрес страницы<input value={previewPath} onChange={event=>setPreviewPath(event.target.value)} placeholder="/china-2027"/></label><button aria-pressed={selecting} onClick={()=>setSelecting(!selecting)}>{selecting?"Завершить выбор":"Выбрать элемент"}</button><button aria-pressed={device==="desktop"} onClick={()=>setDevice("desktop")}>Компьютер</button><button aria-pressed={device==="phone"} onClick={()=>setDevice("phone")}>Телефон</button></div>{validPreview?<div className="visual-preview-area" ref={previewArea}><div className="visual-preview-sized" style={{width:viewportWidth*previewScale,height:viewportHeight*previewScale}}><iframe key={previewPath} ref={frame} title="Предпросмотр страницы" src={previewPath+"?preview=1"} onLoad={sendPreview} style={{width:viewportWidth,height:viewportHeight,transform:`scale(${previewScale})`}}/></div></div>:<p>Укажите адрес существующей публичной страницы без параметров шаблона.</p>}{validPreview&&<LayoutEditor renderText={renderText} frame={frame} path={previewPath} device={device} values={values} draft={draft} update={update} selecting={selecting}/>}</section>}
   <div className="visual-editor-top"><p>{page==="all"?"Весь сайт":pageName(page)} · {visible.length} полей</p>{page.startsWith("/")&&!page.includes("[")&&<Link href={page} target="_blank">Открыть страницу <LinkArrow/></Link>}</div>
   {!textOnly&&<div className="visual-editor-links"><Link href="/admin/content">Главный экран и активный выпуск</Link><Link href="/admin/events">Выпуски</Link><Link href="/admin/participants">Участники</Link><Link href="/admin/news">Новости и статьи</Link><Link href="/admin/media">Альбомы и видео</Link></div>}
   <div className={`visual-editor-grid${textOnly?" text-editor-grid":""}`}>{visible.slice(0,page==="all"&&!query?150:visible.length).map(field=>{const id=language==="en"&&field.kind==="text"&&(!field.record||field.record.localized)?field.id+":en":field.id;return <Field key={id} field={field} current={values[id]??null} draft={draft[id]} language={language} onChange={value=>update(id,value)} onPhotoSaved={url=>savePhoto(id,url)} onSave={textOnly?()=>void publish(id):undefined} saving={busy}/>;})}</div>{!visible.length&&<p>Поля не найдены.</p>}{page==="all"&&!query&&visible.length>150&&<p>Выберите страницу или введите запрос, чтобы найти остальные поля.</p>}</div>;
