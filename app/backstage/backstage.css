@@ -405,7 +405,7 @@ a.bs-readiness:hover strong {color:var(--bs-accent)}
 .backstage-slider input[type=range]::-webkit-slider-thumb {appearance:none;-webkit-appearance:none;width:20px;height:20px;border:4px solid var(--tint);border-radius:50%;background:white;box-shadow:0 1px 9px #0008}
 .backstage-slider input[type=range]::-moz-range-thumb {width:13px;height:13px;border:4px solid var(--tint);border-radius:50%;background:white}
 .backstage-slider input:focus-visible {outline:2px solid var(--tint);outline-offset:2px}
-.backstage-shell .backstage-slider[data-dirty=true] button {background:var(--tint);color:#20172b}
+.backstage-shell .backstage-slider[data-dirty=true] button[type=submit] {background:var(--tint);color:#20172b}
 .bs-menu {display:none}
 @media(max-width:850px) {
   .backstage-shell .admin-sidebar {display:block;height:auto;padding:12px;max-height:85svh;overflow:auto}

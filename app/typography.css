@@ -360,7 +360,7 @@ body .admin-shell .concert-readiness .backstage-slider input[type=range] {
 .concert-readiness .backstage-slider[data-dirty=true] {
   border-color:var(--tint);
 }
-.concert-readiness .backstage-slider[data-dirty=true] button {background:var(--tint);color:#20172b;}
+.concert-readiness .backstage-slider[data-dirty=true] button[type=submit] {background:var(--tint);color:#20172b;}
 .concert-readiness .backstage-slider button:disabled {background:#35353e;color:#b9b8c5;opacity:1;}
 @media(max-width:540px) {
   .concert-readiness .readiness-grid {grid-template-columns:minmax(0,1fr);}
@@ -553,3 +553,23 @@ body img.group-tile-flag[src$="/flags/by.svg"] {
   object-fit: contain;
   border-radius: 2px;
 }
+
+.backstage-slider > small,
+.backstage-slider > .slider-actions {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.backstage-slider .slider-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 96px), 1fr));
+  gap: 8px;
+}
+.backstage-slider .slider-actions button.admin-secondary-button {
+  justify-self: stretch;
+  min-height: 44px;
+  min-width: 0;
+  padding-inline: 5px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.backstage-slider input[type=range]:disabled { pointer-events: none; }
