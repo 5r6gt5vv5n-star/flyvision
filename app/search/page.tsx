@@ -37,7 +37,7 @@ const pages = [
   { href: "/china-2027/guests", title: "Гости концерта 2027", kind: "Раздел" },
   { href: "/flyvision-2026/guests", title: "Гости и музыкальные номера 2026", kind: "Медиа" },
   { href: "/news", title: "Новости Flyvision", kind: "Раздел" },
-  { href: "/participants", title: "Команды и участники", kind: "Раздел" },
+  { href: "/flyvision-2026/about", title: "О выпуске Flyvision 2026", kind: "Раздел" },
   { href: "/media", title: "Фото, видео и медиа Flyvision", kind: "Раздел" },
   { href: "/calendar", title: "Календарь и события", kind: "Раздел" },
   { href: "/vote", title: "Голосование", kind: "Раздел" },

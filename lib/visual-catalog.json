@@ -98,60 +98,11 @@
     "initial": "О НАС"
   },
   {
-    "id": "visual:text:app_about_page:wiwmln",
-    "kind": "text",
-    "page": "/about",
-    "label": "Всё началось с идеи",
-    "initial": "Всё началось с идеи"
-  },
-  {
-    "id": "visual:text:app_about_page:xcw0v4",
-    "kind": "text",
-    "page": "/about",
-    "label": "В лагере «Огонёк» Екатерина Тарасова предложила создать пародийное музыкальное шоу, где соединятся м",
-    "initial": "В лагере «Огонёк» Екатерина Тарасова предложила создать пародийное музыкальное шоу, где соединятся музыка, юмор и танец. Михаил Бабаев развил идею и сформировал концепцию Flyvision."
-  },
-  {
-    "id": "visual:text:app_about_page:18r182t",
-    "kind": "text",
-    "page": "/about",
-    "label": "Fly — от названия вожатского отряда «Лететь», vision — «видение». Так идея концерта выросла в собств",
-    "initial": "Fly — от названия вожатского отряда «Лететь», vision — «видение». Так идея концерта выросла в собственный формат музыкального шоу."
-  },
-  {
     "id": "visual:image:app_about_page:1dnohjb",
     "kind": "background",
     "page": "/about",
     "label": "about-1.jpg",
     "initial": "/images/about-1.jpg"
-  },
-  {
-    "id": "visual:text:app_about_page:1jwdpqo",
-    "kind": "text",
-    "page": "/about",
-    "label": "Как появилась первая сцена Flyvision",
-    "initial": "Как появилась первая сцена Flyvision"
-  },
-  {
-    "id": "visual:text:app_about_page:kmnxk7",
-    "kind": "text",
-    "page": "/about",
-    "label": "Подготовка началась в апреле. Первый концерт прошёл 16 июня 2026 года в лагере «Компас» (ЦДТ №2).",
-    "initial": "Подготовка началась в апреле. Первый концерт прошёл 16 июня 2026 года в лагере «Компас» (ЦДТ №2)."
-  },
-  {
-    "id": "visual:text:app_about_page:1338e29",
-    "kind": "text",
-    "page": "/about",
-    "label": "Вожатые девяти отрядов готовили и исполняли музыкальные номера. Дети стали зрителями первого концерт",
-    "initial": "Вожатые девяти отрядов готовили и исполняли музыкальные номера. Дети стали зрителями первого концерта."
-  },
-  {
-    "id": "visual:text:app_about_page:1lf17dl",
-    "kind": "text",
-    "page": "/about",
-    "label": "Михаил Бабаев стал генеральным продюсером, Екатерина Тарасова и Владимир Геннадьевич Косяков — соавт",
-    "initial": "Автор проекта — Екатерина Тарасова, генеральный продюсер — Михаил Бабаев, соавтор — Владимир Геннадьевич Косяков. В постановке помогали Татьяна Андреевна Гуркова, Ксения Солдатова и Арина Шарипова."
   },
   {
     "id": "visual:image:app_about_page:1al0zka",
@@ -168,46 +119,11 @@
     "initial": "Люди Flyvision"
   },
   {
-    "id": "visual:text:app_about_page:ma8inw",
-    "kind": "text",
-    "page": "/about",
-    "label": "Первый Flyvision",
-    "initial": "Первый Flyvision"
-  },
-  {
-    "id": "visual:text:app_about_page:2lkd1k",
-    "kind": "text",
-    "page": "/about",
-    "label": "Девять отрядов представили музыкальные номера, вдохновлённые разными странами. В шоу соединились муз",
-    "initial": "Девять отрядов представили музыкальные номера, вдохновлённые разными странами. В шоу соединились музыка, танцевальные постановки и сценические образы."
-  },
-  {
-    "id": "visual:text:app_about_page:1ig28s6",
-    "kind": "text",
-    "page": "/about",
-    "label": "После премьеры команда решила продолжить проект и готовить новые выпуски.",
-    "initial": "После премьеры команда решила продолжить проект и готовить новые выпуски."
-  },
-  {
     "id": "visual:image:app_about_page:d2oycz",
     "kind": "background",
     "page": "/about",
     "label": "about-5.jpg",
     "initial": "/images/about-5.jpg"
-  },
-  {
-    "id": "visual:text:app_about_page:187l2ut",
-    "kind": "text",
-    "page": "/about",
-    "label": "Вожатский отряд «Лететь»",
-    "initial": "Вожатский отряд «Лететь»"
-  },
-  {
-    "id": "visual:text:app_about_page:15jq0uk",
-    "kind": "text",
-    "page": "/about",
-    "label": "Отряд участвовал в постановке и подготовил собственные номера. Вожатые выступали на сцене для детей.",
-    "initial": "Отряд участвовал в постановке и подготовил собственные номера. Вожатые выступали на сцене для детей."
   },
   {
     "id": "visual:image:app_about_page:11hcdrc",
@@ -217,53 +133,11 @@
     "initial": "/images/about-4.jpg"
   },
   {
-    "id": "visual:text:app_about_page:1y80wts",
-    "kind": "text",
-    "page": "/about",
-    "label": "От концерта — к вселенной",
-    "initial": "От концерта — к вселенной"
-  },
-  {
-    "id": "visual:text:app_about_page:r0fl38",
-    "kind": "text",
-    "page": "/about",
-    "label": "В конце июля 2026 года на третьей смене появилась «Эпоха» — музыкальное путешествие по истории музык",
-    "initial": "В конце июля 2026 года на третьей смене появилась «Эпоха» — музыкальное путешествие по истории музыки и предыстория Flyvision."
-  },
-  {
-    "id": "visual:text:app_about_page:1h08iln",
-    "kind": "text",
-    "page": "/about",
-    "label": "«Эпоха» рассказывает, откуда пришла музыка; Flyvision — какой она стала.",
-    "initial": "«Эпоха» рассказывает, откуда пришла музыка; Flyvision — какой она стала."
-  },
-  {
     "id": "visual:image:app_about_page:zao63h",
     "kind": "background",
     "page": "/about",
     "label": "about-3.jpg",
     "initial": "/images/about-3.jpg"
-  },
-  {
-    "id": "visual:text:app_about_page:sx3es0",
-    "kind": "text",
-    "page": "/about",
-    "label": "И это только начало",
-    "initial": "И это только начало"
-  },
-  {
-    "id": "visual:text:app_about_page:1qbf0ov",
-    "kind": "text",
-    "page": "/about",
-    "label": "Flyvision продолжает расти: каждый новый выпуск открывает сцену для новых участников и музыкальных и",
-    "initial": "Flyvision продолжает расти: каждый новый выпуск открывает сцену для новых участников и музыкальных историй."
-  },
-  {
-    "id": "visual:text:app_about_page:12a18lx",
-    "kind": "text",
-    "page": "/about",
-    "label": "Выпуск 2027 года называется «Flyvision в Пекине».",
-    "initial": "Выпуск 2027 года называется «Flyvision в Пекине»."
   },
   {
     "id": "visual:image:app_about_page:1azwobt",
@@ -1591,13 +1465,6 @@
     "initial": "От идеи — к первой сцене"
   },
   {
-    "id": "visual:text:app_flyvision-2026_page:h35uo9",
-    "kind": "text",
-    "page": "/flyvision-2026",
-    "label": "16 июня 2026 года в Ульяновске прошёл первый концерт Flyvision. Вожатые девяти отрядов подготовили м",
-    "initial": "16 июня 2026 года в Ульяновске прошёл первый концерт Flyvision. Вожатые девяти отрядов подготовили музыкальные номера для детей лагеря «Компас»."
-  },
-  {
     "id": "visual:text:app_flyvision-2026_page:1h11z32",
     "kind": "text",
     "page": "/flyvision-2026",
@@ -2745,90 +2612,6 @@
     "page": "/",
     "label": "Flyvision 2026",
     "initial": "/images/flyvision-2026-logo.png"
-  },
-  {
-    "id": "visual:text:value:app_participants_page:1ibmer3",
-    "kind": "text",
-    "page": "/participants",
-    "label": "Участники и команды",
-    "initial": "Участники и команды"
-  },
-  {
-    "id": "visual:text:value:app_participants_page:1wqhslq",
-    "kind": "text",
-    "page": "/participants",
-    "label": "Команды первого концерта Flyvision и информация о следующем составе.",
-    "initial": "Команды первого концерта Flyvision и информация о следующем составе."
-  },
-  {
-    "id": "visual:text:app_participants_page:14mod3i",
-    "kind": "text",
-    "page": "/participants",
-    "label": "УЧАСТНИКИ FLYVISION",
-    "initial": "УЧАСТНИКИ FLYVISION"
-  },
-  {
-    "id": "visual:text:app_participants_page:f3kn6p",
-    "kind": "text",
-    "page": "/participants",
-    "label": "Команды и участники",
-    "initial": "Команды и участники"
-  },
-  {
-    "id": "visual:text:app_participants_page:1suoao2",
-    "kind": "text",
-    "page": "/participants",
-    "label": "ПЕРВЫЙ КОНЦЕРТ · 2026",
-    "initial": "ПЕРВЫЙ КОНЦЕРТ · 2026"
-  },
-  {
-    "id": "visual:text:app_participants_page:tv2f3e",
-    "kind": "text",
-    "page": "/participants",
-    "label": "9 отрядов",
-    "initial": "9 отрядов"
-  },
-  {
-    "id": "visual:text:app_participants_page:k4efu9",
-    "kind": "text",
-    "page": "/participants",
-    "label": "Команды и музыкальные номера первого концерта.",
-    "initial": "Команды и музыкальные номера первого концерта."
-  },
-  {
-    "id": "visual:text:app_participants_page:oobx9i",
-    "kind": "text",
-    "page": "/participants",
-    "label": "Открыть команды",
-    "initial": "Открыть команды"
-  },
-  {
-    "id": "visual:text:app_participants_page:iuxmee",
-    "kind": "text",
-    "page": "/participants",
-    "label": "ПЕКИН · 2027",
-    "initial": "ПЕКИН · 2027"
-  },
-  {
-    "id": "visual:text:app_participants_page:191rab3",
-    "kind": "text",
-    "page": "/participants",
-    "label": "Flyvision China",
-    "initial": "Flyvision China"
-  },
-  {
-    "id": "visual:text:app_participants_page:1g57ojq",
-    "kind": "text",
-    "page": "/participants",
-    "label": "Участники конкурса и гости концерта представлены отдельно.",
-    "initial": "Участники конкурса и гости концерта представлены отдельно."
-  },
-  {
-    "id": "visual:text:app_participants_page:1kzgjr",
-    "kind": "text",
-    "page": "/participants",
-    "label": "Участники",
-    "initial": "Участники"
   },
   {
     "id": "visual:text:value:app_privacy_page:1y9umvl",

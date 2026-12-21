@@ -1,3 +1,4 @@
+import {archiveNav,archiveSummary} from "@/lib/archive-overview";
 import {localizePublicMetadata} from "@/lib/public-metadata";
 
 import {publicText} from "@/lib/public-language";
@@ -55,8 +56,8 @@ export default async function Flyvision2026() {
         </div>
       </SiteBox>
 
-      <nav className="fv-archive-nav" aria-label={publicText("Разделы первого концерта",uiLocale)}><a href="#story"><SiteText contentId="visual:text:app_flyvision-2026_page:qctzyt" fallback={"История"}/></a><a href="#teams"><SiteText contentId="visual:text:app_flyvision-2026_page:1kzgjr" fallback={"Участники"}/></a><a href="#hosts"><SiteText contentId="visual:text:app_flyvision-2026_page:rmmhmr" fallback={"Ведущие и жюри"}/></a><a href="#results"><SiteText contentId="visual:text:app_flyvision-2026_page:exmikg" fallback={"Результаты"}/></a><a href="#gallery"><SiteText contentId="visual:text:app_flyvision-2026_page:1e0ncx4" fallback={"Медиа"}/></a></nav>
-      <section id="story" className="fv-archive-story fv-container"><p className="fv-eyebrow"><SiteText contentId="visual:text:app_flyvision-2026_page:ssk6tp" fallback={"Первый концерт"}/></p><h2><SiteText contentId="visual:text:app_flyvision-2026_page:19qzg4l" fallback={"От идеи — к первой сцене"}/></h2><p><SiteText contentId="visual:text:app_flyvision-2026_page:h35uo9" fallback={"16 июня 2026 года в Ульяновске прошёл первый концерт Flyvision. Вожатые девяти отрядов подготовили музыкальные номера для детей лагеря «Компас»."}/></p><Link href="/about"><SiteText contentId="visual:text:app_flyvision-2026_page:1h11z32" fallback={"История проекта ↗"}/></Link></section>
+      <nav className="fv-archive-nav" aria-label={publicText("Разделы первого концерта",uiLocale)}><Link href="/flyvision-2026/about"><SiteText contentId={archiveNav.id} fallback={archiveNav.initial} english={archiveNav.english}/></Link><a href="#story"><SiteText contentId="visual:text:app_flyvision-2026_page:qctzyt" fallback={"История"}/></a><a href="#teams"><SiteText contentId="visual:text:app_flyvision-2026_page:1kzgjr" fallback={"Участники"}/></a><a href="#hosts"><SiteText contentId="visual:text:app_flyvision-2026_page:rmmhmr" fallback={"Ведущие и жюри"}/></a><a href="#results"><SiteText contentId="visual:text:app_flyvision-2026_page:exmikg" fallback={"Результаты"}/></a><a href="#gallery"><SiteText contentId="visual:text:app_flyvision-2026_page:1e0ncx4" fallback={"Медиа"}/></a></nav>
+      <section id="story" className="fv-archive-story fv-container"><p className="fv-eyebrow"><SiteText contentId="visual:text:app_flyvision-2026_page:ssk6tp" fallback={"Первый концерт"}/></p><h2><SiteText contentId="visual:text:app_flyvision-2026_page:19qzg4l" fallback={"От идеи — к первой сцене"}/></h2><p><SiteText contentId={archiveSummary.id} fallback={archiveSummary.initial} english={archiveSummary.english}/></p><Link href="/about"><SiteText contentId="visual:text:app_flyvision-2026_page:1h11z32" fallback={"История проекта ↗"}/></Link></section>
             {/* ============ ДВЕ СЕКЦИИ — ОТРЯДЫ И ГОСТИ ============ */}
       <section id="teams" className="explore-section">
         <div className="explore-grid">

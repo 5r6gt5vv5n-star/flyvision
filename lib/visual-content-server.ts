@@ -1,3 +1,5 @@
+import {archiveFields} from "./archive-overview";
+import {story,dialogue} from "./about-story";
 import "server-only";
 import {prisma} from "@/lib/prisma";
 import {assetVariable,pageAppearance,pageAppearanceId,pageBackgroundId,fieldColorId,visualPage,type VisualContent,type VisualField} from "./visual-content";
@@ -38,7 +40,7 @@ const voteAppearanceFields:VisualField[]=[
   ["card","Цвет карточек участников","#2a2433"], ["border","Границы карточек","#64536d"], ["button","Цвет кнопок голосования","#8969dc"], ["buttonText","Текст кнопок","#ffffff"],
   ["dialog","Фон окна подтверждения и ожидания","#241d2a"], ["results","Фон строк результатов","#2a2433"], ["countdown","Цифры обратного отсчёта","#f7f5fa"], ["muted","Второстепенный текст","#c0b9cb"],
 ].map(([key,label,initial])=>({id:`visual:color:vote:${key}`,kind:"color",page:"/vote",label,initial}));
-const catalog=[...(fields as VisualField[]),...editableHeroFields,...additionalHomeFields,...newTextFields,...voteAppearanceFields].map(field => {
+const catalog:VisualField[]=[...(fields as VisualField[]),...archiveFields,...story.flat(),...dialogue,...editableHeroFields,...additionalHomeFields,...newTextFields,...voteAppearanceFields].map((field:VisualField) => {
   if(field.kind!=="text" || field.english) return field;
   const english=publicText(field.initial,"en");
   return english===field.initial?field:{...field,english};

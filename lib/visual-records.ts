@@ -62,7 +62,7 @@ export async function getVisualRecords():Promise<{fields:VisualField[];values:Vi
     add({...base,property:"name",required:true},"text",page,`${guest?"Имя гостя":"Имя участника"} · ${person.name}`,person.name,rosterPage);
     add({...base,property:"song",required:true},"text",page,`Песня · ${person.name}`,person.song,rosterPage);
     add({...base,property:"bioI18n",localized:true},"text",page,"Биография",person.bioI18n);
-    add({...base,property:"photoUrl"},"image",page,`Фото · ${person.name}`,person.photoUrl,guest?rosterPage:["/","/participants","/vote",`/editions/${person.event.slug}`,...rosterPage]);
+    add({...base,property:"photoUrl"},"image",page,`Фото · ${person.name}`,person.photoUrl,guest?rosterPage:["/","/vote",`/editions/${person.event.slug}`,...rosterPage]);
   }
   for(const video of videos)add({model:"video",id:video.id,property:"posterUrl"},"image","/media",`Обложка видео · ${localized(video.titleI18n)||"Видео"}`,video.posterUrl);
   for(const winner of winners)add({model:"winner",id:winner.id,property:"photoUrl"},"image",`/editions/${winner.event.slug}`,`Фото победителя · ${winner.name}`,winner.photoUrl,[`/${winner.event.slug}`]);

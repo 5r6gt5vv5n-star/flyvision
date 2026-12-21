@@ -2,6 +2,7 @@ import {localizePublicMetadata} from "@/lib/public-metadata";
 import {getLocale} from "@/lib/locale";
 
 import { SiteBox, SiteImage, SiteText, SiteValue } from "@/components/VisualContent";
+import { story, dialogue } from "@/lib/about-story";
 import Link from "next/link";
 import MediaSlot from "@/components/MediaSlot";
 export async function generateMetadata() {
@@ -9,6 +10,29 @@ export async function generateMetadata() {
   title: "История проекта",
   description: "Как появилась идея Flyvision, прошёл первый концерт и сформировался новый выпуск.",
 }, await getLocale());
+}
+
+function StoryText({field}: {field: (typeof story)[number][number]}) {
+  return <SiteText contentId={field.id} fallback={field.initial} english={field.english} />;
+}
+
+function StorySection({number}: {number: number}) {
+  const [heading, ...paragraphs] = story[number - 1];
+  return (
+    <div className="about-text">
+      <h2 className="about-title"><StoryText field={heading} /></h2>
+      {paragraphs.map(field => (
+        <p key={field.id}>{field.bold ? <strong><StoryText field={field} /></strong> : <StoryText field={field} />}</p>
+      ))}
+      {number === 5 && (
+        <p>
+          <strong><StoryText field={dialogue[0]} /></strong>{" "}<StoryText field={dialogue[1]} />
+          <br />
+          <strong><StoryText field={dialogue[2]} /></strong>{" "}<StoryText field={dialogue[3]} />
+        </p>
+      )}
+    </div>
+  );
 }
 
 export default function AboutPage() {
@@ -21,11 +45,7 @@ export default function AboutPage() {
       {/* Блок 1 */}
       <section className="page-section">
         <div className="about-block">
-          <div className="about-text">
-            <h2 className="about-title"><SiteText contentId="visual:text:app_about_page:wiwmln" fallback={"Всё началось с идеи"}/></h2>
-            <p><SiteText contentId="visual:text:app_about_page:xcw0v4" fallback={"В лагере «Огонёк» Екатерина Тарасова предложила создать пародийное музыкальное шоу, где соединятся музыка, юмор и танец. Михаил Бабаев развил идею и сформировал концепцию Flyvision."}/></p>
-            <p><SiteText contentId="visual:text:app_about_page:18r182t" fallback={"Fly — от названия вожатского отряда «Лететь», vision — «видение». Так идея концерта выросла в собственный формат музыкального шоу."}/></p>
-          </div>
+          <StorySection number={1} />
           <SiteBox contentId="visual:image:app_about_page:1dnohjb" as="div" className="about-image" style={{ backgroundImage: 'url("/images/about-1.jpg")' }} />
         </div>
       </section>
@@ -33,12 +53,7 @@ export default function AboutPage() {
       {/* Блок 2 */}
       <section className="page-section">
         <div className="about-block about-reverse">
-          <div className="about-text">
-            <h2 className="about-title"><SiteText contentId="visual:text:app_about_page:1jwdpqo" fallback={"Как появилась первая сцена Flyvision"}/></h2>
-            <p><SiteText contentId="visual:text:app_about_page:kmnxk7" fallback={"Подготовка началась в апреле. Первый концерт прошёл 16 июня 2026 года в лагере «Компас» (ЦДТ №2)."}/></p>
-            <p><SiteText contentId="visual:text:app_about_page:1338e29" fallback={"Вожатые девяти отрядов готовили и исполняли музыкальные номера. Дети стали зрителями первого концерта."}/></p>
-            <p><SiteText contentId="visual:text:app_about_page:1lf17dl" fallback={"Автор проекта — Екатерина Тарасова, генеральный продюсер — Михаил Бабаев, соавтор — Владимир Геннадьевич Косяков. В постановке помогали Татьяна Андреевна Гуркова, Ксения Солдатова и Арина Шарипова."}/></p>
-          </div>
+          <StorySection number={2} />
           <SiteBox contentId="visual:image:app_about_page:1al0zka" as="div" className="about-image" style={{ backgroundImage: 'url("/images/about-2.jpg")' }} />
         </div>
       </section>
@@ -47,11 +62,7 @@ export default function AboutPage() {
       {/* Блок 3 */}
       <section className="page-section">
         <div className="about-block">
-          <div className="about-text">
-            <h2 className="about-title"><SiteText contentId="visual:text:app_about_page:ma8inw" fallback={"Первый Flyvision"}/></h2>
-            <p><SiteText contentId="visual:text:app_about_page:2lkd1k" fallback={"Девять отрядов представили музыкальные номера, вдохновлённые разными странами. В шоу соединились музыка, танцевальные постановки и сценические образы."}/></p>
-            <p><SiteText contentId="visual:text:app_about_page:1ig28s6" fallback={"После премьеры команда решила продолжить проект и готовить новые выпуски."}/></p>
-          </div>
+          <StorySection number={3} />
           <SiteBox contentId="visual:image:app_about_page:d2oycz" as="div" className="about-image" style={{ backgroundImage: 'url("/images/about-5.jpg")' }} />
         </div>
       </section>
@@ -59,10 +70,7 @@ export default function AboutPage() {
       {/* Блок 4 */}
       <section className="page-section">
         <div className="about-block about-reverse">
-          <div className="about-text">
-            <h2 className="about-title"><SiteText contentId="visual:text:app_about_page:187l2ut" fallback={"Вожатский отряд «Лететь»"}/></h2>
-            <p><SiteText contentId="visual:text:app_about_page:15jq0uk" fallback={"Отряд участвовал в постановке и подготовил собственные номера. Вожатые выступали на сцене для детей."}/></p>
-          </div>
+          <StorySection number={4} />
           <SiteBox contentId="visual:image:app_about_page:11hcdrc" as="div" className="about-image" style={{ backgroundImage: 'url("/images/about-4.jpg")' }} />
         </div>
       </section>
@@ -70,11 +78,7 @@ export default function AboutPage() {
       {/* Блок 5 */}
       <section className="page-section">
         <div className="about-block">
-          <div className="about-text">
-            <h2 className="about-title"><SiteText contentId="visual:text:app_about_page:1y80wts" fallback={"От концерта — к вселенной"}/></h2>
-            <p><SiteText contentId="visual:text:app_about_page:r0fl38" fallback={"В конце июля 2026 года на третьей смене появилась «Эпоха» — музыкальное путешествие по истории музыки и предыстория Flyvision."}/></p>
-            <p><SiteText contentId="visual:text:app_about_page:1h08iln" fallback={"«Эпоха» рассказывает, откуда пришла музыка; Flyvision — какой она стала."}/></p>
-          </div>
+          <StorySection number={5} />
           <SiteBox contentId="visual:image:app_about_page:zao63h" as="div" className="about-image" style={{ backgroundImage: 'url("/images/about-3.jpg")' }} />
         </div>
       </section>
@@ -82,11 +86,7 @@ export default function AboutPage() {
       {/* Блок 6 */}
       <section className="page-section" style={{ paddingBottom: "120px" }}>
         <div className="about-block about-reverse">
-          <div className="about-text">
-            <h2 className="about-title"><SiteText contentId="visual:text:app_about_page:sx3es0" fallback={"И это только начало"}/></h2>
-            <p><SiteText contentId="visual:text:app_about_page:1qbf0ov" fallback={"Flyvision продолжает расти: каждый новый выпуск открывает сцену для новых участников и музыкальных историй."}/></p>
-            <p><SiteText contentId="visual:text:app_about_page:12a18lx" fallback={"Выпуск 2027 года называется «Flyvision в Пекине»."}/></p>
-          </div>
+          <StorySection number={6} />
           <SiteBox contentId="visual:image:app_about_page:1azwobt" as="div" className="about-image" style={{ backgroundImage: 'url("/images/about-7.jpg")' }} />
         </div>
       </section>

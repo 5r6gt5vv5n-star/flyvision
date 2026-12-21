@@ -167,7 +167,6 @@ export async function saveParticipantAction(form: FormData) {
     return item;
   });
   await audit(admin.email, id ? "updated" : "created", "participant", participant.id);
-  revalidatePath("/participants");
   revalidatePath("/flyvision-2026/groups");
   redirect("/admin/participants?saved=1");
 }

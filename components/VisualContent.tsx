@@ -64,9 +64,9 @@ function linkLabel(value: ReactNode) {
     index === 0 ? part : <span key={index}><LinkArrow/>{part}</span>
   );
 }
-export function SiteText({contentId,fallback}:{contentId:string;fallback:ReactNode}){
+export function SiteText({contentId,fallback,english}:{contentId:string;fallback:ReactNode;english?:string}){
   const content=useVisualContent(),locale=useLocale(),preview=useContext(PreviewText);
-  const localized=locale==="en"?content[contentId+":en"]:undefined;
+  const localized=locale==="en"?content[contentId+":en"]??english:undefined;
   const value=localized??content[contentId];
   const text=value===undefined?fallback:typeof fallback==="string"?(fallback.match(/^\s*/)?.[0]??"")+value+(fallback.match(/\s*$/)?.[0]??""):value;
   const display=typeof text==="string"?publicText(text,locale):text;
