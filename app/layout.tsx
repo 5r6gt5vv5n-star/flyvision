@@ -25,7 +25,11 @@ import ScrollReveal from "@/components/ScrollReveal";
 
 export async function generateMetadata() {
   return localizePublicMetadata({
-  icons: { icon: "/images/heart-logo.png" },
+  icons: {
+    icon: { url: "/images/flyvision-heart.png", sizes: "64x64", type: "image/png" },
+    apple: { url: "/images/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+  },
+  other: { "apple-mobile-web-app-title": "Flyvision" },
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.flyvision-song.ru"),
   title: {
     default: "Flyvision — музыкальное шоу",
