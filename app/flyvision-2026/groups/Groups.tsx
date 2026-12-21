@@ -158,7 +158,7 @@ export default function GroupsPage({atlas}:{atlas:import("@/lib/atlas").Atlas}) 
         </div>
 
         <div className="groups-view-switch" role="group" aria-label={publicText("Вид участников",uiLocale)}><button type="button" aria-pressed={view === "cards"} onClick={() => setView("cards")}><SiteText contentId="visual:text:app_flyvision-2026_groups_page:apvzh6" fallback={"Карточки"}/></button><button type="button" aria-pressed={view === "globe"} onClick={() => setView("globe")}><SiteText contentId="visual:text:app_flyvision-2026_groups_page:10w3bmc" fallback={"Глобус"}/></button></div>
-        {view === "globe" ? <ConcertGlobe title={publicText("География участников",uiLocale)} intro={publicText("Девять отрядов первого концерта Flyvision",uiLocale)} atlas={{...atlas,points:atlas.points.filter(p=>p.id==="venue"||filtered.some(g=>p.id==="team-"+g.num)||(p.id.startsWith("custom-")&&(tab==="all"||(tab==="russia")===(p.countryCode==="RU"))))}} /> : <div className="groups-cards-grid">
+        {view === "globe" ? <ConcertGlobe externalSwitch title={publicText("География участников",uiLocale)} intro={publicText("Девять отрядов первого концерта Flyvision",uiLocale)} atlas={{...atlas,points:atlas.points.filter(p=>p.id==="venue"||filtered.some(g=>p.id==="team-"+g.num)||(p.id.startsWith("custom-")&&(tab==="all"||(tab==="russia")===(p.countryCode==="RU"))))}} /> : <div className="groups-cards-grid">
           {filtered.map((g) => (
             <div key={g.num} className="group-entry">
             <Link href={archiveTeamHref(g.num)} className="group-tile" style={{ ["--accent" as string]: "rgba(56,36,95,.65)" }}>

@@ -18,6 +18,7 @@ export type GlobeStop = {
   color?: string;
   year?: number;
   hidden?: boolean;
+  guest?: boolean;
 };
 export type Atlas = {
   scope: Scope;

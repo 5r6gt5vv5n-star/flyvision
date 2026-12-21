@@ -540,3 +540,8 @@ body .admin-shell .concert-readiness .backstage-slider input[type=range] {
     text-wrap: balance;
   }
 }
+
+.beijing-blocks {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:24px;margin-top:32px}
+.beijing-blocks article {border-radius:24px;padding:18px;background:#ffffff0b;overflow-wrap:anywhere}
+.beijing-blocks h2 {font-size:var(--type-card);margin:16px 0}
+.beijing-blocks p,.edition-intro:has(+.beijing-blocks) p {white-space:pre-line;line-height:1.65}

@@ -11,18 +11,18 @@ import {
 } from "./earth";
 import type { Atlas, GlobeStop } from "@/lib/atlas";
 
+import { gpuSurface } from "./earth-gpu";
 import { useTranslate } from "./LocaleProvider";
 
 export default function EarthStage({
   atlas,
-  flat,
   selected,
   choose,
   reset,
   name,
 }: {
   atlas: Atlas;
-  flat: boolean;
+
   selected?: GlobeStop;
   choose: (p: GlobeStop) => void;
   reset: () => void;
@@ -33,8 +33,8 @@ export default function EarthStage({
     earth = useRef<HTMLCanvasElement>(null),
     overlay = useRef<HTMLCanvasElement>(null);
   const start = () => {
-    const v = home(flat, atlas.scope);
-    if (!flat && atlas.scope === "guests") {
+    const v = home(atlas.scope);
+    if (atlas.scope === "guests") {
       v.lon = -18;
       v.lat = 64;
     }
@@ -47,7 +47,12 @@ export default function EarthStage({
     [status, setStatus] = useState("loading");
   const pointers = useRef(new Map<number, [number, number]>()),
     invalidate = useRef(() => {});
-  const loaded = useRef<ReturnType<typeof surface> | null>(null);
+  const gpu = useRef<HTMLCanvasElement>(null);
+  const state = useRef({ paused, selected });
+  useEffect(() => {
+    state.current = { paused, selected };
+    invalidate.current();
+  }, [paused, selected]);
   const reduced = useRef(false);
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
@@ -69,6 +74,8 @@ export default function EarthStage({
         (navigator as Navigator & { connection?: { saveData: boolean } })
           .connection?.saveData) ??
       false;
+    const screen = gpu.current!;
+    let renderer: Awaited<ReturnType<typeof gpuSurface>> | undefined;
     let active = false,
       disposed = false,
       loading = false,
@@ -77,8 +84,7 @@ export default function EarthStage({
       last = 0,
       dirty = true,
       W = 0,
-      H = 0,
-      quick = false;
+      H = 0;
     const base = atlas.points.find((p) => p.id === "venue");
     const journey = atlas.scope === "journey";
     const lines =
@@ -94,30 +100,36 @@ export default function EarthStage({
       W = el.clientWidth;
       H = el.clientHeight;
       if (!W || !H) return;
-      const ratio = Math.min(
-        window.devicePixelRatio,
-        (quick ? 360 : light ? 480 : 860) / Math.max(W, H),
-      );
-      canvas.width = Math.round(W * ratio);
-      canvas.height = Math.round(H * ratio);
-      ink.canvas.width = W * 2;
-      ink.canvas.height = H * 2;
-      ink.setTransform(2, 0, 0, 2, 0, 0);
+      const ratio = Math.min(2, window.devicePixelRatio, 1800 / Math.max(W, H));
+      const output = paint ? canvas : screen;
+      const scale = paint
+        ? Math.min(ratio, (light ? 640 : 960) / Math.max(W, H))
+        : ratio;
+      const w = Math.round(W * scale),
+        h = Math.round(H * scale);
+      if (output.width !== w || output.height !== h) {
+        output.width = w;
+        output.height = h;
+      }
+      if (lines.length) {
+        ink.canvas.width = Math.round(W * ratio);
+        ink.canvas.height = Math.round(H * ratio);
+        ink.setTransform(ratio, 0, 0, ratio, 0, 0);
+      }
       dirty = true;
     }
     function draw(now: number) {
       if (!active || disposed) return;
       frame = requestAnimationFrame(draw);
-      if (now - last < (light ? 48 : 30) || !W || !H) return;
+      if (!W || !H || (!paint && !renderer)) return;
+      const { paused, selected } = state.current;
+      if (!dirty && !target.current && (paused || selected || !atlas.speed))
+        return;
+      if (now - last < (renderer ? 15 : 32)) return;
       const dt = Math.min(80, now - last);
       last = now;
       const c = cam.current,
         d = target.current;
-      const moving = !!d || pointers.current.size > 0;
-      if (quick !== moving) {
-        quick = moving;
-        resize();
-      }
       if (d) {
         const f = reduced.current ? 1 : 1 - Math.exp(-dt / 190);
         c.lon += wrap(d.lon - c.lon) * f;
@@ -134,7 +146,6 @@ export default function EarthStage({
         }
         dirty = true;
       } else if (
-        !flat &&
         !paused &&
         !selected &&
         !pointers.current.size &&
@@ -145,60 +156,68 @@ export default function EarthStage({
       }
       if (!dirty) return;
       dirty = false;
-      paint?.(ctx, c, flat);
-      const project = geometry(c, flat, W, H);
-      ink.clearRect(0, 0, W, H);
-      ink.save();
-      ink.lineCap = "round";
-      ink.lineJoin = "round";
-      for (const { p, b, path } of lines) {
-        const color = p.color || atlas.color;
-        const hot = !selected || selected === p || selected === b;
-        const trail = path.map((step) => project(step, step.h));
-        let prev: number | undefined;
-        ink.beginPath();
-        for (const [x, y, z] of trail) {
-          if (z <= 0) {
-            prev = undefined;
-            continue;
+      renderer?.draw(c);
+      paint?.(ctx, c);
+      const project = geometry(c, W, H);
+      if (lines.length) {
+        ink.clearRect(0, 0, W, H);
+        ink.save();
+        ink.lineCap = "round";
+        ink.lineJoin = "round";
+        for (const { p, b, path } of lines) {
+          const color = p.color || atlas.color;
+          const hot = !selected || selected === p || selected === b;
+          const trail = path.map((step) => project(step, step.h));
+          let prev: number | undefined;
+          ink.beginPath();
+          for (const [x, y, z] of trail) {
+            if (z <= 0) {
+              prev = undefined;
+              continue;
+            }
+            if (prev === undefined) ink.moveTo(x, y);
+            else ink.lineTo(x, y);
+            prev = x;
           }
-          if (prev === undefined || (flat && Math.abs(prev - x) > W / 2))
-            ink.moveTo(x, y);
-          else ink.lineTo(x, y);
-          prev = x;
-        }
-        // A dark edge keeps the path readable over snow and sunlit clouds.
-        ink.globalAlpha = hot ? 0.68 : 0.25;
-        ink.lineWidth = 4;
-        ink.strokeStyle = "#071932";
-        ink.stroke();
-        ink.globalAlpha = hot ? 1 : 0.45;
-        ink.strokeStyle = color;
-        ink.lineWidth = 2;
-        ink.shadowColor = color;
-        ink.shadowBlur = 6;
-        ink.stroke();
-        ink.shadowBlur = 0;
-        if (!flat && !paused && !selected && !reduced.current && atlas.speed) {
-          const progress = (now % 6200) / 5400;
-          if (progress < 1) {
-            const index = progress * (trail.length - 1),
-              k = Math.floor(index),
-              t = index - k;
-            const [x, y, z] = trail[k],
-              [nx, ny, nz] = trail[k + 1];
-            if (z > 0 && nz > 0) {
-              ink.beginPath();
-              ink.arc(x + (nx - x) * t, y + (ny - y) * t, 2.7, 0, Math.PI * 2);
-              ink.fillStyle = "#fff";
-              ink.shadowBlur = 10;
-              ink.fill();
-              ink.shadowBlur = 0;
+          // A dark edge keeps the path readable over snow and sunlit clouds.
+          ink.globalAlpha = hot ? 0.68 : 0.25;
+          ink.lineWidth = 4;
+          ink.strokeStyle = "#071932";
+          ink.stroke();
+          ink.globalAlpha = hot ? 1 : 0.45;
+          ink.strokeStyle = color;
+          ink.lineWidth = 2;
+          ink.shadowColor = color;
+          ink.shadowBlur = 6;
+          ink.stroke();
+          ink.shadowBlur = 0;
+          if (!paused && !selected && !reduced.current && atlas.speed) {
+            const progress = (now % 6200) / 5400;
+            if (progress < 1) {
+              const index = progress * (trail.length - 1),
+                k = Math.floor(index),
+                t = index - k;
+              const [x, y, z] = trail[k],
+                [nx, ny, nz] = trail[k + 1];
+              if (z > 0 && nz > 0) {
+                ink.beginPath();
+                ink.arc(
+                  x + (nx - x) * t,
+                  y + (ny - y) * t,
+                  2.7,
+                  0,
+                  Math.PI * 2,
+                );
+                ink.fillStyle = "#fff";
+                ink.shadowBlur = 10;
+                ink.fill();
+                ink.shadowBlur = 0;
+              }
             }
           }
         }
+        ink.restore();
       }
-      ink.restore();
       const occupied: number[][] = [];
       const order = atlas.points
         .map((p, i) => ({ p, i }))
@@ -246,6 +265,25 @@ export default function EarthStage({
         );
       }
     }
+    async function fallback() {
+      renderer?.dispose();
+      renderer = undefined;
+      screen.hidden = true;
+      canvas.hidden = false;
+      try {
+        const fn = await surface(light);
+        if (disposed) return;
+        paint = fn;
+        resize();
+        setStatus("ready");
+      } catch {
+        if (!disposed) setStatus("error");
+      }
+    }
+    function lost() {
+      if (renderer) void fallback();
+    }
+    screen.addEventListener("webglcontextlost", lost);
     const observer = new IntersectionObserver(([entry]) => {
       active = entry.isIntersecting;
       cancelAnimationFrame(frame);
@@ -253,16 +291,20 @@ export default function EarthStage({
       resize();
       if (!loading) {
         loading = true;
-        (loaded.current ??= surface(light))
+        gpuSurface(screen)
           .then((fn) => {
-            if (!disposed) {
-              paint = fn;
-              dirty = true;
-              setStatus("ready");
+            if (disposed) {
+              fn.dispose();
+              return;
             }
+            renderer = fn;
+            screen.hidden = false;
+            canvas.hidden = true;
+            resize();
+            setStatus("ready");
           })
           .catch(() => {
-            if (!disposed) setStatus("error");
+            if (!disposed) void fallback();
           });
       }
       frame = requestAnimationFrame(draw);
@@ -275,16 +317,18 @@ export default function EarthStage({
     };
     return () => {
       disposed = true;
+      screen.removeEventListener("webglcontextlost", lost);
+      renderer?.dispose();
       observer.disconnect();
       ro.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [atlas, flat, paused, selected]);
+  }, [atlas]);
   useEffect(() => {
     target.current = selected
-      ? { lon: selected.lon, lat: selected.lat, zoom: flat ? 2.6 : 1.64 }
+      ? { lon: selected.lon, lat: selected.lat, zoom: 1.64 }
       : start();
-  }, [selected, flat, atlas.scope]);
+  }, [selected, atlas.scope]);
   function zoom(factor: number) {
     target.current = null;
     cam.current.zoom = clamp(cam.current.zoom * factor, 1, 5);
@@ -300,11 +344,12 @@ export default function EarthStage({
   }
   return (
     <>
-      <div className="earth-stage" ref={stage} data-flat={flat}>
-        <canvas ref={earth} aria-hidden="true" />
+      <div className="earth-stage" ref={stage}>
+        <canvas ref={gpu} aria-hidden="true" />
+        <canvas ref={earth} hidden aria-hidden="true" />
         <canvas
           ref={overlay}
-          aria-label={t("Перетащите карту для поворота", "Drag to rotate")}
+          aria-label={t("Перетащите глобус для поворота", "Drag to rotate")}
           onPointerDown={(e) => {
             e.currentTarget.setPointerCapture(e.pointerId);
             pointers.current.set(e.pointerId, [e.clientX, e.clientY]);
@@ -328,7 +373,7 @@ export default function EarthStage({
               return;
             }
             const c = cam.current,
-              k = (flat ? 360 : 145) / e.currentTarget.clientWidth / c.zoom;
+              k = 145 / e.currentTarget.clientWidth / c.zoom;
             c.lon = wrap(c.lon + (x - e.clientX) * k);
             c.lat = clamp(c.lat + (e.clientY - y) * k, -90, 90);
             invalidate.current();
@@ -362,13 +407,13 @@ export default function EarthStage({
         {status !== "ready" && (
           <span className="earth-status">
             {status === "loading"
-              ? t("Загрузка карты…", "Loading…")
+              ? t("Загрузка глобуса…", "Loading…")
               : t("Текстура недоступна", "Texture unavailable")}
           </span>
         )}
       </div>
       <div className="earth-tools">
-        {!flat && atlas.speed > 0 && (
+        {atlas.speed > 0 && (
           <button
             type="button"
             onClick={() => {

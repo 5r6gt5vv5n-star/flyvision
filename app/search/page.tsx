@@ -33,7 +33,7 @@ const pages = [
   { href: "/news/beijing", title: "Следующий выпуск — Пекин", kind: "Новости" },
   { href: "/about", title: "История Flyvision", kind: "О проекте" },
   { href: "/flyvision-2026/groups", title: "Отряды, команды, города и музыкальные номера 2026", kind: "Участники" },
-  { href: "/flyvision-2026/map", title: "Карта первого концерта", kind: "Архив" },
+  { href: "/flyvision-2026/map", title: "Глобус первого концерта", kind: "Архив" },
   { href: "/china-2027/guests", title: "Гости концерта 2027", kind: "Раздел" },
   { href: "/flyvision-2026/guests", title: "Гости и музыкальные номера 2026", kind: "Медиа" },
   { href: "/news", title: "Новости Flyvision", kind: "Раздел" },

@@ -81,7 +81,7 @@ export const archiveCards = [
     "map",
     "slide-3.jpg",
     ["ГЕОГРАФИЯ", "GEOGRAPHY"],
-    ["Карта концерта", "Concert map"],
+    ["Глобус", "Globe"],
     [
       "Города и страны, которые представили отряды на первом Flyvision.",
       "Explore the cities and countries the groups represented at the first Flyvision.",

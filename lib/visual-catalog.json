@@ -1090,15 +1090,15 @@
     "id": "visual:text:value:app_flyvision-2026_map_layout:1omv81q",
     "kind": "text",
     "page": "/flyvision-2026/map",
-    "label": "Карта первого концерта",
-    "initial": "Карта первого концерта"
+    "label": "Глобус первого концерта",
+    "initial": "Глобус первого концерта"
   },
   {
     "id": "visual:text:value:app_flyvision-2026_map_layout:1uc43gq",
     "kind": "text",
     "page": "/flyvision-2026/map",
-    "label": "Интерактивная карта команд и номеров первого концерта Flyvision.",
-    "initial": "Интерактивная карта команд и номеров первого концерта Flyvision."
+    "label": "Интерактивный глобус команд и номеров первого концерта Flyvision.",
+    "initial": "Интерактивный глобус команд и номеров первого концерта Flyvision."
   },
   {
     "id": "visual:text:value:app_flyvision-2026_map_page:p9u9y9",
@@ -1860,8 +1860,8 @@
     "id": "visual:text:app_flyvision-2026_team_id_page:166ls0l",
     "kind": "text",
     "page": "/flyvision-2026/team/[id]",
-    "label": "← ВЕРНУТЬСЯ К КАРТЕ",
-    "initial": "← ВЕРНУТЬСЯ К КАРТЕ"
+    "label": "← ВЕРНУТЬСЯ К ГЛОБУСУ",
+    "initial": "← ВЕРНУТЬСЯ К ГЛОБУСУ"
   },
   {
     "id": "visual:text:app_flyvision-2026_team_id_page:15erjs6",
@@ -1909,8 +1909,8 @@
     "id": "visual:text:app_flyvision-2026_team_id_page:1yu6kwk",
     "kind": "text",
     "page": "/flyvision-2026/team/[id]",
-    "label": "← К КАРТЕ",
-    "initial": "← К КАРТЕ"
+    "label": "← К ГЛОБУСУ",
+    "initial": "← К ГЛОБУСУ"
   },
   {
     "id": "visual:text:value:app_flyvision-2026_team_layout:fwadis",
@@ -2743,8 +2743,8 @@
     "id": "visual:text:value:app_search_page:1omv81q",
     "kind": "text",
     "page": "/search",
-    "label": "Карта первого концерта",
-    "initial": "Карта первого концерта"
+    "label": "Глобус первого концерта",
+    "initial": "Глобус первого концерта"
   },
   {
     "id": "visual:text:value:app_search_page:69d21a",

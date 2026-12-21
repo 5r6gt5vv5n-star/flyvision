@@ -1,4 +1,6 @@
+import {beijingSections} from "./beijing-sections";
 export const publicPages = [
+  ...beijingSections.map(item=>[item.path,"Пекин 2027 — "+item.ru] as const),
   ["/", "Главная"], ["/about", "О нас"], ["/calendar", "Общий календарь"],
   ["/contact", "Контакты"], ["/editions", "Все выпуски"], ["/history-concerts", "История концертов"],
   ["/journey", "Путешествие Flyvision"], ["/media", "Медиа"], ["/news", "Новости"],

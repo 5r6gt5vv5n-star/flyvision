@@ -28,7 +28,7 @@ export default function ParticipantViews({atlas,people,slug,title,guest=false}:{
       </nav>
       {people.length===0&&!atlas.points.some(p=>p.id!=="venue")?<p className="fv-media-intro">{guest?<SiteText contentId="visual:text:china.guests.empty" fallback="Гостевые номера будут опубликованы здесь."/>:<SiteText contentId="visual:text:app_china-2027_participants_page:qge6y2" fallback="Состав участников будет опубликован после подтверждения."/>}</p>:<>
         <div className="groups-view-switch"><button aria-pressed={view==="cards"} onClick={()=>setView("cards")}><SiteText contentId="visual:text:components_ParticipantViews:apvzh6" fallback="Карточки"/></button><button aria-pressed={view==="globe"} disabled={!atlas.points.some(p=>p.id!=="venue")} onClick={()=>setView("globe")}><SiteText contentId="visual:text:components_ParticipantViews:10w3bmc" fallback="Глобус"/></button></div>
-        {view==="globe"?<ConcertGlobe atlas={atlas} title={title} intro={publicText("География стран, представленных участниками.",locale)}/>:guest?(
+        {view==="globe"?<ConcertGlobe externalSwitch atlas={atlas} title={title} intro={publicText("География стран, представленных участниками.",locale)}/>:guest?(
           <div className="guests-tiles-grid">
             {people.map(p => <GuestTile key={p.id} href={participantHref(slug,p.id)}
               color="china" photo={p.photoUrl} photoId={`visual:record:participant:${p.id}:photoUrl`}

@@ -26,7 +26,7 @@ export default async function AdminContentPage({ searchParams }: { searchParams:
     getSiteText("home.card.2026.image", "/images/flyvision-bg-purple.jpg"),
     getSiteText("concert.2026.title", "ПЕРВЫЙ КОНЦЕРТ"),
     getSiteText("concert.2026.date", "16 ИЮНЯ 2026 · УЛЬЯНОВСК · «КОМПАС»"),
-    getSiteText("concert.2026.button", "ОТКРЫТЬ КАРТУ"),
+    getSiteText("concert.2026.button", "ОТКРЫТЬ ГЛОБУС"),
     getSiteText("concert.2026.image", "/images/flyvision-bg-purple.jpg"),
   ]);
   return (

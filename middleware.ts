@@ -1,3 +1,4 @@
+import {isBeijingSection} from "@/lib/beijing-sections";
 import {NextRequest,NextResponse} from "next/server";
 import {jwtVerify} from "jose";
 import {visibilityKey} from "@/lib/public-pages";
@@ -6,11 +7,12 @@ const encode=(value:string)=>value.replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&
 export async function middleware(request:NextRequest){
  const pathname=request.nextUrl.pathname;
  if(/^\/(?:admin|backstage|maintenance|coming-soon|api\/admin|api\/backstage|_next|images|fonts|videos)(?:\/|$)/.test(pathname)||pathname==="/favicon.ico")return NextResponse.next();
- if(!process.env.DATABASE_URL)return NextResponse.next();
+ if(!process.env.DATABASE_URL)return isBeijingSection(pathname)?NextResponse.rewrite(new URL("/coming-soon",request.url)):NextResponse.next();
  const pagePath=pathname==="/api/vote"?"/vote":pathname.replace(/\/$/,"")||"/";
  const settings=await prisma.siteSetting.findMany({where:{key:{in:["site.maintenance",visibilityKey(pagePath)]}}}).catch(()=>[]);
  const state=settings.find(s=>s.key==="site.maintenance");
- const hidden=settings.some(s=>s.key===visibilityKey(pagePath)&&s.value===false);
+ const visible=settings.find(s=>s.key===visibilityKey(pagePath))?.value;
+ const hidden=isBeijingSection(pagePath)?visible!==true:visible===false;
  const maintenance=typeof state?.value==="string"&&!!state.value.trim();
  if(!maintenance&&!hidden)return NextResponse.next();
  const token=request.cookies.get("flyvision_admin")?.value;

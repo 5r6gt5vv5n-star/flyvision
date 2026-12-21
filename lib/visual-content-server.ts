@@ -1,3 +1,5 @@
+import {visibilityKey} from "./public-pages";
+import {beijingSections,sectionFields} from "./beijing-sections";
 import {archiveFields} from "./archive-overview";
 import {story,dialogue} from "./about-story";
 import "server-only";
@@ -15,7 +17,7 @@ const editableHeroFields:VisualField[]=[
  {id:"visual:image:home.hero.logo",kind:"image",page:"/",label:"Главный экран · логотип",initial:"/images/china-2027-logo.png"},
  {id:"visual:text:concert.2026.title",kind:"text",page:"/flyvision-2026",label:"Первый экран · заголовок",initial:"ПЕРВЫЙ КОНЦЕРТ"},
  {id:"visual:text:concert.2026.date",kind:"text",page:"/flyvision-2026",label:"Первый экран · дата и место",initial:"16 ИЮНЯ 2026 · УЛЬЯНОВСК · «КОМПАС»"},
- {id:"visual:text:concert.2026.button",kind:"text",page:"/flyvision-2026",label:"Первый экран · кнопка",initial:"ОТКРЫТЬ КАРТУ"},
+ {id:"visual:text:concert.2026.button",kind:"text",page:"/flyvision-2026",label:"Первый экран · кнопка",initial:"ОТКРЫТЬ ГЛОБУС"},
  {id:"visual:image:concert.2026.image",kind:"background",page:"/flyvision-2026",label:"Первый экран · фотография",initial:"/images/flyvision-bg-purple.jpg"},
 ];
 const settingAliases=new Map(editableHeroFields.flatMap(field=>{
@@ -40,7 +42,7 @@ const voteAppearanceFields:VisualField[]=[
   ["card","Цвет карточек участников","#2a2433"], ["border","Границы карточек","#64536d"], ["button","Цвет кнопок голосования","#8969dc"], ["buttonText","Текст кнопок","#ffffff"],
   ["dialog","Фон окна подтверждения и ожидания","#241d2a"], ["results","Фон строк результатов","#2a2433"], ["countdown","Цифры обратного отсчёта","#f7f5fa"], ["muted","Второстепенный текст","#c0b9cb"],
 ].map(([key,label,initial])=>({id:`visual:color:vote:${key}`,kind:"color",page:"/vote",label,initial}));
-const catalog:VisualField[]=[...(fields as VisualField[]),...archiveFields,...story.flat(),...dialogue,...editableHeroFields,...additionalHomeFields,...newTextFields,...voteAppearanceFields].map((field:VisualField) => {
+const catalog:VisualField[]=[...(fields as VisualField[]),...sectionFields,...archiveFields,...story.flat(),...dialogue,...editableHeroFields,...additionalHomeFields,...newTextFields,...voteAppearanceFields].map((field:VisualField) => {
   if(field.kind!=="text" || field.english) return field;
   const english=publicText(field.initial,"en");
   return english===field.initial?field:{...field,english};
@@ -70,13 +72,21 @@ export async function getVisualEditorFields(){
   return {fields:[...visualFields,...records.fields,...pages.flatMap(makeAppearanceFields)],recordValues:records.values};
 }
 
-export async function getVisualContent():Promise<VisualContent>{
+export async function getVisualContent(publicOnly=false):Promise<VisualContent>{
   if(!process.env.DATABASE_URL)return {};
   try{
-    const rows=await prisma.siteSetting.findMany({where:{OR:[{key:{startsWith:"visual:"}},{key:{in:[...settingAliases.values()]}}]},select:{key:true,value:true}});
+    const rows=await prisma.siteSetting.findMany({where:{OR:[{key:{startsWith:"visual:"}},{key:{in:[...settingAliases.values(),...beijingSections.map(s=>visibilityKey(s.path))]}}]},select:{key:true,value:true}});
     const aliasesByStorage=new Map([...settingAliases].map(([id,key])=>[key,id]));
     const values:VisualContent={};
     for(const row of rows){const id=aliasesByStorage.get(row.key)??row.key;if(typeof row.value==="string"&&(visualFieldById.has(id)||isPageAppearance(id)||id.startsWith(layoutPrefix)&&isPublicLayoutPage(id.slice(layoutPrefix.length))&&parseLayout(row.value)!==null||id.endsWith(":en")&&visualFieldById.has(id.slice(0,-3))))values[id]=row.value;}
+    if(publicOnly){
+      for(const section of beijingSections){
+        if(rows.some(row=>row.key===visibilityKey(section.path)&&row.value===true))continue;
+        for(const key of Object.keys(values)){
+          if(key.includes(":beijing."+section.slug+".")||key.includes(":"+section.path+":")||key.endsWith(":"+section.path))delete values[key];
+        }
+      }
+    }
     return values;
   }catch{return {};}
 }

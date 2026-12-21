@@ -2,8 +2,8 @@ import {localizePublicMetadata} from "@/lib/public-metadata";
 import {getLocale} from "@/lib/locale";
 export async function generateMetadata() {
   return localizePublicMetadata({
-  title: "Карта первого концерта",
-  description: "Интерактивная карта команд и номеров первого концерта Flyvision.",
+  title: "Глобус первого концерта",
+  description: "Интерактивный глобус команд и номеров первого концерта Flyvision.",
 }, await getLocale());
 }
 

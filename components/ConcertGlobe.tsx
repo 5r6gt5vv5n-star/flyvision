@@ -7,6 +7,7 @@ import { publicText } from "@/lib/public-language";
 import { useLocale, useTranslate } from "./LocaleProvider";
 import { SiteText, SiteValue } from "./VisualContent";
 
+import CountryFlag from "./CountryFlag";
 import MediaSlot from "./MediaSlot";
 import "./atlas.css";
 const Stage = dynamic(() => import("./EarthStage"), {
@@ -18,15 +19,17 @@ export default function ConcertGlobe({
   title,
   intro,
   primary = false,
+  externalSwitch = false,
 }: {
   atlas: Atlas;
   title: string;
   intro: string;
   primary?: boolean;
+  externalSwitch?: boolean;
 }) {
   const locale = useLocale(),
     t = useTranslate();
-  const [flat, setFlat] = useState(false),
+  const [cards, setCards] = useState(false),
     [id, setId] = useState(""),
     [query, setQuery] = useState("");
   const panel = useRef<HTMLElement>(null);
@@ -81,7 +84,6 @@ export default function ConcertGlobe({
   );
   function choose(p: GlobeStop) {
     setId(p.id);
-    setQuery("");
     if (innerWidth <= 850)
       requestAnimationFrame(() => {
         const box = panel.current?.getBoundingClientRect();
@@ -138,31 +140,55 @@ export default function ConcertGlobe({
           ))}
         </div>
       )}
-      <div className="atlas-frame">
+      <div className="atlas-frame" data-cards={cards}>
         <div className="atlas-space">
-          <div className="atlas-modes">
-            {[t("Глобус", "Globe"), t("Карта", "Map")].map((label, i) => (
-              <button
-                type="button"
-                key={label}
-                aria-pressed={flat === !!i}
-                onClick={() => setFlat(!!i)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          <Stage
-            atlas={view}
-            flat={flat}
-            selected={selected}
-            choose={choose}
-            reset={() => {
-              setId("");
-              setQuery("");
-            }}
-            name={name}
-          />
+          {!externalSwitch && (
+            <div className="atlas-modes">
+              {[t("Глобус", "Globe"), t("Карточки", "Cards")].map(
+                (label, i) => (
+                  <button
+                    type="button"
+                    key={label}
+                    aria-pressed={cards === !!i}
+                    onClick={() => setCards(!!i)}
+                  >
+                    {label}
+                  </button>
+                ),
+              )}
+            </div>
+          )}
+          {cards ? (
+            <div className="atlas-cards">
+              {matches.map((p) => (
+                <button
+                  type="button"
+                  key={p.id}
+                  aria-pressed={p === selected}
+                  onClick={() => choose(p)}
+                >
+                  {p.photo && <MediaSlot src={p.photo} alt="" ratio="16 / 9" />}
+                  <strong>
+                    <CountryFlag code={p.countryCode} />
+                    {name(p)}
+                  </strong>
+                  <small>{subtitle(p)}</small>
+                </button>
+              ))}
+              {!matches.length && <p>{t("Ничего не найдено", "No matches")}</p>}
+            </div>
+          ) : (
+            <Stage
+              atlas={view}
+              selected={selected}
+              choose={choose}
+              reset={() => {
+                setId("");
+                setQuery("");
+              }}
+              name={name}
+            />
+          )}
         </div>
         <aside ref={panel} className="atlas-panel">
           {selected ? (
@@ -189,11 +215,11 @@ export default function ConcertGlobe({
                     : history
                       ? "Flyvision"
                       : china
-                        ? atlas.scope === "guests"
+                        ? selected.guest || atlas.scope === "guests"
                           ? t("Гости концерта", "Concert guests")
                           : t("Участники", "Participants")
                         : selected.id.startsWith("custom-")
-                          ? t("Точка на карте", "Location")
+                          ? t("Место", "Location")
                           : t("Гости концерта", "Concert guests")}
               </small>
               <h3>{name(selected)}</h3>
@@ -211,7 +237,7 @@ export default function ConcertGlobe({
             <>
               <div className="atlas-label">
                 <strong>
-                  {history ? (
+                  {cards ? t("Карточки","Cards") : history ? (
                     t("Выпуски", "Editions")
                   ) : (
                     <SiteText
@@ -220,11 +246,11 @@ export default function ConcertGlobe({
                     />
                   )}
                 </strong>
-                <span>{points.length}</span>
+                <span>{matches.length}</span>
               </div>
               <input
                 type="search"
-                aria-label={t("Поиск по карте", "Search map")}
+                aria-label={t("Поиск по списку", "Search locations")}
                 placeholder={
                   history
                     ? t("Город или год", "City or year")
@@ -236,11 +262,9 @@ export default function ConcertGlobe({
               <div className="atlas-list">
                 {matches.map((p) => (
                   <button type="button" key={p.id} onClick={() => choose(p)}>
-                    <i
-                      aria-hidden="true"
-                      className="atlas-dot"
-                      style={{ color: p.color || atlas.color }}
-                    />
+                    <span className="atlas-flag">
+                      <CountryFlag code={p.countryCode} />
+                    </span>
                     <span>
                       {name(p)}
                       <small>{subtitle(p)}</small>

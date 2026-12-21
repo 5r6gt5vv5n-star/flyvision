@@ -1,3 +1,4 @@
+import {isBeijingSection} from "@/lib/beijing-sections";
 import LinkArrow from "@/components/LinkArrow";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin-auth";
@@ -19,6 +20,7 @@ async function changeVisibility(path: string, visible: boolean) {
   ]);
   revalidatePath("/admin/pages");
   revalidatePath(path);
+  if(isBeijingSection(path))revalidatePath("/china-2027");
 }
 export default async function Pages() {
   const admin = await requireAdmin();
@@ -36,11 +38,11 @@ export default async function Pages() {
     if(!pages.has(`/news/${item.slug}`)) pages.set(`/news/${item.slug}`,title);
     if(item.event?.slug==="china-2027") pages.set(`/china-2027/news/${item.slug}`, `${title} · China 2027`);
   }
-  const hidden = new Set(settings.filter(s=>s.value===false).map(s=>s.key));
+  const statuses=new Map(settings.map(s=>[s.key,s.value]));
   return <AdminShell email={admin.email} active="pages"><AdminPageHeading title="Видимость страниц" description="Скрытая страница остаётся доступной по адресу и показывает сообщение о скором появлении информации."/>
     <div className="panel-shortcuts"><Link href="/admin/pages/text">Редактировать тексты страниц</Link></div>
     <section className="admin-panel-card"><div className="backstage-table-scroll"><table className="backstage-data-table page-visibility-table"><thead><tr><th>Страница</th><th>Статус</th><th>Действие</th></tr></thead><tbody>
-      {[...pages].map(([path,label])=>{const visible=!hidden.has(visibilityKey(path));return <tr key={path}><td><Link href={path} target="_blank">{label} <LinkArrow/></Link><small>{path}</small></td><td><span className={`admin-pill${visible?" admin-pill--unread":""}`}>{visible?"На сайте":"Скоро"}</span></td><td><div className="page-edit-actions"><Link className="admin-secondary-button" href={`/admin/pages/text?page=${encodeURIComponent(path)}`}>Изменить текст</Link><form action={changeVisibility.bind(null,path,!visible)}><button className="admin-secondary-button">{visible?"Скрыть":"Показать"}</button></form></div></td></tr>;})}
+      {[...pages].map(([path,label])=>{const status=statuses.get(visibilityKey(path)),draft=isBeijingSection(path),visible=draft?status===true:status!==false;return <tr key={path}><td><Link href={visible?path:path+"?preview=1"} target="_blank">{label} <LinkArrow/></Link><small>{path}</small></td><td><span className={`admin-pill${visible?" admin-pill--unread":""}`}>{visible?"На сайте":"Скоро"}</span></td><td><div className="page-edit-actions">{draft&&<Link className="admin-secondary-button" href={`/admin/site?page=${encodeURIComponent(path)}`}>Оформить</Link>}<Link className="admin-secondary-button" href={`/admin/pages/text?page=${encodeURIComponent(path)}`}>Изменить текст</Link><form action={changeVisibility.bind(null,path,!visible)}><button className="admin-secondary-button">{visible?"Скрыть":"Показать"}</button></form></div></td></tr>;})}
     </tbody></table></div></section>
   </AdminShell>;
 }

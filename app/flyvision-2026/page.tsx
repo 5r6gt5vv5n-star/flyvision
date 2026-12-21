@@ -51,7 +51,7 @@ export default async function Flyvision2026() {
           <p className="hero-2026-date"><SiteText contentId="visual:text:concert.2026.date" fallback={date}/></p>
 
           <Link href="/flyvision-2026/map" className="hero-2026-btn">
-            <SiteText contentId="visual:text:concert.2026.button" fallback="ОТКРЫТЬ КАРТУ"/>
+            <SiteText contentId="visual:text:concert.2026.button" fallback="ОТКРЫТЬ ГЛОБУС"/>
           </Link>
         </div>
       </SiteBox>

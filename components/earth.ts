@@ -4,9 +4,9 @@ export const clamp = (n: number, a: number, b: number) =>
   Math.max(a, Math.min(b, n));
 export const wrap = (v: number) => ((((v + 180) % 360) + 360) % 360) - 180;
 export type Camera = { lon: number; lat: number; zoom: number };
-export const home = (flat: boolean, scope: Atlas["scope"]) => ({
-  lat: flat ? 0 : scope === "journey" ? 21 : 46,
-  lon: flat ? 0 : scope === "journey" ? 82 : 47,
+export const home = (scope: Atlas["scope"]) => ({
+  lat: scope === "journey" ? 21 : 46,
+  lon: scope === "journey" ? 82 : 47,
   zoom: 1,
 });
 // Inverse orthographic projection. Cache the latitude and lighting of each
@@ -34,9 +34,9 @@ export async function surface(light: boolean) {
     uv: Int32Array,
     sun: Float32Array,
     rim: Float32Array;
-  return (ctx: CanvasRenderingContext2D, cam: Camera, flat: boolean) => {
+  return (ctx: CanvasRenderingContext2D, cam: Camera) => {
     const { width: W, height: H } = ctx.canvas;
-    const key = [W, H, cam.lat, cam.zoom, flat].join();
+    const key = [W, H, cam.lat, cam.zoom].join();
     if (last !== key) {
       last = key;
       const size = W * H;
@@ -54,32 +54,20 @@ export async function surface(light: boolean) {
           const a = (x + 0.5 - W / 2) / r,
             b = (H / 2 - y - 0.5) / r;
           let lon, lat;
-          if (flat) {
-            lon = 0.5 + (x + 0.5 - W / 2) / (W * cam.zoom);
-            lat =
-              0.5 - cam.lat / 180 + ((y + 0.5 - H / 2) * 2) / (W * cam.zoom);
-            if (lat < 0 || lat >= 1) {
-              uv[k] = -1;
-              continue;
-            }
-            sun[k] = 1;
-            rim[k] = 0;
-          } else {
-            const z2 = 1 - a * a - b * b;
-            if (z2 < 0) {
-              uv[k] = -1;
-              continue;
-            }
-            const z = Math.sqrt(z2);
-            lon = 0.5 + Math.atan2(a, z * c - b * s) / (2 * Math.PI);
-            lat = 0.5 - Math.asin(clamp(b * c + z * s, -1, 1)) / Math.PI;
-            sun[k] = clamp(
-              (-0.78 * a + 0.49 * b + 0.37 * z + 0.22) * 1.45,
-              0,
-              1.03,
-            );
-            rim[k] = (1 - z) ** 3;
+          const z2 = 1 - a * a - b * b;
+          if (z2 < 0) {
+            uv[k] = -1;
+            continue;
           }
+          const z = Math.sqrt(z2);
+          lon = 0.5 + Math.atan2(a, z * c - b * s) / (2 * Math.PI);
+          lat = 0.5 - Math.asin(clamp(b * c + z * s, -1, 1)) / Math.PI;
+          sun[k] = clamp(
+            (-0.78 * a + 0.49 * b + 0.37 * z + 0.22) * 1.45,
+            0,
+            1.03,
+          );
+          rim[k] = (1 - z) ** 3;
           uv[k] =
             Math.min(w / 2 - 1, Math.floor((lat * w) / 2)) * w +
             Math.min(w - 1, Math.floor(lon * w));
@@ -109,19 +97,13 @@ export async function surface(light: boolean) {
     ctx.putImageData(image, 0, 0);
   };
 }
-export function geometry(cam: Camera, flat: boolean, W: number, H: number) {
+export function geometry(cam: Camera, W: number, H: number) {
   const q = cam.lat * rad,
     cs = Math.cos(q),
     sn = Math.sin(q),
     r = Math.min(W, H) * 0.425 * cam.zoom;
   return (p: Pick<GlobeStop, "lat" | "lon">, height = 0) => {
     const d = wrap(p.lon - cam.lon);
-    if (flat)
-      return [
-        W / 2 + ((d * W) / 360) * cam.zoom,
-        H / 2 - (((p.lat - cam.lat) * W) / 360) * cam.zoom,
-        1,
-      ];
     const lat = p.lat * rad,
       f = Math.cos(lat) * Math.cos(d * rad),
       s = Math.sin(lat);

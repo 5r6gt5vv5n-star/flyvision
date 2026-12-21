@@ -54,8 +54,9 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const [locale,visualContent,session]=await Promise.all([getLocale(),getVisualContent(),getAdminSession()]);
+  const [locale,session]=await Promise.all([getLocale(),getAdminSession()]);
   const canPreview=!!(session&&await prisma.adminUser.findFirst({where:{id:session.id,role:"ADMIN"},select:{id:true}}).catch(()=>null));
+  const visualContent=await getVisualContent(!canPreview);
   return (
     <html lang={locale} data-theme="dark" suppressHydrationWarning style={visualCssVariables(visualContent) as CSSProperties}>
       <body>

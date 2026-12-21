@@ -144,7 +144,7 @@ export default function TeamPage() {
             <h1 className="team-title"><SiteText contentId="visual:text:app_flyvision-2026_team_id_page:12s79s9" fallback={"СТРАНИЦА НЕ НАЙДЕНА"}/></h1>
             <p className="team-description"><SiteText contentId="visual:text:app_flyvision-2026_team_id_page:as05xs" fallback={"Такой страницы не существует."}/></p>
             <div className="team-buttons">
-              <Link href="/flyvision-2026/map" className="team-back-btn"><SiteText contentId="visual:text:app_flyvision-2026_team_id_page:166ls0l" fallback={"← ВЕРНУТЬСЯ К КАРТЕ"}/></Link>
+              <Link href="/flyvision-2026/map" className="team-back-btn"><SiteText contentId="visual:text:app_flyvision-2026_team_id_page:166ls0l" fallback={"← ВЕРНУТЬСЯ К ГЛОБУСУ"}/></Link>
             </div>
           </div>
         </div>
@@ -193,7 +193,7 @@ export default function TeamPage() {
             )}
 
             {team.type === "team" && <Link href="/flyvision-2026/groups" className="team-back-btn"><SiteText contentId="visual:text:archive:back-to-teams" fallback="← К участникам"/></Link>}
-            <Link href="/flyvision-2026/map" className="team-back-btn"><SiteText contentId="visual:text:app_flyvision-2026_team_id_page:1yu6kwk" fallback={"← К КАРТЕ"}/></Link>
+            <Link href="/flyvision-2026/map" className="team-back-btn"><SiteText contentId="visual:text:app_flyvision-2026_team_id_page:1yu6kwk" fallback={"← К ГЛОБУСУ"}/></Link>
           </div>
         </div>
       </div>
