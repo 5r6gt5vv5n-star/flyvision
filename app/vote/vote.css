@@ -60,3 +60,55 @@ body:has(.fv-header):not(:has(.admin-shell)) .vote-screen .fv-button {background
 body:has(.fv-header):not(:has(.admin-shell)) .vote-screen .fv-button:not(:disabled):hover {background:var(--vote-button,var(--vote-accent));color:var(--vote-buttonText,#fff);filter:brightness(1.12)}
 .vote-screen .vote-waiting strong {color:var(--vote-countdown,var(--fv-page-text,var(--text)))}
 .vote-screen :is(.vote-heading p,.vote-candidate p,.vote-waiting p,.vote-result-row small){color:var(--vote-muted,inherit)}
+
+body main.vote-screen {
+  min-height:100vh;min-height:100dvh;
+  background:linear-gradient(#24030f70,#30010f99),url('/images/china-bg-2.jpg') center top/cover;
+  color:#fff9ef;
+}
+.vote-screen .vote-inner {width:100%}
+.vote-screen:has(.vote-waiting) {
+  display:grid;place-items:center;padding-block:0;
+  background:linear-gradient(180deg,#44001880,transparent 37%,transparent 55%,#41000c77),url('/images/china-bg-1.jpg') center/cover;
+}
+.vote-screen:has(.vote-waiting) .vote-inner {display:grid;grid-template-rows:1fr 1fr;min-height:max(100dvh,580px)}
+.vote-screen:has(.vote-waiting) .vote-heading {align-self:center;margin:72px 0 0;text-shadow:0 2px 14px #68020a}
+.vote-screen .vote-heading p {color:inherit;opacity:1}
+body .vote-screen .vote-waiting {
+  align-self:center;margin:6vh auto 0;padding:clamp(20px,4vw,36px);
+  background:linear-gradient(130deg,#610517ef,#370516ed);color:#fff8e4;
+  border:1px solid #ffdc8caa;box-shadow:0 20px 65px #61001566;text-wrap:balance;
+}
+.vote-waiting h2,.vote-results h2,.vote-result-row b {color:#ffe49e}
+.vote-screen .vote-dialog>div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
+body .vote-screen .vote-dialog button.vote-action {
+  width:100%;padding:0 4px;font:700 14px/1.2 var(--font);min-height:48px;
+  border-radius:16px;border:1px solid #ffd67e;background:#ffe19b;color:#481018;cursor:pointer;
+}
+body .vote-screen .vote-dialog button.vote-action:last-child {color:#ffe19b;background:#480e1b}
+.vote-dialog .vote-action:focus-visible {outline:2px solid white;outline-offset:3px}
+.vote-screen .vote-dialog {max-height:90dvh;overflow:auto;padding:clamp(16px,5vw,26px)}
+@media(max-width:360px){.vote-screen .vote-dialog>div {grid-template-columns:1fr}}
+body:has(.vote-clock) {overflow:hidden}
+body:has(.vote-clock) :is(.fv-header,footer,.vote-heading) {display:none}
+.vote-clock {
+  position:fixed;inset:0;z-index:9999;display:grid;place-items:center;
+  background:radial-gradient(circle,#ffbb453d,transparent 60%),url('/images/china-bg-2.jpg') center/cover;
+}
+.vote-clock strong {
+  font:800 min(37vw,50dvh)/1 var(--font);color:var(--vote-countdown,#fff2c2);
+  text-shadow:0 8px 0 #c04a16,0 16px 70px #ffad30;animation:vote-beat 1s ease-out both;
+}
+.vote-clock::before {
+  content:"";position:absolute;inset:50% auto auto 50%;width:85vmin;aspect-ratio:1;
+  border-radius:50%;border:1px solid #ffe192aa;box-shadow:0 0 45px #ffaa323d,inset 0 0 40px #ffbc4840;transform:translate(-50%,-50%);
+}
+@keyframes vote-beat {from{opacity:.75;transform:scale(.8)}35%{opacity:1;transform:scale(1.05)}to{transform:scale(1)}}
+.vote-results {max-width:800px;margin:auto;text-align:center}
+.vote-screen .vote-result-row {
+  background:var(--vote-results,#38091bee);border:1px solid #ffd28155;text-align:left;overflow-wrap:anywhere;
+  animation:vote-arrive .65s ease-out both;
+}
+.vote-result-row b {animation:vote-beat 1s ease-out both}
+@keyframes vote-arrive {from{opacity:0;transform:translateY(-18px) scale(.96)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.vote-clock strong,.vote-screen .vote-result-row,.vote-result-row b {animation:none}}

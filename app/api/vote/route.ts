@@ -35,6 +35,13 @@ export async function POST(request:NextRequest) {
   }catch(error){return reply({error:error instanceof Error&&error.message==="already"?"Ваш голос уже принят.":"Голосование закрыто или выбор недоступен"},409);}
 }
 export async function GET(request:NextRequest){
+  if(request.nextUrl.searchParams.has("notice")){
+    const current=await prisma.voting.findFirst({
+      where:{state:{in:["OPEN","CLOSED","RESULTS"]},event:{status:"LIVE",published:true,deletedAt:null}},
+      orderBy:{opensAt:"desc"},select:{state:true}
+    });
+    return reply({open:current?.state==="OPEN"});
+  }
   const token=request.cookies.get("fv-voter")?.value;
   const votingId=request.nextUrl.searchParams.get("voting");
   let voted=false;

@@ -444,3 +444,13 @@ a.bs-readiness:hover strong {color:var(--bs-accent)}
     white-space:normal;overflow-wrap:anywhere;text-align:center;
   }
 }
+
+.bs-mobile-back {display:none}
+@media(max-width:850px){
+  main:has(.bs-mobile-back) {padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  main a.bs-mobile-back {
+    display:inline-flex;position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:16px;
+    z-index:20;align-items:center;padding:0 16px;min-height:44px;border-radius:30px;
+    background:#342950;color:#fff;border:1px solid #c9afff80;box-shadow:0 4px 16px #0005;font-size:14px;text-decoration:none;
+  }
+}
