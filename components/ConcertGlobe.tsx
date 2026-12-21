@@ -38,9 +38,9 @@ export default function ConcertGlobe({
   const points = useMemo(
     () =>
       atlas.points
-        .filter((p) => !p.hidden)
+        .filter((p) => !p.hidden && !(china && p.id === "venue"))
         .sort((a, b) => (history ? (a.year ?? 0) - (b.year ?? 0) : 0)),
-    [atlas, history],
+    [atlas, history, china],
   );
   const view = useMemo(() => ({ ...atlas, points }), [atlas, points]);
   const selected = points.find((p) => p.id === id);

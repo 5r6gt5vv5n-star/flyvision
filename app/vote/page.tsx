@@ -3,7 +3,9 @@ import { SiteText, SiteValue } from "@/components/VisualContent";
 import { getVoteDesign } from "@/lib/vote-design";
 import { activeVoting } from "@/lib/live";
 import { prisma } from "@/lib/prisma";
-import { makeResult, resultKey, resultSchema } from "@/lib/vote-results";
+import VoteBackdrop from "./VoteBackdrop";
+import {localImagePath} from "@/lib/site-content";
+import { winnerBackgroundKey, makeResult, resultKey, resultSchema } from "@/lib/vote-results";
 import VoteAppearance from "./VoteAppearance";
 import VoteClient from "./VoteClient";
 import RefreshStatus from "./RefreshStatus";
@@ -28,9 +30,12 @@ export default async function VotePage(){
       result=makeResult(voting.event.participants,Object.fromEntries(counts.map(c=>[c.participantId,c._count._all])));
     }
   }
+  const background=result?.winnerId?await prisma.siteSetting.findUnique({where:{key:winnerBackgroundKey(result.winnerId)}}):null;
+  const winnerPhoto=typeof background?.value==="string"?localImagePath(background.value,""):"";
   return <VoteAppearance className={`vote-screen${voting?.event.slug==="china-2027"?" fv-edition-china":""}`} data-background={design.background} data-accent={design.accent} data-layout={design.layout} data-title-size={design.titleSize}>
+    <VoteBackdrop stage={voting?.state==="OPEN"||voting?.state==="RESULTS"?"live":"waiting"}/>
     <div className="vote-inner"><RefreshStatus/><header className="vote-heading"><h1><SiteText contentId="visual:text:app_vote_page:92rwmq" fallback={"Голосование"}/></h1>{voting && <p>{voting.event.city} · {voting.event.year}</p>}</header>
-    {voting?.state==="OPEN"?<VoteClient key={voting.id} id={voting.id} people={voting.event.participants}/>:voting?.state==="RESULTS"&&remaining!==null&&remaining>0?<CountdownResults remainingMs={remaining}/>:result&&voting?<ResultReveal key={`${voting.id}:${result.version}`} id={voting.id} result={result}/>:<section className="vote-waiting"><h2><SiteValue scope="app_vote_page" value={voting?.state==="CLOSED"?"Голосование завершено":"Голосование сейчас недоступно"}/></h2><p><SiteText contentId="visual:text:app_vote_page:1gc3nye" fallback={"Следите за объявлением результатов."}/></p></section>}
+    {voting?.state==="OPEN"?<VoteClient key={voting.id} id={voting.id} people={voting.event.participants}/>:voting?.state==="RESULTS"&&remaining!==null&&remaining>0?<CountdownResults remainingMs={remaining}/>:result&&voting?<ResultReveal key={`${voting.id}:${result.version}`} id={voting.id} result={result} winnerPhoto={winnerPhoto}/>:<section className="vote-waiting"><h2><SiteValue scope="app_vote_page" value={voting?.state==="CLOSED"?"Голосование завершено":"Голосование сейчас недоступно"}/></h2><p><SiteText contentId="visual:text:app_vote_page:1gc3nye" fallback={"Следите за объявлением результатов."}/></p></section>}
     </div>
   </VoteAppearance>;
 }

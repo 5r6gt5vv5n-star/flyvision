@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+export const winnerBackgroundKey = (id:string) => "private:winner-background:"+id;
 export const guestKey = (participantId:string) => "private:guest:"+participantId;
 export const resultKey = (votingId:string) => "private:vote-results:"+votingId;
 export const adjustmentKey = (votingId:string) => "private:vote-adjustments:"+votingId;

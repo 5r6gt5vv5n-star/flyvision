@@ -8,7 +8,7 @@ import { clearAdminSession, createAdminSession, requireAdmin } from "@/lib/admin
 import { prisma } from "@/lib/prisma";
 import { adminEnvironmentReady } from "@/lib/admin-env";
 import { HOME_DRAFT_KEY,homeFields,parseHomeDraft } from "@/lib/home-editor";
-import { guestKey, isKnownGuest } from "@/lib/vote-results";
+import { winnerBackgroundKey, guestKey, isKnownGuest } from "@/lib/vote-results";
 
 const snapshotJson=(value:unknown):Prisma.InputJsonValue=>JSON.parse(JSON.stringify(value));
 
@@ -144,6 +144,8 @@ export async function saveParticipantAction(form: FormData) {
   const countryCode = text(form, "countryCode", 8).toUpperCase();
   const song = text(form, "song", 160);
   if (!eventId || !name || !countryCode || !song) redirect("/admin/participants?error=fields");
+  const background=text(form,"winnerBackground",260);
+  if(background&&!imagePath(background))redirect("/admin/participants?error=image");
   const data = {
     eventId, name, countryCode, song,
     photoUrl: imagePath(text(form, "photoUrl", 260)),
@@ -164,6 +166,11 @@ export async function saveParticipantAction(form: FormData) {
     if(old)await tx.contentRevision.create({data:{entity:"participant",entityId:id,data:snapshotJson(old)}});
     const item=id?await tx.participant.update({where:{id},data:{...data, featured: !guest && data.featured}}):await tx.participant.create({data:{...data, featured: !guest && data.featured}});
     await tx.siteSetting.upsert({where:{key:guestKey(item.id)},create:{key:guestKey(item.id),value:guest},update:{value:guest}});
+    if(form.has("winnerBackground")){
+      const key=winnerBackgroundKey(item.id);
+      if(background)await tx.siteSetting.upsert({where:{key},create:{key,value:background},update:{value:background}});
+      else await tx.siteSetting.deleteMany({where:{key}});
+    }
     return item;
   });
   await audit(admin.email, id ? "updated" : "created", "participant", participant.id);
