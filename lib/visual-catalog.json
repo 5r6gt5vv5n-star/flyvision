@@ -4037,11 +4037,11 @@
     ]
   },
   {
-    "id": "visual:image:asset:1uqgj9",
+    "id": "visual:image:asset:xvikn4",
     "kind": "image",
     "page": "/flyvision-2026/groups",
-    "label": "by.png",
-    "initial": "/images/flags/by.png",
+    "label": "by.svg",
+    "initial": "/images/flags/by.svg",
     "pages": [
       "/flyvision-2026/groups"
     ]

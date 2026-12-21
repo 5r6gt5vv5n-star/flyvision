@@ -91,7 +91,7 @@ const groups: Group[] = [
     city: "Беларусь",
     country: "Беларусь",
     region: "europe",
-    flag: "/images/flags/by.png",
+    flag: "/images/flags/by.svg",
     photo: "/images/city-belarus.jpg",
     accent: "rgba(190, 50, 90, 0.85)",       // красно-розовый
   },

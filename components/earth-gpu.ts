@@ -16,11 +16,8 @@ void main(){
  float radius=min(size.x,size.y)*.425*camera.z;
  vec2 p=(gl_FragCoord.xy-.5*size)/radius;
  float distancePx=(1.-length(p))*radius;
- if(distancePx < -1.) {
-   float halo=exp(distancePx*45./radius);
-   color=vec4(.44,.67,1.,.51*halo+.14*sqrt(halo));
-   return;
- }
+ // Transparent black outside the sphere keeps Safari compositing clean.
+ if(distancePx <= -1.) { color=vec4(0.); return; }
  float z=sqrt(max(0.,1.-dot(p,p)));
  float s=sin(camera.y), c=cos(camera.y);
  float lon=atan(p.x,z*c-p.y*s)+camera.x;
@@ -33,14 +30,15 @@ void main(){
  float haze=texture(cloudMap,uv).a*.49*light;
  vec3 rgb=day*(.15+.82*light)*vec3(.87,.93,1.)+haze+
    glow*vec3(1.4,.92,.4)+edge*vec3(.267,.627,.922)+vec3(0.,.024,.078);
- color=vec4(rgb,.65+.35*smoothstep(-.85,.85,distancePx));
+ float coverage=smoothstep(-1.,1.,distancePx);
+ color=vec4(clamp(rgb,0.,1.)*coverage,coverage);
 }`;
 
 export async function gpuSurface(canvas: HTMLCanvasElement) {
   const gl = canvas.getContext("webgl2", {
     alpha: true,
     antialias: false,
-    premultipliedAlpha: false,
+    premultipliedAlpha: true,
     depth: false,
   });
   if (!gl) throw Error("WebGL unavailable");
