@@ -1500,17 +1500,6 @@ body:has(.workspace dialog[open]) {
   background: #13141b;
   border-color: #414253;
 }
-.workspace .admin-content .team-chat .backstage-messages {
-  background: #11121b;
-  border-radius: 12px;
-}
-.workspace .admin-content .team-chat .backstage-message {
-  border-color: var(--line);
-  background: #21222e;
-}
-.workspace .admin-content .team-chat .team-message-own {
-  background: #342e51;
-}
 .workspace .admin-content .backstage-room-link {
   display: grid;
   gap: 8px;
@@ -1782,3 +1771,13 @@ body:has(.workspace dialog[open]) {
     grid-column: 1/-1;
   }
 }
+
+.workspace .backstage-slider .slider-status {
+  grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;
+}
+.workspace .admin-content .backstage-slider .slider-status .slider-edit {
+  min-height:36px; font-size:13px; padding:6px 12px; color:#d5c9ff; border: 1px solid #49425e; background:#2b273d;
+}
+.workspace .admin-content .backstage-slider .slider-edit:hover {background:#40375b}
+.workspace .admin-content .backstage-slider .slider-actions button {flex:1 1 88px}
+.workspace .admin-content .backstage-slider input[type="range"]:disabled {opacity:1}

@@ -169,7 +169,7 @@ export default async function Backstage({
         </Profile>
       }
     >
-      {activeSection !== "overview" && !(activeSection === "concert" && organizer) && (
+      {activeSection !== "overview" && activeSection !== "chat" && !(activeSection === "concert" && organizer) && (
         <AdminPageHeading eyebrow="Пекин 2027" title={names[activeSection]} />
       )}
       {activeSection === "overview" && (
@@ -360,7 +360,7 @@ export default async function Backstage({
             })()}
         </>
       )}
-      {activeSection === "chat" && <TeamChat />}
+      {activeSection === "chat" && <TeamChat admin={organizer} />}
     </Workspace>
   );
 }

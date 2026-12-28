@@ -71,10 +71,13 @@ async function announce(f: FormData) {
 async function moderate(f: FormData) {
   "use server";
   await requireAdmin();
-  await prisma.teamMessage.updateMany({
-    where: { id: String(f.get("id")), deletedAt: null },
-    data: { text: "", deletedAt: new Date() },
-  });
+  if (f.get("removeNotice") === "yes") {
+    await prisma.teamMessage.deleteMany({ where: { id: String(f.get("id")), deletedAt: { not: null } } });
+  } else
+    await prisma.teamMessage.updateMany({
+      where: { id: String(f.get("id")), deletedAt: null },
+      data: { text: "", deletedAt: new Date() },
+    });
   revalidatePath("/admin/backstage");
 }
 function SlotCard({ number, slot, role }: { number: number; slot?: BackstageSlot; role?: string }) {
@@ -191,7 +194,6 @@ export default async function AdminBackstage({
       : [],
     tab === "chat"
       ? prisma.teamMessage.findMany({
-          where: { deletedAt: null },
           orderBy: { createdAt: "desc" },
           take: 50,
         })
@@ -307,10 +309,16 @@ export default async function AdminBackstage({
               <form action={moderate} className="voting-button-row" key={m.id}>
                 <input type="hidden" name="id" value={m.id} />
                 <span>
-                  {m.author}: {m.text}
+                  {m.author} · {m.deletedAt ? <em>Сообщение удалено</em> : m.text}
                 </span>
-                <ConfirmSubmitButton className="admin-danger-button" message="Удалить сообщение из чата команды?">
-                  Удалить
+                {m.deletedAt && <input type="hidden" name="removeNotice" value="yes" />}
+                <ConfirmSubmitButton
+                  className="admin-danger-button"
+                  message={
+                    m.deletedAt ? "Убрать пометку об удалении у всех?" : "Удалить сообщение из чата команды?"
+                  }
+                >
+                  {m.deletedAt ? "Убрать пометку" : "Удалить"}
                 </ConfirmSubmitButton>
               </form>
             ))

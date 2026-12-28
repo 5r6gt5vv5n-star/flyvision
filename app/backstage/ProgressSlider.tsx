@@ -24,8 +24,10 @@ export default function ProgressSlider({
   const [value, setValue] = useState(initial);
   const [failed, setFailed] = useState(false);
   const [pending, startTransition] = useTransition();
-  const locked = disabled || pending;
+  const [editing, setEditing] = useState(false);
+  const locked = disabled || pending || !editing;
   useEffect(() => {
+    setEditing(false);
     setValue(initial);
     setFailed(false);
   }, [id, field, initial, disabled]);
@@ -47,6 +49,7 @@ export default function ProgressSlider({
           try {
             const saved = await (concert ? concertProgress(data) : progress(data));
             setFailed(!saved);
+            if (saved) setEditing(false);
           } catch {
             setFailed(true);
           }
@@ -76,23 +79,31 @@ export default function ProgressSlider({
         />
       </label>
       {description && <p className="readiness-description">{description}</p>}
-      <small aria-live="polite">
-        {value !== initial
-          ? "Нужно сохранить"
-          : value === 100
-            ? "Готово"
-            : value === 0
-              ? "Ещё не начато"
-              : "В работе"}
-      </small>
+      <div className="slider-status">
+        <small aria-live="polite">
+          {value !== initial
+            ? "Нужно сохранить"
+            : value === 100
+              ? "Готово"
+              : value === 0
+                ? "Ещё не начато"
+                : "В работе"}
+        </small>
+        {!disabled && !editing && (
+          <button className="admin-secondary-button slider-edit" type="button" onClick={() => setEditing(true)}>
+            Изменить
+          </button>
+        )}
+      </div>
       {failed && <small role="alert">Не удалось сохранить. Обновите страницу или повторите попытку.</small>}
-      {!disabled && value !== initial && (
+      {!disabled && editing && (
         <div className="slider-actions">
           <button
             type="button"
             className="admin-secondary-button"
             disabled={pending}
             onClick={() => {
+              setEditing(false);
               setValue(initial);
               setFailed(false);
             }}
