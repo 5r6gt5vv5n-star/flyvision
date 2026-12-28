@@ -8,7 +8,7 @@
 }
 .roster-preview-row {
   display: grid;
-  grid-template-columns: 2ch 26px minmax(0, 1fr);
+  grid-template-columns: minmax(1.6em, max-content) 26px minmax(0, 1fr);
   gap: 12px;
   align-items: center;
   border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
@@ -17,6 +17,7 @@
 }
 .roster-preview-row > span {
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   opacity: 0.7;
 }
 .roster-preview-row small {
