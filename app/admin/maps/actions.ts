@@ -12,7 +12,7 @@ export async function publishAtlas(input: Atlas, revision: string) {
   const parsed = z.array(point).max(300).safeParse(input.points);
   if (!parsed.success)
     return "Проверьте название, код страны, координаты и ссылки. Используйте адреса внутри сайта, начиная с /.";
-  const current = await readAtlas(scope);
+  const current = await readAtlas(scope, true);
   if (current.revision !== revision)
     return "Карта или состав изменились. Обновите страницу перед сохранением.";
   const ids = new Set(parsed.data.map((p) => p.id));

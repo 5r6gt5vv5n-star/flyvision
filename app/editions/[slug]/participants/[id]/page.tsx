@@ -1,3 +1,4 @@
+import { countryName } from "@/lib/countries";
 import CountryFlag from "@/components/CountryFlag";
 import {publicText} from "@/lib/public-language";
 
@@ -34,7 +35,7 @@ export default async function ParticipantPage({params}:{params:Promise<{slug:str
        </div>
        <div className={china ? "team-text-side" : ""}>
          <p className={china ? "team-number" : ""}>
-           <CountryFlag code={p.countryCode}/> <SiteValue scope="app_editions_slug_participants_id_page" value={guest?"Гостевой номер":"Участник конкурса"}/>
+           <CountryFlag code={p.countryCode}/> {china && <>{countryName(p.countryCode,locale)} · </>}<SiteValue scope="app_editions_slug_participants_id_page" value={guest?"Гостевой номер":"Участник конкурса"}/>
          </p>
          <h1 className={china ? "team-title" : ""}><SiteText contentId={field("name")} fallback={p.name}/></h1>
          <p className={china ? "team-artist" : ""}><SiteText contentId={field("song")} fallback={p.song}/></p>

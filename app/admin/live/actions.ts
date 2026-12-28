@@ -6,12 +6,12 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 function refresh() {
-  for (const path of ["/vote", "/", "/admin/live", "/backstage"])
+  for (const path of ["/vote", "/", "/admin/live", "/backstage", "/admin/participants", "/china-2027/participants", "/china-2027/guests", "/china-2027/map"])
     revalidatePath(path);
 }
 export async function backstageVotingAction(action: string, form: FormData) {
   const slot = await backstageSession();
-  if (!slot || (slot.number !== 0 && !slot.canManageVoting))
+  if (!slot || (slot.number !== 0 && (!slot.canManageVoting || action === "PUBLISH_ROSTER")))
     redirect("/backstage");
   const admin = slot.number === 0 ? await backstageAdmin() : null;
   form.set("action", action);

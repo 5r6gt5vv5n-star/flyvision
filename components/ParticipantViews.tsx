@@ -6,11 +6,12 @@ import { publicText } from "@/lib/public-language";
 import { useLocale } from "@/components/LocaleProvider";
 import GuestTile from "./GuestTile";
 import MediaSlot from "./MediaSlot";
+import { countryName } from "@/lib/countries";
 import CountryFlag from "./CountryFlag";
 import ConcertGlobe from "./ConcertGlobe";
 import type { VotePerson } from "@/lib/vote-results";
 import { participantHref } from "@/lib/editions";
-export default function ParticipantViews({atlas,people,slug,title,guest=false}:{atlas:import("@/lib/atlas").Atlas;people:VotePerson[];slug:string;title:string;guest?:boolean}){
+export default function ParticipantViews({atlas,people,slug,title,guest=false}:{atlas:import("@/lib/atlas").Atlas;people:(VotePerson & {runningOrder?: number | null})[];slug:string;title:string;guest?:boolean}){
   const locale=useLocale();
   const plural = new Intl.PluralRules(locale).select(people.length);
   const noun = locale === "en"
@@ -33,12 +34,12 @@ export default function ParticipantViews({atlas,people,slug,title,guest=false}:{
             {people.map(p => <GuestTile key={p.id} href={participantHref(slug,p.id)}
               color="china" photo={p.photoUrl} photoId={`visual:record:participant:${p.id}:photoUrl`}
               name={<><CountryFlag code={p.countryCode}/> <SiteText contentId={`visual:record:participant:${p.id}:name`} fallback={p.name}/></>}
-              label={<SiteText contentId={`visual:record:participant:${p.id}:song`} fallback={p.song}/>}
+              label={<>{countryName(p.countryCode,locale)} · <SiteText contentId={`visual:record:participant:${p.id}:song`} fallback={p.song}/></>}
             />)}
           </div>
         ):<div className="groups-cards-grid">{people.map((p,i)=><div className="group-entry" key={p.id}><Link className="group-tile" href={participantHref(slug,p.id)}>
           <MediaSlot contentId={`visual:record:participant:${p.id}:photoUrl`} src={p.photoUrl} alt={p.name} ratio="5 / 4" className="group-tile-bg"/>
-          <div className="group-tile-overlay"/><div className="group-tile-content"><div className="group-tile-num">{String(i+1).padStart(2,"0")}</div><div className="group-tile-bottom"><div className="group-tile-info"><div className="group-tile-city-row"><CountryFlag code={p.countryCode}/><span className="group-tile-city"><SiteText contentId={`visual:record:participant:${p.id}:name`} fallback={p.name}/></span></div><span className="group-tile-label"><SiteText contentId={`visual:record:participant:${p.id}:song`} fallback={p.song}/></span></div><span className="group-tile-arrow" aria-hidden="true">→</span></div></div>
+          <div className="group-tile-overlay"/><div className="group-tile-content"><div className="group-tile-num">{String(p.runningOrder ?? i+1).padStart(2,"0")}</div><div className="group-tile-bottom"><div className="group-tile-info"><div className="group-tile-city-row"><CountryFlag code={p.countryCode}/><span className="group-tile-city"><SiteText contentId={`visual:record:participant:${p.id}:name`} fallback={p.name}/></span></div><span className="group-tile-label">{countryName(p.countryCode,locale)} · <SiteText contentId={`visual:record:participant:${p.id}:song`} fallback={p.song}/></span></div><span className="group-tile-arrow" aria-hidden="true">→</span></div></div>
         </Link></div>)}</div>}
       </>}
     </section>

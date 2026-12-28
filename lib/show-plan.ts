@@ -69,7 +69,7 @@ export function initialShowPlan(): ShowPlan {
       {id:"georgia",country:"Грузия",flag:"GE",title:"Bzikebi — We Do Not Sleep",guest:false,duration:183,castComplete:false,unknownRoles:"Два основных артиста, два чёрных ниндзя — TBD",roles:[role("ksusha")]},
       {id:"spain",country:"Испания",flag:"ES",title:"Испания — Supercreativa",guest:false,duration:223,castComplete:true,unknownRoles:"",roles:[role("tanya","Главная"),role("alya"),role("dima")]},
       {id:"britney",country:"США",flag:"US",title:"Britney Spears — Oops!",guest:false,duration:211,castComplete:true,unknownRoles:"",roles:[role("madina","Главная"),role("juliana"),role("daryana")]},
-      {id:"selena",country:"США",flag:"US",title:"Selena Gomez — Me & My Girls",guest:false,duration:211,castComplete:false,unknownRoles:"Состав уточняется",roles:[]},
+      {id:"selena",country:"Мексика",flag:"MX",title:"Selena Gomez — Me & My Girls",guest:false,duration:211,castComplete:false,unknownRoles:"Состав уточняется",roles:[]},
       {id:"china",country:"Китай",flag:"CN",title:"Lexie Liu — DIABLO",guest:false,duration:232,castComplete:true,unknownRoles:"",roles:[role("ksusha","Главная"),role("yana")]},
       {id:"ariana",country:"США",flag:"US",title:"Ariana Grande — 7 Rings",guest:true,duration:179,castComplete:true,unknownRoles:"",roles:[role("alya","Главная"),role("tanya"),role("angelina")]},
       {id:"hosts",country:"Россия",flag:"RU",title:"Ведущие — Сдавайся",guest:true,duration:201,castComplete:false,unknownRoles:"Ведущие уточняются",roles:[]},

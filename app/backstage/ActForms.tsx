@@ -3,6 +3,7 @@ import type { BackstageAct } from "@prisma/client";
 import type { Performance, StageScene } from "@/lib/show-plan";
 import { saveAct, updateActStatus } from "./actions";
 import ProgressSlider from "./ProgressSlider";
+import CountryFlag from "@/components/CountryFlag";
 import Materials from "./Materials";
 import StageScenePreview from "@/components/StageScenePreview";
 
@@ -162,6 +163,7 @@ export default function ActForms({
                   {act.title}
                 </strong>
                 <small>
+                  {act.countryCode && <CountryFlag code={act.countryCode} />}{" "}
                   {[act.country, act.song].filter(Boolean).join(" · ")}
                 </small>
               </span>

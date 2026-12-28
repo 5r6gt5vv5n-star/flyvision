@@ -1,3 +1,4 @@
+import RosterPreview from "@/components/admin/RosterPreview";
 import CountryFlag from "@/components/CountryFlag";
 import { deleteRecordAction, saveParticipantAction } from "@/app/admin/actions";
 import { AdminField, AdminNotice, AdminPageHeading, AdminShell } from "@/components/admin/AdminShell";
@@ -46,6 +47,13 @@ export default async function AdminParticipantsPage({ searchParams }: { searchPa
     <AdminShell active="people" email={admin.email}>
       <AdminPageHeading eyebrow="СОСТАВЫ" title="Участники и гости" description="Добавляйте исполнителей, песни, фото и порядок выступления." />
       {saved && <AdminNotice>Данные участника сохранены.</AdminNotice>}{error && <AdminNotice type="error">{error==="image"?"Выберите фото или укажите локальный путь.":"Выберите выпуск и заполните имя, страну и песню."}</AdminNotice>}
+      {!participants.some(p => p.event.slug === "china-2027" && p.visible) && (
+        <section className="admin-panel-card">
+          <RosterPreview />
+          <p>Пока состав виден только команде. Опубликовать его можно в разделе «Голосование» в Backstage.</p>
+          <a href="/backstage?section=voting" className="admin-secondary-button">Открыть Backstage →</a>
+        </section>
+      )}
       <section className="admin-panel-card"><div className="admin-section-heading"><span>＋</span><div><h2>Новый участник или гость</h2><p>{events.length ? "Участники появятся в публичном разделе, когда выпуск будет выбран." : "Сначала создайте выпуск в соответствующем разделе."}</p></div></div>{events.length ? <ParticipantForm events={events} /> : <div className="admin-empty">Сначала создайте выпуск Flyvision.</div>}</section>
       {([false, true] as const).map(guest => <section className="admin-record-list" key={String(guest)}><h2>{guest ? "Гости концерта" : "Участники конкурса"}</h2>{participants.filter(p => isGuest(p) === guest).length ? participants.filter(p => isGuest(p) === guest).map((participant) => <details className="admin-record" key={participant.id}><summary><span className="admin-pill"><CountryFlag code={participant.countryCode}/></span><span className="admin-record-title"><strong>{participant.name}</strong><small>{participant.song} · {participant.event.year} · {participant.event.city}</small></span><span className={`admin-pill ${participant.visible ? "admin-pill--unread" : ""}`}>{participant.visible ? "На сайте" : "Скрыт"}</span></summary><ParticipantForm events={events} participant={{...participant,winnerBackground:backgrounds.get(winnerBackgroundKey(participant.id))??"",guest:isKnownGuest(participant.name,participant.event.slug,guests.get(guestKey(participant.id)))}} /><form action={deleteRecordAction} className="admin-record-actions"><input type="hidden" name="id" value={participant.id} /><input type="hidden" name="entity" value="participant" /><ConfirmSubmitButton className="admin-danger-button" message="Переместить участника в корзину?">В корзину</ConfirmSubmitButton></form></details>) : <div className="admin-empty">{guest ? "Гостей пока нет." : "Участников пока нет."}</div>}</section>)}
     </AdminShell>

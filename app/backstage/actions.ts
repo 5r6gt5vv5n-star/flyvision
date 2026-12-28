@@ -1,4 +1,5 @@
 "use server";
+import { countryCode } from "@/lib/countries";
 import argon2 from "argon2";
 import {
   getConcertCategories,
@@ -137,15 +138,13 @@ export async function saveAct(f: FormData) {
     people: str(f, "people", 2000),
     description: str(f, "description", 2000),
   };
-  const showPerformanceId =
-    session.number === 0 ? str(f, "showPerformanceId") || null : null;
+  const country = str(f, "country");
   const data = {
     title: str(f, "title"),
-    country: str(f, "country"),
+    country,
     song: str(f, "song"),
-    countryCode: str(f, "countryCode", 2).toUpperCase() || null,
+    countryCode: str(f, "countryCode", 2).toUpperCase() || countryCode(country) || null,
     guest: f.has("guest"),
-    showPerformanceId,
     ...notes,
   };
   const error = await prisma.$transaction(
@@ -166,6 +165,12 @@ export async function saveAct(f: FormData) {
         (data.countryCode && !/^[A-Z]{2}$/.test(data.countryCode))
       )
         return "fields";
+      if (current && country !== current.country && data.countryCode === current.countryCode) {
+        data.countryCode = countryCode(country) ?? data.countryCode;
+      }
+      const showPerformanceId = session.number === 0 && f.has("showPerformanceId")
+        ? str(f, "showPerformanceId") || null
+        : current?.showPerformanceId ?? null;
       if (showPerformanceId || current?.showPerformanceId) {
         const plan = await currentPlan(tx);
         if (showPerformanceId) {
@@ -190,8 +195,9 @@ export async function saveAct(f: FormData) {
         }
         await writePlan(tx, plan);
       }
-      if (id) await tx.backstageAct.update({ where: { id }, data });
-      else await tx.backstageAct.create({ data });
+      const record = { ...data, showPerformanceId };
+      if (id) await tx.backstageAct.update({ where: { id }, data: record });
+      else await tx.backstageAct.create({ data: record });
     },
     { isolationLevel: "Serializable" },
   );

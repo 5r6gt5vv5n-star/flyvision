@@ -76,7 +76,7 @@ export async function changeVoting(form: FormData, actor: string) {
           ? await tx.voting.findUnique({ where: { id: current.id } })
           : null;
         if (
-          action === "SYNC" ||
+          action === "PUBLISH_ROSTER" ||
           (action === "OPEN" &&
             event.slug === "china-2027" &&
             !event.participants.length &&
@@ -87,15 +87,15 @@ export async function changeVoting(form: FormData, actor: string) {
             (actual && !["DRAFT", "SCHEDULED"].includes(actual.state))
           )
             throw Error("Список можно обновить до открытия голосования.");
-          const imported = await syncBackstageRoster(tx, event.id, event.slug);
-          if (action === "SYNC") {
+          const imported = await syncBackstageRoster(tx, event.id, event.slug, action === "PUBLISH_ROSTER" ? "publish" : "ballot");
+          if (action === "PUBLISH_ROSTER") {
             await tx.adminAuditLog.create({
               data: {
                 actorEmail: actor,
                 action,
                 entity: "voting",
                 entityId: id,
-                details: { imported },
+                details: { imported: imported.length },
               },
             });
             return;
@@ -104,7 +104,7 @@ export async function changeVoting(form: FormData, actor: string) {
             where: { id },
             include: {
               participants: {
-                where: { visible: true, deletedAt: null },
+                where: { id: { in: imported }, deletedAt: null },
                 orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
               },
             },
@@ -340,7 +340,7 @@ export async function changeVoting(form: FormData, actor: string) {
           },
         });
       },
-      { isolationLevel: "Serializable" },
+      { isolationLevel: "Serializable", timeout: 30000 },
     );
     return "";
   } catch (error) {

@@ -1,3 +1,4 @@
+import CountryFlag from "@/components/CountryFlag";
 import Materials, { type MusicAct } from "./Materials";
 import { LIBRARY_ID } from "@/lib/show-plan";
 
@@ -29,7 +30,7 @@ export default function Music({
         >
           <summary>
             <span className="admin-record-title">
-              <strong>{act.title}</strong>
+              <strong>{act.countryCode && <CountryFlag code={act.countryCode} />} {act.title}</strong>
               <small>
                 {act.id === LIBRARY_ID
                   ? "Переходы, голосование и финал"

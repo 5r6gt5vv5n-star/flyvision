@@ -1,4 +1,6 @@
 import "server-only";
+import { backstageRoster } from "./backstage-voting-roster";
+import { countries } from "./countries";
 import { createHash } from "node:crypto";
 import { prisma } from "./prisma";
 import { getPublishedParticipants } from "./site-content";
@@ -141,17 +143,6 @@ const codes: Record<string, string> = {
   "guest-2": "GE",
   "guest-3": "US",
 };
-const coords: Record<string, [number, number]> = {
-  US: [39, -98],
-  FR: [46.6, 2.4],
-  GE: [42, 43.5],
-  ES: [40, -4],
-  CN: [35, 103],
-  BY: [53.7, 27.9],
-  RU: [55.75, 37.62],
-  GR: [39, 22],
-  NO: [62, 10],
-};
 export async function editions() {
   const events = await prisma.event.findMany({
     where: { published: true, deletedAt: null },
@@ -187,7 +178,7 @@ export async function editions() {
     };
   });
 }
-export async function defaults(scope: Scope): Promise<GlobeStop[]> {
+export async function defaults(scope: Scope, preview = false): Promise<GlobeStop[]> {
   if (scope === "archive")
     return points.map((p) => ({
       id: p.id,
@@ -224,14 +215,20 @@ export async function defaults(scope: Scope): Promise<GlobeStop[]> {
       lon: e.coordinate?.[0] ?? 0,
       hidden: !e.coordinate,
     }));
-  const people = await getPublishedParticipants(
+  const published = await getPublishedParticipants(
     "china-2027",
     scope === "guests" ? "guest" : "contestant",
   );
+  const draft = preview && published.length === 0;
+  const people = draft
+    ? (await backstageRoster(prisma))
+        .filter(p => p.guest === (scope === "guests"))
+        .map(p => ({ ...p, photoUrl: null }))
+    : published;
   return [
     venue,
     ...people.map((p) => {
-      const pos = coords[p.countryCode.toUpperCase()];
+      const pos = countries[p.countryCode.toUpperCase()]?.center;
       return {
         id: p.id,
         country: p.name,
@@ -241,7 +238,7 @@ export async function defaults(scope: Scope): Promise<GlobeStop[]> {
         lon: pos?.[1] ?? 0,
         hidden: !pos,
         photo: p.photoUrl || "",
-        href: participantHref("china-2027", p.id),
+        href: draft ? "" : participantHref("china-2027", p.id),
       };
     }),
   ];
@@ -274,9 +271,9 @@ export const settings = z.object({
   changes: z.array(point.partial().required({ id: true })).max(300),
 });
 export const atlasKey = (scope: Scope) => "private:atlas:" + scope;
-export async function readAtlas(scope: Scope) {
+export async function readAtlas(scope: Scope, preview = false) {
   const [base, row] = await Promise.all([
-    defaults(scope),
+    defaults(scope, preview),
     prisma.siteSetting.findUnique({ where: { key: atlasKey(scope) } }),
   ]);
   const saved = settings.safeParse(row?.value);

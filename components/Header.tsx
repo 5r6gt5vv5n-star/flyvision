@@ -5,7 +5,7 @@ import { SiteImage, SiteText } from "@/components/VisualContent";
 import Link from "next/link";
 import CountryFlag from "./CountryFlag";
 import { LanguageSwitch, useTranslate } from "./LocaleProvider";
-import { usePathname } from "next/navigation";
+import { usePathname, useSelectedLayoutSegment } from "next/navigation";
 import { useEffect, useState, useRef } from "react";
 
 type Menu = "contests" | "learn" | null;
@@ -13,7 +13,9 @@ type Menu = "contests" | "learn" | null;
 import Winter from "./Winter";
 
 export default function Header({winter}: {winter:boolean}) {
-  const pathname = usePathname();
+  const path = usePathname();
+  // Middleware rewrites hidden sections to the shared coming-soon screen.
+  const pathname = useSelectedLayoutSegment() === "coming-soon" ? "/coming-soon" : path;
   const t=useTranslate();
   const contentRef = useRef<HTMLDivElement>(null);
   const [menuHeight, setMenuHeight] = useState(0);

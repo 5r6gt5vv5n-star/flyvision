@@ -7,6 +7,7 @@ import { publicText } from "@/lib/public-language";
 import { useLocale, useTranslate } from "./LocaleProvider";
 import { SiteText, SiteValue } from "./VisualContent";
 
+import { countryName as regionName } from "@/lib/countries";
 import CountryFlag from "./CountryFlag";
 import MediaSlot from "./MediaSlot";
 import "./atlas.css";
@@ -47,19 +48,7 @@ export default function ConcertGlobe({
   const Heading = primary ? "h1" : "h2";
   const name = (p: GlobeStop) =>
     (p.year ? p.year + " · " : "") + publicText(p.country, locale);
-  const countries: Record<string, string> = {
-    RU: "Россия",
-    CN: "Китай",
-    FR: "Франция",
-    BY: "Беларусь",
-    NO: "Норвегия",
-    ES: "Испания",
-    GE: "Грузия",
-    US: "США",
-    GR: "Греция",
-  };
-  const countryName = (p: GlobeStop) =>
-    publicText(countries[p.countryCode] || p.countryCode, locale);
+  const countryName = (p: GlobeStop) => regionName(p.countryCode, locale);
   const subtitle = (p: GlobeStop) =>
     [
       china && p.id !== "venue" ? countryName(p) : "",
@@ -72,8 +61,8 @@ export default function ConcertGlobe({
       p.country,
       name(p),
       p.countryCode,
-      countries[p.countryCode],
-      countryName(p),
+      regionName(p.countryCode, "ru"),
+      regionName(p.countryCode, "en"),
       p.number,
       p.description,
       publicText(p.description, locale),
@@ -186,7 +175,7 @@ export default function ConcertGlobe({
                 setId("");
                 setQuery("");
               }}
-              name={name}
+              name={china ? p => name(p) + " · " + countryName(p) : name}
             />
           )}
         </div>
@@ -222,7 +211,7 @@ export default function ConcertGlobe({
                           ? t("Место", "Location")
                           : t("Гости концерта", "Concert guests")}
               </small>
-              <h3>{name(selected)}</h3>
+              <h3>{china && <CountryFlag code={selected.countryCode} />} {name(selected)}</h3>
               <p>{subtitle(selected)}</p>
               {selected.href && (
                 <Link className="atlas-link" href={selected.href}>

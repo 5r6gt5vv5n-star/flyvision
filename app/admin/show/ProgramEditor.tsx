@@ -9,12 +9,12 @@ import {
   type Cue,
 } from "@/lib/show-plan";
 import { Player, type MusicAct } from "@/app/backstage/Materials";
+import { countryCode } from "@/lib/countries";
 import CountryFlag from "@/components/CountryFlag";
 
 export type WorkAct = MusicAct & {
   showPerformanceId: string | null;
   country: string;
-  countryCode: string | null;
   guest: boolean;
 };
 export default function ProgramEditor({
@@ -233,7 +233,10 @@ export default function ProgramEditor({
                     <input
                       maxLength={120}
                       value={p.country}
-                      onChange={(e) => patch(p.id, { country: e.target.value })}
+                      onChange={(e) => {
+                        const country = e.target.value;
+                        patch(p.id, { country, flag: countryCode(country) ?? p.flag });
+                      }}
                     />
                   </label>
                   <label>

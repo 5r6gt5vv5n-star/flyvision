@@ -10,6 +10,7 @@ export type Material = {
   mediaType: string;
 };
 export type MusicAct = {
+  countryCode: string | null;
   id: string;
   title: string;
   song: string;

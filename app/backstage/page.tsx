@@ -306,6 +306,7 @@ export default async function Backstage({
               {canVote ? (
                 <VotingControl
                   action={backstageVotingAction}
+                  organizer={session.number === 0}
                   error={error}
                   saved={saved}
                 />

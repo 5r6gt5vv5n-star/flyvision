@@ -13,6 +13,7 @@ export default async function MapsPage({
   const scope = (await searchParams).map ?? "archive";
   const data = await readAtlas(
     Object.hasOwn(maps, scope) ? (scope as Scope) : "archive",
+    true,
   );
   return (
     <AdminShell email={admin.email} active="maps">
@@ -20,6 +21,9 @@ export default async function MapsPage({
         title="Карты и глобус"
         description="Настройте точки и линии. Предпросмотр обновляется сразу, посетители увидят изменения после сохранения."
       />
+      {data.base.some(p => p.id.startsWith("backstage-") && !p.href) && (
+        <p>Точки из Backstage видны только в предпросмотре. Сохранение карты не публикует состав.</p>
+      )}
       <MapEditor key={data.atlas.scope + data.revision} {...data} />
     </AdminShell>
   );

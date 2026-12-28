@@ -1,3 +1,4 @@
+import RosterPreview from "./RosterPreview";
 import LinkArrow from "@/components/LinkArrow";
 import CountryFlag from "@/components/CountryFlag";
 import Link from "next/link";
@@ -22,9 +23,11 @@ const states = {
 };
 export default async function VotingControl({
   action,
+  organizer,
   error,
   saved,
 }: {
+  organizer: boolean;
   action: (kind: string, data: FormData) => Promise<void>;
   error?: string;
   saved?: string;
@@ -101,19 +104,22 @@ export default async function VotingControl({
             {mutable &&
               event.slug === "china-2027" &&
               (!v || ["DRAFT", "SCHEDULED"].includes(v.state)) && (
-                <form
-                  action={action.bind(null, "SYNC")}
-                  className="voting-button-row"
-                >
-                  <input type="hidden" name="id" value={event.id} />
-                  <button className="admin-secondary-button">
-                    Сформировать список из номеров Backstage
-                  </button>
-                  <small>
-                    {event.participants.length} записей в выпуске · гости исключаются
-                    из голосования.
-                  </small>
-                </form>
+                <>
+                  {!event.participants.length && (
+                    <>
+                      <RosterPreview />
+                      <p>Состав пока скрыт. При открытии голосования зрители увидят конкурсантов только на странице голосования.</p>
+                    </>
+                  )}
+                  {organizer && (
+                    <form action={action.bind(null, "PUBLISH_ROSTER")} className="voting-button-row">
+                      <input type="hidden" name="id" value={event.id} />
+                      <ConfirmSubmitButton className="admin-secondary-button" message="Опубликовать всех конкурсантов и гостей из Backstage? Карточки появятся на сайте, включая главную страницу и глобус.">
+                        Опубликовать состав на сайте
+                      </ConfirmSubmitButton>
+                    </form>
+                  )}
+                </>
               )}
             {mutable && (
               <form
