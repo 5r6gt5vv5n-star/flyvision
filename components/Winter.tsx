@@ -42,6 +42,14 @@ export function Garland({ footer = false }: { footer?: boolean }) {
     >
       <svg width="100%" height="28">
         <defs>
+          {colors.map((color, i) => (
+            <radialGradient id={`${pattern}-glow-${i}`} key={color}>
+              <stop offset="0" stopColor={color} stopOpacity=".78" />
+              <stop offset=".26" stopColor={color} stopOpacity=".55" />
+              <stop offset=".58" stopColor={color} stopOpacity=".17" />
+              <stop offset="1" stopColor={color} stopOpacity="0" />
+            </radialGradient>
+          ))}
           <pattern
             id={pattern}
             width={period}
@@ -61,6 +69,7 @@ export function Garland({ footer = false }: { footer?: boolean }) {
                   />
                   {angles.map((angle, i) => {
                     const n = index++;
+                    const color = n % colors.length;
                     const t =
                       (i + 0.5 + (((n * 7) % 11) - 5) * 0.016) / angles.length;
                     const y = 4 * sag * t * (1 - t);
@@ -69,17 +78,17 @@ export function Garland({ footer = false }: { footer?: boolean }) {
                         key={i}
                         transform={`translate(${width * t} ${y}) rotate(${angle})`}
                       >
+                        <circle cy="4.3" r="13" fill={`url(#${pattern}-glow-${color})`} />
                         <path
                           d="M0 0v2"
                           stroke="currentColor"
                           strokeWidth="1.5"
                         />
                         <path
-                          className="fv-bulb"
-                          style={{ color: colors[n % colors.length] }}
                           d="M-2.6 1Q0 0 2.6 1C5.7 3.7 2.5 8.4 0 8.4S-5.7 3.7-2.6 1Z"
-                          fill="currentColor"
+                          fill={colors[color]}
                         />
+                        <ellipse cx="-1" cy="3" rx="1" ry="1.4" fill="white" opacity=".34" />
                       </g>
                     );
                   })}

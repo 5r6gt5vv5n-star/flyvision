@@ -1,63 +1,121 @@
 .admin-panel-card.winter-setting {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
+  gap: 16px 24px;
+  scroll-margin-top: 92px;
+  container-type: inline-size;
 }
-.winter-setting h2 {
-  margin: 0 0 6px;
-}
-.winter-setting p {
-  margin: 0;
-  color: #b8b8bf;
-}
+.winter-copy,
 .winter-control {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 14px;
+  gap: 14px;
 }
-.winter-control button[role="switch"] {
-  display: grid;
-  place-items: center start;
-  min-width: 56px;
-  width: 56px;
+.winter-icon {
+  flex: none;
+  width: 44px;
   height: 44px;
+  padding: 9px;
+  color: #bcbcc2;
+  background: #ffffff0c;
+  border-radius: 14px;
+}
+.winter-setting[data-enabled="true"] .winter-icon {
+  color: #bde8ff;
+  background: linear-gradient(140deg, #88cdff27, #80aaff15);
+  box-shadow: inset 0 0 0 1px #bde8ff1a;
+}
+.winter-setting h2 {
+  margin: 0 0 5px;
+}
+.winter-setting p {
+  margin: 0;
+  color: #bcbcc2;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.winter-setting p[role="alert"] {
+  grid-column: 1 / -1;
+  color: #ffb9b9;
+}
+.winter-control {
+  color: #c0c0c6;
+  font-size: 14px;
+  font-weight: 500;
+}
+.winter-setting[data-enabled="true"] .winter-control {
+  color: #85e7b6;
+}
+/* Keep the touch target independent of the visible track and admin button padding. */
+.winter-setting .winter-control button[role="switch"] {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 54px;
+  height: 48px;
+  margin: 0;
   padding: 0;
-  position: relative;
+  border: 0;
+  border-radius: 16px;
   background: transparent;
-  border: none;
+  box-shadow: none;
+  transform: none;
   cursor: pointer;
+  touch-action: manipulation;
 }
-.winter-control button[role="switch"]::before {
+.winter-track {
+  display: block;
+  width: 54px;
+  height: 32px;
+  padding: 3px;
+  box-sizing: border-box;
+  background: #626269;
+  border-radius: 100px;
+  box-shadow: inset 0 0 0 1px #ffffff12;
+}
+.winter-track::after {
   content: "";
-  position: absolute;
-  inset: 6px 0;
-  background: #606068;
-  border-radius: 20px;
-}
-.winter-control button[aria-checked="true"]::before {
-  background: #378560;
-}
-.winter-control button span {
-  position: relative;
-  width: 24px;
-  height: 24px;
-  margin-left: 4px;
-  border-radius: 50%;
+  display: block;
+  width: 26px;
+  height: 26px;
   background: white;
-  box-shadow: 0 1px 5px #0004;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px #0004, 0 2px 6px #0002;
 }
-.winter-control button[aria-checked="true"] span {
-  transform: translateX(24px);
+.winter-control [aria-checked="true"] .winter-track {
+  background: #29bb78;
+}
+.winter-control [aria-checked="true"] .winter-track::after {
+  transform: translateX(22px);
 }
 .winter-control button:focus-visible {
-  outline: 2px solid #d5bcff;
-  border-radius: 22px;
+  outline: none;
+}
+.winter-control button:focus-visible .winter-track {
+  outline: 2px solid #c5e7ff;
+  outline-offset: 4px;
+}
+.winter-setting .winter-control button[aria-disabled="true"] {
+  cursor: progress;
+}
+@media (hover: hover) {
+  .winter-control button:hover .winter-track { filter: brightness(1.1); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .winter-control button span {
-    transition: transform 0.18s ease;
+  .winter-track { transition: background-color .18s ease; }
+  .winter-track::after { transition: transform .2s cubic-bezier(.2,.8,.3,1); }
+}
+@container (max-width: 560px) {
+  .winter-copy,
+  .winter-control { grid-column: 1 / -1; }
+  .winter-control {
+    justify-content: space-between;
+    border-top: 1px solid #ffffff17;
+    padding-top: 8px;
+    margin-bottom: -8px;
   }
+}
+@container (max-width: 340px) {
+  .winter-icon { display: none; }
 }

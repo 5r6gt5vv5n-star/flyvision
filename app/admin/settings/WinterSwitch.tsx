@@ -1,5 +1,5 @@
 "use client";
-import { useState, useTransition } from "react";
+import { useOptimistic, useState, useTransition } from "react";
 import "./winter-switch.css";
 
 export default function WinterSwitch({
@@ -9,14 +9,37 @@ export default function WinterSwitch({
   initial: boolean;
   save: (enabled: boolean) => Promise<void>;
 }) {
-  const [enabled, setEnabled] = useState(initial);
+  const [enabled, setEnabled] = useOptimistic(initial);
   const [pending, start] = useTransition();
   const [error, setError] = useState(false);
+
+  function toggle() {
+    if (pending) return;
+    const next = !enabled;
+    setError(false);
+    start(async () => {
+      setEnabled(next);
+      try {
+        await save(next);
+      } catch {
+        setError(true);
+      }
+    });
+  }
+
   return (
-    <section id="design" className="admin-panel-card winter-setting">
-      <div>
-        <h2 id="winter-label">Новогоднее оформление</h2>
-        <p>Гирлянда и лёгкий снег на публичных страницах сайта.</p>
+    <section id="design" className="admin-panel-card winter-setting" data-enabled={enabled}>
+      <div className="winter-copy">
+        <svg className="winter-icon" aria-hidden="true" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          {[0, 60, 120, 180, 240, 300].map(angle => (
+            <path key={angle} transform={`rotate(${angle} 12 12)`} d="M12 12V2M9.6 4.3 12 6.7l2.4-2.4" />
+          ))}
+        </svg>
+        <div>
+          <h2 id="winter-label">Новогоднее оформление</h2>
+          <p id="winter-description">Гирлянды, лёгкий снег и поздравление на сайте</p>
+        </div>
       </div>
       <div className="winter-control">
         <span role="status">
@@ -27,21 +50,11 @@ export default function WinterSwitch({
           role="switch"
           aria-checked={enabled}
           aria-labelledby="winter-label"
-          disabled={pending}
-          onClick={() => {
-            setError(false);
-            setEnabled(!enabled);
-            start(async () => {
-              try {
-                await save(!enabled);
-              } catch {
-                setEnabled(enabled);
-                setError(true);
-              }
-            });
-          }}
+          aria-describedby="winter-description"
+          aria-disabled={pending}
+          onClick={toggle}
         >
-          <span aria-hidden="true" />
+          <span className="winter-track" aria-hidden="true" />
         </button>
       </div>
       {error && (

@@ -16,9 +16,6 @@
   inset: auto 0 0;
   z-index: 1;
 }
-.fv-lights .fv-bulb {
-  filter: drop-shadow(0 1px 3px currentColor);
-}
 .fv-snow {
   position: absolute;
   z-index: 12;
