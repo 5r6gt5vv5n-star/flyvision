@@ -1,46 +1,107 @@
 import Link from "next/link";
-import LinkArrow from "@/components/LinkArrow";
+import {
+  ArrowUpRight,
+  ArrowRight,
+  MicrophoneStage,
+  MusicNotes,
+  UsersThree,
+  PresentationChart,
+} from "@phosphor-icons/react/ssr";
 import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
-import { AdminShell, adminGroups, adminHref } from "@/components/admin/AdminShell";
+import { initialShowPlan, SHOW_PLAN_KEY, showPlanSchema } from "@/lib/show-plan";
+import { getConcertReadiness } from "@/lib/concert-readiness";
+import { winterSettings } from "@/lib/winter";
+import { AdminShell } from "@/components/admin/AdminShell";
+import { ProgramBanner, ProgressCard, Tasks } from "@/components/admin/Dashboard";
 
 export const dynamic = "force-dynamic";
-
 export default async function AdminDashboard() {
   const admin = await requireAdmin();
-  const [maintenance,events,people,news,slots,videos] = await Promise.all([
-    prisma.siteSetting.findUnique({where:{key:"site.maintenance"}}),
-    prisma.event.count({where:{deletedAt:null}}),
-    prisma.participant.count({where:{deletedAt:null}}),
-    prisma.news.count({where:{deletedAt:null}}),
-    prisma.backstageSlot.count({where:{enabled:true,number:{gte:1,lte:50}}}),
-    prisma.video.count(),
+  const [maintenance, setting, ready, event, unread, winter] = await Promise.all([
+    prisma.siteSetting.findUnique({ where: { key: "site.maintenance" } }),
+    prisma.siteSetting.findUnique({ where: { key: SHOW_PLAN_KEY } }),
+    getConcertReadiness(),
+    prisma.event.findUnique({
+      where: { slug: "china-2027" },
+      select: {
+        voting: { select: { state: true } },
+        _count: { select: { participants: { where: { deletedAt: null, visible: true } } } },
+      },
+    }),
+    prisma.contactMessage.count({ where: { read: false } }),
+    winterSettings(),
   ]);
-  const closed = typeof maintenance?.value==="string" && !!maintenance.value;
-  const counts:Record<string,number>={events,people,news,backstage:slots,media:videos};
+  const plan = showPlanSchema.parse(setting?.value ?? initialShowPlan());
+  const closed = typeof maintenance?.value === "string" && !!maintenance.value.trim();
+  const voting = {
+    DRAFT: "Подготовка",
+    SCHEDULED: "Запланировано",
+    OPEN: "Открыто",
+    CLOSED: "Закрыто",
+    RESULTS: "Результаты",
+  }[event?.voting?.state ?? "DRAFT"];
   return (
     <AdminShell active="overview" email={admin.email}>
-      <div className="panel-start">
-        <h1>Панель управления</h1>
-        <Link href="/admin/settings#maintenance" className="panel-state" data-closed={closed}>
-          {closed?"Сайт закрыт на техработы":"Сайт открыт"} <LinkArrow/>
-        </Link>
-      </div>
-      <nav className="panel-shortcuts" aria-label="Быстрые действия">
-        <Link href="/admin/pages/text">Изменить тексты сайта</Link>
-        <Link href="/admin/materials">Добавить фото</Link>
-        <Link href="/admin/backstage">Назначить роли</Link>
-        <Link href="/backstage?section=voting">Управлять голосованием <LinkArrow/></Link>
-      </nav>
-      {adminGroups.map(group=><section className="panel-tasks" key={group.title}>
-        <h2>{group.title}</h2>
-        <div>{group.items.map(([key,label,description])=>
-          <Link href={adminHref(key)} key={key}>
-            <strong>{label}{counts[key]!=null && <small>{counts[key]}</small>}</strong>
-            <span>{description}</span>
+      <div className="desk">
+        <div className="desk-row">
+          <h1>Обзор</h1>
+          <Link className="desk-state" href="/admin/settings#maintenance" data-closed={closed}>
+            <span />
+            {closed ? "Технические работы" : "Сайт открыт"} <ArrowUpRight />
           </Link>
-        )}</div>
-      </section>)}
+        </div>
+        <ProgramBanner plan={plan} />
+        <nav className="desk-shortcuts" aria-label="Быстрые действия">
+          <Link href="/backstage?section=acts">
+            <MicrophoneStage />
+            Номера <ArrowRight />
+          </Link>
+          <Link href="/backstage?section=music">
+            <MusicNotes />
+            Музыка <ArrowRight />
+          </Link>
+          <Link href="/admin/backstage">
+            <UsersThree />
+            Команда <ArrowRight />
+          </Link>
+          <Link href="/backstage?section=voting">
+            <PresentationChart />
+            Голосование <ArrowRight />
+          </Link>
+        </nav>
+        <div className="desk-cols">
+          <div className="desk-stack">
+            <Tasks
+              title="Управление сайтом"
+              items={[
+                ["site", "Редактор сайта", "/admin/site"],
+                ["text", "Тексты и переводы", "/admin/pages/text"],
+                ["visible", "Видимость страниц", "/admin/pages"],
+                ["news", "Новости", "/admin/news"],
+                ["photo", "Фото и видео", "/admin/media"],
+                ["winter", "Новогоднее оформление", "/admin/settings#design", winter ? "Включено" : "Выключено"],
+                ["inbox", "Обращения", "/admin/inbox", unread ? String(unread) + " новых" : "Нет новых"],
+              ]}
+            />
+          </div>
+          <div className="desk-stack">
+            <ProgressCard data={ready} />
+            <Tasks
+              title="Состав и голосование"
+              items={[
+                [
+                  "team",
+                  "Участники и гости",
+                  "/admin/participants",
+                  event?._count.participants ? "На сайте" : "Скрыты",
+                ],
+                ["vote", "Голосование", "/backstage?section=voting", voting],
+              ]}
+            />
+          </div>
+        </div>
+      </div>
     </AdminShell>
   );
 }

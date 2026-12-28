@@ -1,3 +1,4 @@
+import "@/components/admin/signin.css";
 import LinkArrow from "@/components/LinkArrow";
 import { loginAction } from "@/app/admin/actions";
 import { adminEnvironmentReady } from "@/lib/admin-env";
@@ -17,9 +18,9 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
     <main className="admin-login-screen">
       <section className="admin-login-card">
         <a href="/" className="admin-login-brand"><img src="/images/flyvision-header-logo.png" alt="Flyvision" /></a>
-        <p className="admin-eyebrow">ЗАКРЫТЫЙ РАЗДЕЛ</p>
+        <p className="admin-eyebrow">Flyvision · Админка</p>
         <h1>Вход в панель</h1>
-        <p className="admin-login-intro">Управляйте страницами и материалами сайта в одном месте.</p>
+        <p className="admin-login-intro">Войдите, чтобы управлять сайтом и концертом.</p>
         {!configured ? (
           <div className="admin-setup-note">
             <strong>Нужна первичная настройка</strong>
@@ -34,7 +35,7 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
             <button type="submit" className="admin-primary-button">Войти в панель <span>→</span></button>
           </form>
         )}
-        <p className="admin-login-foot">Flyvision · администрирование</p>
+        <p className="admin-login-foot"><a className="signin-link" href="/backstage">Вход в Backstage для команды →</a></p>
       </section>
     </main>
   );

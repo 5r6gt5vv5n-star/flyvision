@@ -100,8 +100,7 @@ export default function ProgramEditor({
         </span>
       </div>
       <p className="show-muted">
-        Перетащите номер за позицию или нажмите стрелку. Выберите другую позицию
-        в списке, чтобы поменять два номера местами.
+        Нажмите на номер для редактирования. Меняйте порядок стрелками или выберите позицию для обмена.
       </p>
       {list.map((p, i) => {
         const cue = schedule.find((c) => c.performance?.id === p.id)!;
@@ -153,7 +152,7 @@ export default function ProgramEditor({
                 }}
               >
                 <strong>
-                  <CountryFlag code={p.flag} /> {label}
+                  <CountryFlag code={p.flag} /> {label} <span aria-hidden="true" className="program-expand">{open?"−":"+"}</span>
                 </strong>
                 <small>
                   {clockLabel(cue.start)} · {durationLabel(p.duration)} ·{" "}

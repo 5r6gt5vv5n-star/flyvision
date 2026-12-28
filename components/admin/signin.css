@@ -1,0 +1,79 @@
+body :is(.admin-login-screen, .backstage-login) {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 24px 16px;
+  background:
+    linear-gradient(130deg, #101121eb, #1a183797),
+    url("/images/hero-bg-beijing.jpg") center/cover !important;
+  color: white;
+}
+body :is(.admin-login-screen .admin-login-card, .backstage-login .backstage-signin) {
+  width: min(430px, 100%);
+  margin: 0;
+  min-width: 0;
+  padding: clamp(22px, 5vw, 36px);
+  background: #16171ef7 !important;
+  border-radius: 22px !important;
+  border: 1px solid #ffffff24 !important;
+  box-shadow: 0 20px 70px #08071859 !important;
+}
+body :is(.admin-login-card, .backstage-signin) h1 {
+  font: 650 30px/1.2 var(--font);
+  color: white;
+  letter-spacing: -0.03em;
+  margin: 12px 0 8px;
+}
+body :is(.admin-login-card, .backstage-signin) p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #b7bbcd;
+}
+body :is(.admin-login-card, .backstage-signin) form {
+  display: grid;
+  gap: 18px;
+  margin: 24px 0;
+}
+body :is(.admin-login-card, .backstage-signin) form label {
+  display: grid;
+  gap: 7px;
+  color: #d4d7e8;
+  text-align: left;
+  font: 500 14px/1.4 var(--font);
+}
+body :is(.admin-login-card, .backstage-signin) form input {
+  min-width: 0;
+  width: 100%;
+  height: 48px;
+  color: white;
+  background: #101118;
+  border: 1px solid #424557;
+  border-radius: 11px;
+  padding: 12px;
+  font-size: 16px;
+}
+body :is(.admin-login-card, .backstage-signin) form button {
+  background: #c0afff;
+  border: none;
+  border-radius: 11px;
+  min-height: 48px;
+  color: #1b1730;
+  font: 600 16px/1.4 var(--font);
+}
+body :is(.admin-login-card, .backstage-signin) .signin-link {
+  font-size: 14px;
+  color: #d4caff;
+  text-decoration: none;
+}
+body :is(.admin-login-card, .backstage-signin) p[role="alert"] {
+  color: #ffb5c3;
+}
+body .backstage-login .backstage-signin form .fv-button {
+  background: #c0afff !important;
+  color: #1b1730 !important;
+  box-shadow: none;
+}
+body :is(.admin-login-card, .backstage-signin) form input:focus-visible {
+  outline: 2px solid #bba8ff;
+  outline-offset: 2px;
+}

@@ -22,25 +22,34 @@ export default function ProgressSlider({
   description?: string;
 }) {
   const [value, setValue] = useState(initial);
-  const [editing, setEditing] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [pending, startTransition] = useTransition();
-  const locked = disabled || pending || !editing;
+  const locked = disabled || pending;
   useEffect(() => {
     setValue(initial);
-    setEditing(false);
+    setFailed(false);
   }, [id, field, initial, disabled]);
   return (
     <form
       className="backstage-slider"
       data-field={field}
-      data-dirty={value!==initial}
-      data-complete={value===100}
-      style={{"--level":value+"%", ...(color ? {"--tint":value===100?"#76e3bd":color} : {})} as CSSProperties}
+      data-dirty={value !== initial}
+      data-complete={value === 100}
+      style={
+        {
+          "--level": value + "%",
+          ...(color ? { "--tint": value === 100 ? "#76e3bd" : color } : {}),
+        } as CSSProperties
+      }
       action={(data) => {
         if (locked || value === initial) return;
         startTransition(async () => {
-          await (concert ? concertProgress(data) : progress(data));
-          setEditing(false);
+          try {
+            const saved = await (concert ? concertProgress(data) : progress(data));
+            setFailed(!saved);
+          } catch {
+            setFailed(true);
+          }
         });
       }}
     >
@@ -53,19 +62,31 @@ export default function ProgressSlider({
         <input
           type="range"
           aria-label={label}
-          aria-valuetext={value+"%"}
+          aria-valuetext={value + "%"}
           name="value"
           min={0}
           max={100}
           step={1}
           value={value}
-          onChange={(event) => setValue(Number(event.target.value))}
+          onChange={(event) => {
+            setFailed(false);
+            setValue(Number(event.target.value));
+          }}
           disabled={locked}
         />
       </label>
       {description && <p className="readiness-description">{description}</p>}
-      <small aria-live="polite">{value!==initial?"Изменения не сохранены":value===100?"Готово":value===0?"Ещё не начато":"В работе"}</small>
-      {!disabled && (
+      <small aria-live="polite">
+        {value !== initial
+          ? "Нужно сохранить"
+          : value === 100
+            ? "Готово"
+            : value === 0
+              ? "Ещё не начато"
+              : "В работе"}
+      </small>
+      {failed && <small role="alert">Не удалось сохранить. Обновите страницу или повторите попытку.</small>}
+      {!disabled && value !== initial && (
         <div className="slider-actions">
           <button
             type="button"
@@ -73,16 +94,12 @@ export default function ProgressSlider({
             disabled={pending}
             onClick={() => {
               setValue(initial);
-              setEditing(!editing);
+              setFailed(false);
             }}
           >
-            {editing ? "Отменить" : "Изменить"}
+            Отменить
           </button>
-          <button
-            type="submit"
-            className="admin-secondary-button"
-            disabled={locked || value === initial}
-          >
+          <button type="submit" className="admin-secondary-button" disabled={locked || value === initial}>
             {pending ? "Сохранение…" : "Сохранить"}
           </button>
         </div>

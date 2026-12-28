@@ -83,11 +83,13 @@ export async function progress(f: FormData) {
   if (!["music", "dance", "costume", "character"].includes(field)) return;
   const value = Number(f.get("value"));
   if (!Number.isInteger(value) || value < 0 || value > 100) return;
-  await prisma.backstageAct.updateMany({
+  const result = await prisma.backstageAct.updateMany({
     where: { id: str(f, "id"), archived: false, deletedAt: null },
     data: { [field]: value },
   });
   refresh();
+  revalidatePath("/admin/readiness");
+  return result.count === 1;
 }
 export async function concertProgress(f: FormData) {
   const session = await backstageSession();
@@ -112,6 +114,7 @@ export async function concertProgress(f: FormData) {
   refresh();
   revalidatePath("/china-2027");
   revalidatePath("/admin/readiness");
+  return true;
 }
 async function currentPlan(tx: Prisma.TransactionClient) {
   const saved = await tx.siteSetting.findUnique({

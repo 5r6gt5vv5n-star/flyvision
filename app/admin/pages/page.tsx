@@ -1,3 +1,4 @@
+import RecordList from "@/components/admin/RecordList";
 import {isBeijingSection} from "@/lib/beijing-sections";
 import LinkArrow from "@/components/LinkArrow";
 import Link from "next/link";
@@ -39,10 +40,8 @@ export default async function Pages() {
     if(item.event?.slug==="china-2027") pages.set(`/china-2027/news/${item.slug}`, `${title} · China 2027`);
   }
   const statuses=new Map(settings.map(s=>[s.key,s.value]));
-  return <AdminShell email={admin.email} active="pages"><AdminPageHeading title="Видимость страниц" description="Скрытая страница остаётся доступной по адресу и показывает сообщение о скором появлении информации."/>
+  return <AdminShell email={admin.email} active="pages"><AdminPageHeading title="Видимость страниц" description="На скрытых страницах посетители видят заглушку. Нажмите на название, чтобы проверить страницу."/>
     <div className="panel-shortcuts"><Link href="/admin/pages/text">Редактировать тексты страниц</Link></div>
-    <section className="admin-panel-card"><div className="backstage-table-scroll"><table className="backstage-data-table page-visibility-table"><thead><tr><th>Страница</th><th>Статус</th><th>Действие</th></tr></thead><tbody>
-      {[...pages].map(([path,label])=>{const status=statuses.get(visibilityKey(path)),draft=isBeijingSection(path),visible=draft?status===true:status!==false;return <tr key={path}><td><Link href={visible?path:path+"?preview=1"} target="_blank">{label} <LinkArrow/></Link><small>{path}</small></td><td><span className={`admin-pill${visible?" admin-pill--unread":""}`}>{visible?"На сайте":"Скоро"}</span></td><td><div className="page-edit-actions">{draft&&<Link className="admin-secondary-button" href={`/admin/site?page=${encodeURIComponent(path)}`}>Оформить</Link>}<Link className="admin-secondary-button" href={`/admin/pages/text?page=${encodeURIComponent(path)}`}>Изменить текст</Link><form action={changeVisibility.bind(null,path,!visible)}><button className="admin-secondary-button">{visible?"Скрыть":"Показать"}</button></form></div></td></tr>;})}
-    </tbody></table></div></section>
+    <RecordList placeholder="Страница или адрес" tableHead={<tr><th>Страница</th><th>Статус</th><th>Действие</th></tr>} rows={[...pages].map(([path,label])=>{const status=statuses.get(visibilityKey(path)),draft=isBeijingSection(path),visible=draft?status===true:status!==false;return {id:path,text:label+" "+path,group:visible?"На сайте":"Скрыты",content:<><td><Link href={visible?path:path+"?preview=1"} target="_blank">{label} <LinkArrow/></Link><small>{path}</small></td><td><span className={`admin-pill${visible?" admin-pill--unread":""}`}>{visible?"На сайте":"Скоро"}</span></td><td><div className="page-edit-actions">{draft&&<Link className="admin-secondary-button" href={`/admin/site?page=${encodeURIComponent(path)}`}>Оформить</Link>}<Link className="admin-secondary-button" href={`/admin/pages/text?page=${encodeURIComponent(path)}`}>Изменить текст</Link><form action={changeVisibility.bind(null,path,!visible)}><button className="admin-secondary-button">{visible?"Скрыть":"Показать"}</button></form></div></td></>};})}/>
   </AdminShell>;
 }

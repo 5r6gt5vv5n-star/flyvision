@@ -62,10 +62,10 @@ export default async function ReadinessPage({ searchParams }: {searchParams: Pro
       <AdminPageHeading title="Готовность концерта" description="Добавляйте направления, выбирайте названия, цвета и описания. Общая готовность изменяется автоматически."/>
       {params.saved && <AdminNotice>Настройки сохранены. Изменения уже доступны в Backstage.</AdminNotice>}
       {params.error && <AdminNotice type="error">Проверьте название, цвет и процент.</AdminNotice>}
-      <section className="admin-panel-card">
-        <h2>Добавить направление</h2>
-        <CategoryForm/>
-      </section>
+      <details className="admin-panel-card work-create">
+        <summary>＋ Добавить направление</summary>
+        <div className="admin-record-body"><CategoryForm/></div>
+      </details>
       <ConcertReadiness data={progress} editable/>
       <section className="admin-panel-card">
         <h2>Настройки направлений</h2>

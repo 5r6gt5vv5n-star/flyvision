@@ -4,6 +4,7 @@ import ProgramEditor,{type WorkAct} from "./ProgramEditor";
 import {useRouter} from "next/navigation";
 
 
+import { useUnsavedChanges } from "@/components/admin/useUnsavedChanges";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { initialShowPlan, getShowSummary, clockLabel, durationLabel, showPlanSchema, type ShowPlan, type Cue, type Commands } from "@/lib/show-plan";
@@ -14,6 +15,8 @@ import StageScenePreview from "@/components/StageScenePreview";
 
 const tabs = ["Обзор","Расписание","Номера","Артисты","Переодевания","Сценическое время","Диаграмма занятости","Show Control","Сцены","Свет","Настройки"] as const;
 type Tab = typeof tabs[number];
+const mainTabs:Tab[]=["Номера","Расписание","Артисты","Сцены","Свет"];
+const tabTitle=(t:Tab)=>t==="Show Control"?"Управление сценой":t;
 const kindColors: Record<Cue["kind"],string> = {opening:"#828282",performance:"#9b86d2",host:"#6795ba",interview:"#82a990",voting:"#d7aa62",results:"#cc8499",closing:"#aaa"};
 const kindNames: Record<Cue["kind"],string> = {opening:"Вступление",performance:"Музыка",host:"Ведущие",interview:"Интервью",voting:"Голосование",results:"Результаты",closing:"Закрытие"};
 const timeSettings = [
@@ -45,6 +48,7 @@ export default function ShowWorkspace({initialPlan,backstageActs,edit=false}:{in
   const [newArtist,setNewArtist]=useState("");
   const summary=useMemo(()=>getShowSummary(plan),[plan]);
   const dirty=JSON.stringify(plan)!==saved;
+  useUnsavedChanges(dirty, "Покинуть программу? Несохранённые изменения пропадут.");
   const cue=summary.schedule.find(c=>c.id===selectedCue)??summary.schedule[0];
   const cueIndex=summary.schedule.indexOf(cue);
   const activeCue=running?summary.schedule.find(c=>c.id===running)??cue:cue;
@@ -75,16 +79,16 @@ export default function ShowWorkspace({initialPlan,backstageActs,edit=false}:{in
   const scheduleTable=<div className="show-table-scroll"><table className="concert-rows"><thead><tr><th>CUE</th><th>Начало</th><th>Конец</th><th>Эпизод</th><th>Длительность</th></tr></thead><tbody>{summary.schedule.map(c=><tr key={c.id}><td data-label="CUE">{String(c.number).padStart(2,"0")}</td><td data-label="Начало">{clockLabel(c.start)}</td><td data-label="Конец">{clockLabel(c.end)}</td><td data-label="Эпизод">{c.title}</td><td data-label="Длительность">{c.id.startsWith("intro-")?<select aria-label={`Длительность подводки CUE ${c.number}`} value={plan.overrides[c.id]??""} onChange={event=>setPlan(p=>{const overrides={...p.overrides};if(event.target.value)overrides[c.id]=Number(event.target.value);else delete overrides[c.id];return {...p,overrides};})}><option value="">Общая · {durationLabel(plan.settings.introduction)}</option>{Array.from({length:8},(_,i)=>(i+1)*30).map(s=><option key={s} value={s}>{durationLabel(s)}</option>)}</select>:durationLabel(c.duration)}</td></tr>)}</tbody></table></div>;
   const sliders=<div className="show-sliders">{timeSettings.map(([key,label,min,max])=><label key={key}><span>{label}</span><strong>{durationLabel(plan.settings[key])}</strong><input type="range" min={min} max={max} step={30} value={plan.settings[key]} onChange={event=>patchSettings(key,Number(event.target.value))}/></label>)}</div>;
   return <div className="show-workspace">
-    <div className="show-heading"><div><p>Flyvision в Пекине · 2027</p><h1>Управление концертом</h1></div><div className="show-actions"><span>{saving?"Сохранение…":dirty?"Есть изменения":"План сохранён"}</span><button className="show-primary" onClick={save} disabled={!dirty||saving}>Сохранить</button></div></div>
+    <div className="show-heading"><div><p>Flyvision в Пекине · 2027</p><h1>Программа концерта</h1></div><div className="show-actions"><span>{saving?"Сохранение…":dirty?"Есть изменения":"План сохранён"}</span><button className="show-primary" onClick={save} disabled={!dirty||saving}>Сохранить</button></div></div>
     {message&&!dirty&&<p role="status" className="show-notice">{message}</p>}
-    <div className="show-section-picker">
-      <label htmlFor="show-section">Раздел постановки</label>
-      <select id="show-section" value={tab} onChange={event=>setTab(event.target.value as Tab)}>
-        {tabs.map(name=><option key={name}>{name}</option>)}
+    <nav className="program-tabs" aria-label="Разделы программы">
+      {mainTabs.map(t=><button key={t} aria-current={tab===t?"page":undefined} onClick={()=>setTab(t)}>{t}</button>)}
+      <select aria-label="Другие разделы программы" value={mainTabs.includes(tab)?"":tab} onChange={event=>setTab(event.target.value as Tab)}>
+        <option value="" disabled>Ещё</option>
+        {tabs.filter(t=>!mainTabs.includes(t)).map(t=><option key={t} value={t}>{tabTitle(t)}</option>)}
       </select>
-      <Link href="/backstage?section=voting">Голосование в Backstage <LinkArrow/></Link>
-    </div>
-    <nav className="show-tabs" aria-label="Управление концертом">{tabs.map(t=><button key={t} aria-current={tab===t?"page":undefined} onClick={()=>setTab(t)}>{t}</button>)}<Link href="/backstage?section=voting">Голосование <LinkArrow/></Link></nav>
+      <Link href="/backstage?section=voting">Голосование <LinkArrow/></Link>
+    </nav>
     {tab==="Обзор"&&<>
       <div className="show-metrics">{metrics.map(([title,value])=><div key={title}><span>{title}</span><strong>{value}</strong></div>)}</div>
       <p className={summary.overrun>0?"show-warning":"show-notice"}>{summary.overrun>0?`Выход за плановый слот на ${durationLabel(summary.overrun)}.`:"Концерт укладывается в плановый слот."} {summary.minimum!==null&&`Минимальный известный перерыв ${durationLabel(summary.minimum)}.`} Неизвестные составы могут изменить расчёт.</p>

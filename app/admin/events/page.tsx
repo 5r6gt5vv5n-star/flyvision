@@ -46,7 +46,7 @@ export default async function AdminEventsPage({ searchParams }: { searchParams: 
     <AdminShell active="events" email={admin.email}>
       <AdminPageHeading eyebrow="КОНЦЕРТЫ И ВЫПУСКИ" title="Выпуски Flyvision" description="Редактируйте место, дату и статус каждого выпуска." />
       {saved && <AdminNotice>Выпуск сохранён.</AdminNotice>}{error && <AdminNotice type="error">Проверьте обязательные поля выпуска.</AdminNotice>}
-      <section className="admin-panel-card"><div className="admin-section-heading"><span>＋</span><div><h2>Новый выпуск</h2><p>Создайте выпуск, чтобы затем добавлять к нему участников.</p></div></div><EventForm /></section>
+      <details className="admin-panel-card work-create"><summary>＋ Создать выпуск</summary><EventForm /></details>
       <section className="admin-record-list">
         {events.length ? events.map((event) => <details className="admin-record" key={event.id}><summary><span className="admin-pill">{event.year}</span><span className="admin-record-title"><strong>{localized(event.titleI18n) || event.city}</strong><small>{event.city}, {event.country} · {event._count.participants} участников</small></span><span className="admin-pill">{!event.published ? "Черновик" : event.status === "PAST" ? "Завершён" : event.status === "LIVE" ? "В эфире" : "Скоро"}</span></summary><EventForm event={event} /><form action={deleteRecordAction} className="admin-record-actions"><input type="hidden" name="id" value={event.id} /><input type="hidden" name="entity" value="event" /><ConfirmSubmitButton className="admin-danger-button" message="Переместить выпуск в корзину?">В корзину</ConfirmSubmitButton></form></details>) : <div className="admin-empty">Выпусков пока нет. Создайте первый выше.</div>}
       </section>
