@@ -67,3 +67,43 @@
     display: none;
   }
 }
+
+.fv-header .fv-winter-greeting {
+  display: grid;
+  flex: none;
+  margin-left: auto;
+  gap: 3px;
+  color: white;
+  text-align: right;
+  font: 600 15px/1.2 var(--font);
+  white-space: nowrap;
+}
+.fv-winter-greeting small {
+  font-size: 12px;
+  font-weight: 500;
+  color: #ffffffe0;
+}
+.fv-header .fv-winter-greeting + .fv-search-icon {
+  margin-left: 0;
+}
+@media (max-width: 850px) {
+  .fv-header .fv-winter-greeting {
+    font-size: 13px;
+    gap: 2px;
+    text-align: center;
+  }
+  .fv-winter-greeting small { font-size: 11px; }
+}
+@media (max-width: 460px) {
+  .fv-header-inner:has(.fv-winter-greeting) .fv-header-divider { display: none; }
+  .fv-header .fv-winter-greeting { font-size: 11px; }
+  .fv-winter-greeting small { font-size: 10px; }
+  .fv-header .fv-header-inner:has(.fv-winter-greeting) {
+    padding-inline: 10px;
+    gap: 4px;
+  }
+  .fv-header .fv-header-inner:has(.fv-winter-greeting) .fv-header-logo img {
+    height: clamp(29px, calc(20vw - 35px), 43px);
+    max-width: 100%;
+  }
+}
