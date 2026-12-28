@@ -24,3 +24,29 @@
   .show-section-picker select {width:100%;min-width:0;min-height:46px;color:white;background:#312b3a;border:1px solid #615474;padding:10px;border-radius:10px}
   .show-section-picker a {min-height:44px;display:flex;align-items:center;gap:6px}
 }
+.program-item {margin-top:10px;border:1px solid #444;border-radius:14px;background:#222;}
+.program-item.expanded {border-color:#a793cd;}
+.program-row {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 16px}
+.program-pos {color:#c4b4ec;font-size:16px;cursor:grab;user-select:none;}
+.program .program-name {flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:6px;border:0;background:transparent;overflow-wrap:anywhere;min-width:0;}
+.program-name strong {font-size:16px;font-weight:600;}
+.program-name img {width:22px;height:15px;object-fit:cover;vertical-align:middle;}
+.program-name small {font-size:13px;color:#b9b9be;line-height:1.45}
+.program-order {display:flex;gap:6px;align-items:center;}
+.program-order select {width:95px;}
+.program-fields {padding:12px 20px 16px;border-top:1px solid #444}
+.program-fields :is(input,label,select),.program-grid>* {min-width:0;}
+.program-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;align-items:end}
+.program-role {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin:6px 0}
+.program .show-duration {grid-template-columns:repeat(2,minmax(0,1fr))}
+.program a {color:#d2c4fa;margin-right:auto;}
+.show-workspace .program-save {position:sticky;bottom:12px;background:#252329f7;border:1px solid #5b506b;border-radius:14px;padding:8px 14px;justify-content:space-between;z-index:5;}
+@media(max-width:680px){
+  .program-row{grid-template-columns:auto minmax(0,1fr);gap:4px 8px;padding:10px}
+  .program-order{grid-column:2;flex-wrap:wrap}
+  .program-order button,.program-order select {min-height:42px}
+  .program-fields{padding:10px}
+  .program-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .program-grid .show-duration{grid-column:1/-1}
+  .program-grid label{margin:4px 0}
+}

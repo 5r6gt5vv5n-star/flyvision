@@ -1,3 +1,5 @@
+import Music from "@/app/backstage/Music";
+import { LIBRARY_ID, inShowOrder, initialShowPlan, SHOW_PLAN_KEY, showPlanSchema } from "@/lib/show-plan";
 import ConcertReadiness from "@/components/ConcertReadiness";
 import { getConcertReadiness } from "@/lib/concert-readiness";
 import LinkArrow from "@/components/LinkArrow";
@@ -136,19 +138,22 @@ function SlotCard({ number, slot, role }: { number: number; slot?: BackstageSlot
 }
 export default async function AdminBackstage() {
   const admin = await requireAdmin();
-  const [slots, acts, messages, announcement] = await Promise.all([
+  const [slots, rows, messages, announcement, setting] = await Promise.all([
     prisma.backstageSlot.findMany({
       where: { number: { gt: 0 } },
       orderBy: { number: "asc" },
     }),
-    prisma.backstageAct.findMany({ where: { deletedAt: null } }),
+    prisma.backstageAct.findMany({ where: { deletedAt: null },include:{materials:{select:{id:true,name:true,bytes:true,mediaType:true},orderBy:{name:"asc"}}} }),
     prisma.teamMessage.findMany({
       where: { deletedAt: null },
       orderBy: { createdAt: "desc" },
       take: 50,
     }),
     prisma.siteSetting.findUnique({ where: { key: "backstage.announcement" } }),
+    prisma.siteSetting.findUnique({where:{key:SHOW_PLAN_KEY}}),
   ]);
+  const plan=showPlanSchema.parse(setting?.value??initialShowPlan());
+  const acts=inShowOrder(rows.filter(a=>a.id!==LIBRARY_ID),plan);
   const roleSettings=await prisma.siteSetting.findMany({where:{key:{startsWith:"private:backstage-role:"}}});
   const roles=Object.fromEntries(roleSettings.map(r=>[r.key,typeof r.value==="string"?r.value:""]));
   const cards = Array.from({ length: 50 }, (_, i) => ({
@@ -171,6 +176,17 @@ export default async function AdminBackstage() {
         title="Backstage"
         description="Доступы команды, объявления и модерация."
       />
+      <section className="admin-panel-card">
+        <h2>Программа концерта</h2>
+        <div className="voting-button-row">
+          <Link className="admin-primary-button" href="/admin/show?edit=1">Порядок номеров и артисты <LinkArrow/></Link>
+          <Link className="admin-secondary-button" href="/backstage?section=acts">Готовность и материалы</Link>
+        </div>
+        <details id="music" className="backstage-add">
+          <summary>Музыка концерта</summary>
+          <Music admin acts={[...acts.filter(a=>!a.archived),...rows.filter(a=>a.id===LIBRARY_ID)]}/>
+        </details>
+      </section>
       <ConcertReadiness data={await getConcertReadiness()} editable configure />
       <RoomManager acts={acts} slots={slots}/>
       <section className="admin-panel-card">

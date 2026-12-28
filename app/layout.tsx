@@ -1,3 +1,4 @@
+import { winterSettings } from "@/lib/winter";
 import {localizePublicMetadata} from "@/lib/public-metadata";
 import type { CSSProperties } from "react";
 import { VisualContentProvider } from "@/components/VisualContent";
@@ -62,7 +63,7 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const [locale,session]=await Promise.all([getLocale(),getAdminSession()]);
+  const [locale,session,winter]=await Promise.all([getLocale(),getAdminSession(),winterSettings()]);
   const canPreview=!!(session&&await prisma.adminUser.findFirst({where:{id:session.id,role:"ADMIN"},select:{id:true}}).catch(()=>null));
   const visualContent=await getVisualContent(!canPreview);
   return (
@@ -71,9 +72,9 @@ export default async function RootLayout({
         <LocaleProvider locale={locale}>
         <VisualContentProvider content={visualContent} pages={visualPages} canPreview={canPreview}>
         <ScrollReveal />
-        <Header />
+        <Header winter={winter} />
         {children}
-        <Footer />
+        <Footer winter={winter} />
         </VisualContentProvider>
         </LocaleProvider>
       </body>

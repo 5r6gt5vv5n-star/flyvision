@@ -16,7 +16,8 @@ export const resultSchema = z.object({
 });
 export type VotePerson=z.infer<typeof votePersonSchema>;
 export type VoteResult=z.infer<typeof resultSchema>;
-export function isKnownGuest(name:string,eventSlug:string) {
+export function isKnownGuest(name:string,eventSlug:string,explicit?:unknown) {
+  if(typeof explicit==="boolean")return explicit;
   return eventSlug==="china-2027" && /(?:\b(?:lady\s+gaga|ariana\s+grande)\b|леди\s+гага|ариан[аы]\s+гранде)/i.test(name);
 }
 export function tiedLeaders(result:VoteResult) {

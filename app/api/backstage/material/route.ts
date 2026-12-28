@@ -1,3 +1,4 @@
+import { LIBRARY_ID } from "@/lib/show-plan";
 import { sameOrigin } from '@/lib/request-security';
 import { NextRequest,NextResponse } from 'next/server';
 import { mkdir,writeFile,unlink } from 'node:fs/promises';
@@ -7,7 +8,7 @@ import {canAccessAct} from "@/lib/rooms";
 import { prisma } from '@/lib/prisma';
 import { authorizeObjectUpload,beginObjectUpload,cloudStorageKey,completeObjectUpload,deleteCloudFile,objectStorageReady,putCloudFile,removePendingUpload,uploadInput } from '@/lib/object-storage';
 
-const MAX=40*1024*1024;
+const MAX=100*1024*1024;
 const types=new Set(['image/jpeg','image/png','image/webp','audio/mpeg','audio/wav','audio/mp4','audio/x-wav','video/mp4','video/quicktime','application/pdf','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/vnd.openxmlformats-officedocument.presentationml.presentation']);
 const response=(body:object,status=200)=>NextResponse.json(body,{status,headers:{'Cache-Control':'private, no-store'}});
 const cleanName=(name:string)=>name.replace(/[\u0000-\u001f]/g,'').slice(0,200)||'Материал';
@@ -16,7 +17,7 @@ async function saveMaterial(access:Access,fields:{actId:string;name:string;media
   await prisma.$transaction(async tx=>{
     await tx.$queryRaw`SELECT id FROM "BackstageAct" WHERE id=${fields.actId} FOR UPDATE`;
     if(!await tx.backstageAct.findFirst({where:{id:fields.actId,archived:false,deletedAt:null}}))throw Error('archived');
-    if(access.member){if(!await canAccessAct(fields.actId,access.member.number,tx))throw Error("access");const member=await tx.backstageSlot.findUnique({where:{number:access.member.number}});if(!member?.enabled||member.version!==access.member.version)throw Error('access');}
+    if(access.member){if(fields.actId===LIBRARY_ID||!await canAccessAct(fields.actId,access.member.number,tx))throw Error("access");const member=await tx.backstageSlot.findUnique({where:{number:access.member.number}});if(!member?.enabled||member.version!==access.member.version)throw Error('access');}
     await tx.backstageMaterial.upsert({where:{storageKey:fields.storageKey},create:fields,update:{}});
   });
 }
@@ -29,9 +30,9 @@ export async function POST(request:NextRequest){
     const body=await request.json().catch(()=>null);
     if(body?.mode==='prepare'){
       const input=uploadInput(body);
-      if(!input.success||!input.data.actId||!types.has(input.data.mimeType)||input.data.bytes>MAX)return response({error:'Выберите поддерживаемый файл до 40 МБ'},400);
+      if(!input.success||!input.data.actId||!types.has(input.data.mimeType)||input.data.bytes>MAX)return response({error:'Выберите поддерживаемый файл до 100 МБ'},400);
       if(!await prisma.backstageAct.findFirst({where:{id:input.data.actId,archived:false,deletedAt:null},select:{id:true}}))return response({error:'Номер не найден или в архиве'},409);
-      if(access.member&&!await canAccessAct(input.data.actId,access.member.number))return response({error:"Доступ к комнате закрыт"},403);
+      if(access.member&&(input.data.actId===LIBRARY_ID||!await canAccessAct(input.data.actId,access.member.number)))return response({error:"Доступ к комнате закрыт"},403);
       if(!objectStorageReady())return response({local:true});
       try{return response(await beginObjectUpload({...input.data,name:cleanName(input.data.name),kind:'material',owner}));}catch{return response({error:'Не удалось подготовить загрузку'},500);}
     }
@@ -52,9 +53,9 @@ export async function POST(request:NextRequest){
     return response({error:'Недопустимый запрос'},400);
   }
   const length=Number(request.headers.get('content-length')||0);
-  if(length>MAX+65536)return response({error:'Максимальный размер — 40 МБ'},413);
+  if(length>MAX+65536)return response({error:'Максимальный размер — 100 МБ'},413);
   const form=await request.formData().catch(()=>null),actId=form?.get('actId'),file=form?.get('file');
-  if(typeof actId!=='string'||actId.length>100||!(file instanceof File)||!file.size||file.size>MAX||!types.has(file.type))return response({error:'Выберите поддерживаемый файл до 40 МБ'},400);
+  if(typeof actId!=='string'||actId.length>100||!(file instanceof File)||!file.size||file.size>MAX||!types.has(file.type))return response({error:'Выберите поддерживаемый файл до 100 МБ'},400);
   if(access.member&&!await canAccessAct(actId,access.member.number))return response({error:"Доступ к комнате закрыт"},403);
   const id=randomUUID(),destination=materialPath(id),bytes=new Uint8Array(await file.arrayBuffer());
   let storageKey:string=id;

@@ -1,3 +1,4 @@
+import { LIBRARY_ID } from "./show-plan";
 import { prisma } from "@/lib/prisma";
 
 export const categories = [
@@ -73,7 +74,7 @@ export async function getConcertCategories(): Promise<ConcertCategory[]> {
 export async function getConcertReadiness() {
   const [acts, settings, configured] = await Promise.all([
     prisma.backstageAct.findMany({
-      where: { archived: false, deletedAt: null },
+      where: { id: { not: LIBRARY_ID }, archived: false, deletedAt: null },
       select: { music: true, dance: true, costume: true, character: true },
     }),
     prisma.siteSetting.findMany({ where: { key: { startsWith: concertReadinessPrefix } } }),

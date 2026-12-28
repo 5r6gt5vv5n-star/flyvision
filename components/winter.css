@@ -1,0 +1,69 @@
+.fv-lights,
+.fv-snow {
+  inset: 0 0 auto;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.fv-lights {
+  position: fixed;
+  color: #a4afc3d6;
+  height: 28px;
+  z-index: 201;
+}
+.fv-lights--footer {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+}
+.fv-lights .fv-bulb {
+  filter: drop-shadow(0 1px 3px currentColor);
+}
+.fv-snow {
+  position: absolute;
+  z-index: 12;
+  height: 66.6667vh;
+  height: 66.6667dvh;
+  mask-image: linear-gradient(transparent, black 12%, black 70%, transparent);
+}
+.fv-snow i {
+  position: absolute;
+  top: -6px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 4px #dceaff88;
+  animation: fv-snowfall linear infinite;
+}
+@keyframes fv-snowfall {
+  0% {
+    transform: translate(0, 0);
+  }
+  45% {
+    transform: translate(var(--drift), 31vh);
+  }
+  100% {
+    transform: translate(calc(var(--drift) * -0.5), 70vh);
+  }
+}
+@media (max-width: 760px) {
+  .fv-snow i:nth-child(n + 20) {
+    display: none;
+  }
+  .fv-lights {
+    transform-origin: top left;
+    transform: scale(0.8);
+    width: 125%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fv-snow {
+    display: none;
+  }
+}
+@media print {
+  .fv-snow,
+  .fv-lights {
+    display: none;
+  }
+}

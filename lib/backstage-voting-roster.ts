@@ -1,6 +1,6 @@
 import type { Prisma } from "@prisma/client";
-import { guestKey, isKnownGuest } from "./vote-results";
-import { initialShowPlan, SHOW_PLAN_KEY, showPlanSchema } from "./show-plan";
+import { guestKey } from "./vote-results";
+import { LIBRARY_ID, inShowOrder, initialShowPlan, SHOW_PLAN_KEY, showPlanSchema } from "./show-plan";
 
 const codes: Record<string, string> = {
   сша: "US",
@@ -37,7 +37,7 @@ export async function syncBackstageRoster(
     throw Error("Рабочие номера Backstage относятся к China 2027.");
   const [acts, saved, existing] = await Promise.all([
     tx.backstageAct.findMany({
-      where: { archived: false, deletedAt: null },
+      where: { id: { not: LIBRARY_ID }, archived: false, deletedAt: null },
       orderBy: { title: "asc" },
     }),
     tx.siteSetting.findUnique({ where: { key: SHOW_PLAN_KEY } }),
@@ -45,7 +45,7 @@ export async function syncBackstageRoster(
   ]);
   const plan = showPlanSchema.safeParse(saved?.value ?? initialShowPlan());
   const ids = new Set<string>();
-  for (const [index, act] of acts.entries()) {
+  for (const [index, act] of (plan.success ? inShowOrder(acts,plan.data) : acts).entries()) {
     const code = countryCode(act.country, act.countryCode);
     if (!code) throw Error(`Укажите код страны в номере «${act.title}».`);
     const id = `backstage-${act.id}`;
@@ -59,15 +59,8 @@ export async function syncBackstageRoster(
     const performance = plan.success
       ? plan.data.performances.find((p) => p.id === act.showPerformanceId)
       : undefined;
-    const guest =
-      act.guest ||
-      !!performance?.guest ||
-      isKnownGuest(act.title, slug) ||
-      /\bguest\b|гость/i.test(act.country);
-    const order =
-      performance && plan.success
-        ? plan.data.performances.indexOf(performance) + 1
-        : index + 1;
+    const guest = performance?.guest ?? act.guest;
+    const order = index + 1;
     const data = {
       name: act.title.trim(),
       song: act.song.trim(),

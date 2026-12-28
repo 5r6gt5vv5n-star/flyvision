@@ -53,11 +53,11 @@ export async function getVisualRecords():Promise<{fields:VisualField[];values:Vi
     add({...base,property:"coverUrl"},"image",page,`Обложка · ${localized(item.titleI18n)}`,item.coverUrl,["/","/news",...(related??[]),...(item.event?.slug==="china-2027"?["/china-2027/news"]:[])]);
   }
   const guestSettings=await prisma.siteSetting.findMany({where:{key:{in:people.map(p=>guestKey(p.id))}}}).catch(()=>[]);
-  const guests=new Set(guestSettings.filter(s=>s.value===true).map(s=>s.key));
+  const guests = new Map(guestSettings.map(g=>[g.key,g.value]));
   for(const person of people){
     const page="/editions/"+encodeURIComponent(person.event.slug)+"/participants/"+encodeURIComponent(person.id);
     const base={model:"participant" as const,id:person.id};
-    const guest=guests.has(guestKey(person.id))||isKnownGuest(person.name,person.event.slug);
+    const guest=isKnownGuest(person.name,person.event.slug,guests.get(guestKey(person.id)));
     const rosterPage=person.event.slug==="china-2027"?[guest?"/china-2027/guests":"/china-2027/participants"]:[];
     add({...base,property:"name",required:true},"text",page,`${guest?"Имя гостя":"Имя участника"} · ${person.name}`,person.name,rosterPage);
     add({...base,property:"song",required:true},"text",page,`Песня · ${person.name}`,person.song,rosterPage);

@@ -454,3 +454,21 @@ a.bs-readiness:hover strong {color:var(--bs-accent)}
     background:#342950;color:#fff;border:1px solid #c9afff80;box-shadow:0 4px 16px #0005;font-size:14px;text-decoration:none;
   }
 }
+.backstage-materials .bs-track { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:14px 0; border-top:1px solid #8884; min-width:0; }
+.bs-track a { margin-right:auto; overflow-wrap:anywhere; color:inherit; }
+.bs-track span { font-size:12px; opacity:.72; }
+.bs-track select { color:inherit; background:#282828; border:1px solid #8886; border-radius:8px; padding:8px; max-width:100%; }
+.bs-track audio,.show-workspace audio { width:100%; min-width:0; height:40px; }
+.backstage-materials form { display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px; margin-top:14px; }
+.backstage-materials form label { display:grid; min-width:0; gap:8px; }
+.backstage-materials input { max-width:100%; min-width:0; }
+.bs-track button,.backstage-materials form button {color:inherit; background:#8882; border:1px solid #8885; padding:8px 12px; border-radius:8px; cursor:pointer;}
+
+@media(max-width:850px){.backstage-content:has(.program-save) .bs-mobile-back {display:none}}
+
+.bs-music {display:grid;grid-template-columns:minmax(0,1fr);gap:10px;}
+.bs-music .admin-record-title {flex:1}
+.bs-music .admin-record-body .backstage-materials {margin-top:0;}
+@media(max-width:850px){
+  .backstage-content:has(.bs-music,.backstage-work-act,.show-workspace) a.bs-mobile-back {position:static;align-self:start;justify-self:start;margin-top:12px}
+}

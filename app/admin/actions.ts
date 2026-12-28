@@ -158,9 +158,9 @@ export async function saveParticipantAction(form: FormData) {
     const old=id?await tx.participant.findUnique({where:{id}}):null;
     const active=await tx.voting.findFirst({where:{eventId:{in:[eventId,...(old?[old.eventId]:[])]},state:{in:["OPEN","CLOSED","RESULTS"]}}});
     const event = await tx.event.findUniqueOrThrow({ where: { id: eventId } });
-    const guest = checked(form, "guest") || isKnownGuest(name, event.slug);
+    const guest = checked(form, "guest");
     if(active){
-      const existingGuest=old&&(isKnownGuest(old.name,event.slug)||(await tx.siteSetting.findUnique({where:{key:guestKey(old.id)}}))?.value===true);
+      const existingGuest=old&&(isKnownGuest(old.name,event.slug,(await tx.siteSetting.findUnique({where:{key:guestKey(old.id)}}))?.value));
       if(!old||old.eventId!==eventId||old.name!==name||old.countryCode!==countryCode||old.song!==song||old.sortOrder!==data.sortOrder||old.visible!==data.visible||old.featured!==(!guest&&data.featured)||existingGuest!==guest)throw Error("Состав зафиксирован для голосования.");
     }
     if(old)await tx.contentRevision.create({data:{entity:"participant",entityId:id,data:snapshotJson(old)}});

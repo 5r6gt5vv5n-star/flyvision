@@ -54,9 +54,9 @@ export async function putCloudFile(kind:'media'|'material',id:string,bytes:Uint8
   await s3().send(new PutObjectCommand({Bucket:bucket,Key:objectKey(kind,id),Body:bytes,ContentType:mimeType,ContentLength:bytes.length}));
   return cloudStorageKey(id);
 }
-export async function getCloudFile(kind:'media'|'material',key:string){
+export async function getCloudFile(kind:'media'|'material',key:string,range?:string){
   if(!isCloudStorageKey(key))throw Error('Invalid cloud storage key');
-  const output=await s3().send(new GetObjectCommand({Bucket:bucket,Key:objectKey(kind,key.slice(3))}));
+  const output=await s3().send(new GetObjectCommand({Bucket:bucket,Key:objectKey(kind,key.slice(3)),Range:range}));
   if(!output.Body)throw Error('File not found');
   return output.Body.transformToWebStream();
 }

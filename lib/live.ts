@@ -13,8 +13,8 @@ export async function activeVoting() {
     const saved=await prisma.siteSetting.findUnique({where:{key:rosterKey(voting.id)}});
     const parsed=rosterSchema.safeParse(saved?.value);
     const guests=await prisma.siteSetting.findMany({where:{key:{in:voting.event.participants.map(p=>guestKey(p.id))}}});
-    const excluded=new Set(guests.filter(g=>g.value===true).map(g=>g.key));
-    const eligible:VotePerson[]=parsed.success?parsed.data.filter(p=>!excluded.has(guestKey(p.id))&&!isKnownGuest(p.name,voting.event.slug)).map(p=>({...p,photoUrl:voting.event.participants.find(current=>current.id===p.id)?.photoUrl??p.photoUrl})):voting.event.participants.filter(p=>!excluded.has(guestKey(p.id))&&!isKnownGuest(p.name,voting.event.slug)).map(p=>({id:p.id,name:p.name,song:p.song,countryCode:p.countryCode,photoUrl:p.photoUrl}));
+    const excluded = new Map(guests.map(g=>[g.key,g.value]));
+    const eligible:VotePerson[]=parsed.success?parsed.data.filter(p=>!isKnownGuest(p.name,voting.event.slug,excluded.get(guestKey(p.id)))).map(p=>({...p,photoUrl:voting.event.participants.find(current=>current.id===p.id)?.photoUrl??p.photoUrl})):voting.event.participants.filter(p=>!isKnownGuest(p.name,voting.event.slug,excluded.get(guestKey(p.id)))).map(p=>({id:p.id,name:p.name,song:p.song,countryCode:p.countryCode,photoUrl:p.photoUrl}));
     return {...voting,event:{...voting.event,participants:eligible}};
   } catch {return null;}
 }

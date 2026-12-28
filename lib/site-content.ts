@@ -45,8 +45,8 @@ export async function getPublishedParticipants(eventSlug = "flyvision-2026", kin
       orderBy: [{ sortOrder: "asc" }, { runningOrder: "asc" }],
     });
     const settings = await prisma.siteSetting.findMany({ where: { key: { in: people.map(p => guestKey(p.id)) } } });
-    const guests = new Set(settings.filter(s => s.value === true).map(s => s.key));
-    return people.filter(p => (guests.has(guestKey(p.id)) || isKnownGuest(p.name, eventSlug)) === (kind === "guest"));
+    const guests = new Map(settings.map(g=>[g.key,g.value]));
+    return people.filter(p => (isKnownGuest(p.name,eventSlug,guests.get(guestKey(p.id)))) === (kind === "guest"));
   } catch {
     return [];
   }

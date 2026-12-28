@@ -215,7 +215,7 @@ export default function ConcertOverview({ plan, acts }: { plan: ShowPlan; acts: 
               ["targetEnd", "Плановое окончание"],
               ["delay", "Задержка"],
               ["opening", "Вступление и отсчёт"],
-              ["gagaInterview", "Интервью Гаги"],
+              ["gagaInterview", "Интервью после первого номера"],
               ["officialOpening", "Официальное открытие"],
               ["introduction", "Подводки"],
               ["audienceInterview", "Интервью зала"],

@@ -1,9 +1,12 @@
+import Music from "./Music";
+import ShowWorkspace from "@/app/admin/show/ShowWorkspace";
+import "@/app/admin/show/show.css";
 import LinkArrow from "@/components/LinkArrow";
 import Link from "next/link";
 import { backstageSession } from "@/lib/backstage";
 import { prisma } from "@/lib/prisma";
 import {
-  initialShowPlan,
+  LIBRARY_ID, inShowOrder, initialShowPlan,
   SHOW_PLAN_KEY,
   showPlanSchema,
   clockLabel, durationLabel,
@@ -39,6 +42,7 @@ const navigation = [
   ],
   ["readiness", "Готовность концерта", "M4 19V9h3v10 M10 19V5h3v14 M16 19V2h3v17"],
   ["acts", "Концертные номера", "M4 5h16v14H4z M8 9h8 M8 13h5 M8 16h8"],
+  ["music","Музыка","M9 18V5l12-2v13 M9 18a3 3 0 1 1-3-3h3 M21 16a3 3 0 1 1-3-3h3"],
   ["concert", "Постановка концерта", "M4 5h16v16H4z M8 3v4 M16 3v4 M4 10h16"],
   ["voting", "Голосование", "M5 19V9h3v10 M10 19V5h3v14 M15 19v-7h4v7"],
   ["rooms", "Мои комнаты", "M3 4h18v16H3z M9 4v16 M9 12h12"],
@@ -86,9 +90,9 @@ export default async function Backstage({
     );
   const activeSection =
     navigation.find((n) => n[0] === section)?.[0] ?? "overview";
-  const [acts, announcement, setting, voting, rooms, role] = await Promise.all([
+  const [rows, announcement, setting, voting, rooms, role] = await Promise.all([
     prisma.backstageAct.findMany({
-      include: { materials: { select: { id: true, name: true, bytes: true, mediaType:true } } },
+      include: { materials: { select: { id: true, name: true, bytes: true, mediaType:true },orderBy:{name:"asc"} } },
       orderBy: { title: "asc" },
     }),
     prisma.siteSetting.findUnique({ where: { key: "backstage.announcement" } }),
@@ -97,6 +101,7 @@ export default async function Backstage({
   ]);
   const plan = showPlanSchema.parse(setting?.value ?? initialShowPlan());
   const summary = getShowSummary(plan);
+  const acts=inShowOrder(rows.filter(a=>a.id!==LIBRARY_ID),plan);
   const active = acts.filter((a) => !a.archived && !a.deletedAt);
   const preparation = await getConcertReadiness();
   const total = preparation.total;
@@ -111,6 +116,7 @@ export default async function Backstage({
     acts: "Концертные номера",
     readiness: "Готовность концерта",
     concert: "Постановка концерта",
+    music: "Музыка концерта",
     voting: "Управление голосованием",
     rooms: "Мои комнаты",
     chat: "Чат команды",
@@ -193,6 +199,7 @@ export default async function Backstage({
                 <Link href="/backstage?section=readiness">Готовность концерта</Link>
                 <Link href="/backstage?section=acts">Подготовка номеров</Link>
                 <Link href="/backstage?section=concert">План концерта</Link>
+                <Link href="/backstage?section=music">Музыка</Link>
                 <Link href="/backstage?section=chat">Чат команды</Link>
               </nav>
               <div className="backstage-stat-grid">
@@ -270,9 +277,22 @@ export default async function Backstage({
             </>
           )}
           {activeSection === "readiness" && <ConcertReadiness data={preparation} editable={session.number === 0} configure={session.number === 0}/> }
-          {activeSection === "concert" && <ConcertOverview plan={plan} acts={active} />}
+          {activeSection === "music" && <Music admin={session.number===0} acts={[
+            ...accessibleActs.filter(a=>!a.archived&&!a.deletedAt),
+            ...rows.filter(a=>a.id===LIBRARY_ID)
+          ]}/>}
+          {activeSection === "concert" && (session.number===0?
+            <ShowWorkspace initialPlan={plan} backstageActs={active} edit/>:
+            <ConcertOverview plan={plan} acts={active.map(({id,title,showPerformanceId})=>({id,title,showPerformanceId}))}/>)}
+          {activeSection === "acts" && error && <p role="alert">{error==="last"?"В программе должен остаться хотя бы один номер.":error==="link"?"Эта позиция уже занята. Обновите список.":error==="fields"?"Проверьте страну и название. В программе имя и песня вместе должны занимать до 120 символов.":"Нет доступа к изменению."}</p>}
+          {activeSection === "acts" && <nav className="bs-actions">
+            {session.number===0&&<Link href="/backstage?section=concert">Порядок номеров и артисты →</Link>}
+            <Link href="/backstage?section=music">Музыка концерта →</Link>
+          </nav>}
           {(activeSection === "acts" || activeSection === "archive") && (
             <ActForms
+              organizer={session.number===0}
+              artists={plan.artists}
               selected={act}
               acts={accessibleActs}
               performances={plan.performances}

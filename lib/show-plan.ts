@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 export const SHOW_PLAN_KEY = "private:china-2027:show-plan";
+export const LIBRARY_ID = "flyvision-2027-shared-audio";
 const seconds = z.number().int().min(0).max(86400);
 const id = z.string().regex(/^[a-z0-9-]+$/).max(80);
 const name = z.string().trim().min(1).max(120);
@@ -15,8 +16,8 @@ const settingsSchema = z.object({
 });
 const artistSchema = z.object({ id, name, minimumChange: seconds.min(180).max(900).nullable(), preparation: seconds.max(900) });
 const performanceSchema = z.object({
-  id, country: name, flag: z.string().max(12), title: name, guest: z.boolean(),
-  duration: seconds.min(90).max(420), castComplete: z.boolean(), unknownRoles: z.string().max(500),
+  id, sourceActId: z.string().min(1).max(100).optional(), country: name, flag: z.string().max(12), title: name, guest: z.boolean(),
+  duration: seconds.min(1).max(3600), castComplete: z.boolean(), unknownRoles: z.string().max(500),
   roles: z.array(z.object({ artistId: id, role: name })).max(50),
 });
 const cueCommandsSchema = z.object({ light: z.string().max(500), audio: z.string().max(500), screen: z.string().max(500), trigger: z.enum(["auto","manual"]), color: z.string().regex(/^#[0-9a-f]{6}$/i) });
@@ -31,8 +32,8 @@ export type StageScene = z.infer<typeof stageSceneSchema>;
 export const showPlanSchema = z.object({
   revision: z.number().int().nonnegative(),
   settings: settingsSchema,
-  artists: z.array(artistSchema).min(1).max(80),
-  performances: z.array(performanceSchema).length(9),
+  artists: z.array(artistSchema).max(150),
+  performances: z.array(performanceSchema).min(1).max(100),
   overrides: z.record(id, seconds.min(30).max(240)),
   commands: z.record(id, cueCommandsSchema),
   scenes: z.array(stageSceneSchema).max(100).default([]),
@@ -40,12 +41,10 @@ export const showPlanSchema = z.object({
   const fail = (message: string) => ctx.addIssue({ code: "custom", message });
   const artistIds = new Set(plan.artists.map(artist => artist.id));
   const performanceIds = new Set(plan.performances.map(performance => performance.id));
-  if (artistIds.size !== plan.artists.length || performanceIds.size !== 9) fail("Повторяющиеся идентификаторы.");
-  if (plan.performances[0]?.id !== "gaga" || !plan.performances[0]?.guest) fail("Lady Gaga должна оставаться первой и гостем.");
-  if (plan.performances.filter(p => p.guest).length !== 2) fail("Необходимо два гостевых номера.");
-  if (!plan.performances.some(p => p.id === "ariana" && p.guest)) fail("Ariana Grande — гостевой номер.");
-  if (!performanceIds.has(plan.settings.audienceAfter) || plan.settings.audienceAfter === "gaga") fail("Выберите номер для интервью в зале.");
+  if (artistIds.size !== plan.artists.length || performanceIds.size !== plan.performances.length) fail("Повторяющиеся идентификаторы.");
+  if (!performanceIds.has(plan.settings.audienceAfter)) fail("Выберите номер для интервью в зале.");
   for (const p of plan.performances) {
+    if (p.title.startsWith("— ") || p.title.endsWith(" —")) fail("Заполните исполнителя и название песни.");
     if (new Set(p.roles.map(r => r.artistId)).size !== p.roles.length || p.roles.some(r => !artistIds.has(r.artistId))) fail("Проверьте состав номера " + p.title);
     if (!p.castComplete && !p.unknownRoles.trim()) fail("Укажите неизвестные роли: " + p.title);
   }
@@ -65,15 +64,15 @@ export function initialShowPlan(): ShowPlan {
     settings: { start: 48600, targetEnd: 52200, delay: 0, opening: 180, gagaInterview: 120, officialOpening: 180, introduction: 90, audienceInterview: 240, voting: 300, results: 120, closing: 120, minimumChange: 420, audienceAfter: "spain" },
     artists: [["arina","Арина"],["yana","Яна"],["polina","Полина"],["madina","Мадина"],["juliana","Юлиана"],["daryana","Дарьяна"],["ksusha","Ксюша"],["alya","Аля"],["tanya","Таня"],["angelina","Ангелина"],["dima","Дима"]].map(([id,name]) => ({id,name,minimumChange:null,preparation:0})),
     performances: [
-      {id:"gaga",country:"США",flag:"US",title:"Lady Gaga — Poker Face",guest:true,duration:240,castComplete:true,unknownRoles:"",roles:[role("arina","Главная"),role("yana"),role("polina")]},
-      {id:"france",country:"Франция",flag:"FR",title:"La Seine",guest:false,duration:180,castComplete:true,unknownRoles:"",roles:[role("alya"),role("tanya"),role("angelina"),role("juliana"),role("daryana")]},
-      {id:"georgia",country:"Грузия",flag:"GE",title:"Bzikebi — Zabuzei",guest:false,duration:270,castComplete:false,unknownRoles:"Два основных артиста, два чёрных ниндзя — TBD",roles:[role("ksusha")]},
-      {id:"spain",country:"Испания",flag:"ES",title:"Supercreativa",guest:false,duration:240,castComplete:true,unknownRoles:"",roles:[role("tanya","Главная"),role("alya"),role("dima")]},
-      {id:"britney",country:"США",flag:"US",title:"Britney Spears — Oops!",guest:false,duration:210,castComplete:true,unknownRoles:"",roles:[role("madina","Главная"),role("juliana"),role("daryana")]},
-      {id:"china",country:"Китай",flag:"CN",title:"LeXie — GANMA",guest:false,duration:180,castComplete:true,unknownRoles:"",roles:[role("ksusha","Главная"),role("yana")]},
-      {id:"ariana",country:"США",flag:"US",title:"Ariana Grande — 7 Rings",guest:true,duration:180,castComplete:true,unknownRoles:"",roles:[role("alya","Главная"),role("tanya"),role("angelina")]},
-      {id:"belarus",country:"Беларусь",flag:"BY",title:"Завируха",guest:false,duration:180,castComplete:false,unknownRoles:"Состав TBD",roles:[]},
-      {id:"russia",country:"Россия",flag:"RU",title:"Лететь",guest:false,duration:180,castComplete:false,unknownRoles:"Вожатский отряд — состав TBD",roles:[]},
+      {id:"gaga",country:"США",flag:"US",title:"Lady Gaga — Poker Face",guest:true,duration:237,castComplete:true,unknownRoles:"",roles:[role("arina","Главная"),role("yana"),role("polina")]},
+      {id:"france",country:"Франция",flag:"FR",title:"Франция — La Seine",guest:false,duration:168,castComplete:true,unknownRoles:"",roles:[role("alya"),role("tanya"),role("angelina"),role("juliana"),role("daryana")]},
+      {id:"georgia",country:"Грузия",flag:"GE",title:"Bzikebi — We Do Not Sleep",guest:false,duration:183,castComplete:false,unknownRoles:"Два основных артиста, два чёрных ниндзя — TBD",roles:[role("ksusha")]},
+      {id:"spain",country:"Испания",flag:"ES",title:"Испания — Supercreativa",guest:false,duration:223,castComplete:true,unknownRoles:"",roles:[role("tanya","Главная"),role("alya"),role("dima")]},
+      {id:"britney",country:"США",flag:"US",title:"Britney Spears — Oops!",guest:false,duration:211,castComplete:true,unknownRoles:"",roles:[role("madina","Главная"),role("juliana"),role("daryana")]},
+      {id:"selena",country:"США",flag:"US",title:"Selena Gomez — Me & My Girls",guest:false,duration:211,castComplete:false,unknownRoles:"Состав уточняется",roles:[]},
+      {id:"china",country:"Китай",flag:"CN",title:"Lexie Liu — DIABLO",guest:false,duration:232,castComplete:true,unknownRoles:"",roles:[role("ksusha","Главная"),role("yana")]},
+      {id:"ariana",country:"США",flag:"US",title:"Ariana Grande — 7 Rings",guest:true,duration:179,castComplete:true,unknownRoles:"",roles:[role("alya","Главная"),role("tanya"),role("angelina")]},
+      {id:"hosts",country:"Россия",flag:"RU",title:"Ведущие — Сдавайся",guest:true,duration:201,castComplete:false,unknownRoles:"Ведущие уточняются",roles:[]},
     ],
     overrides: {}, commands: {}, scenes: [],
   };
@@ -99,7 +98,7 @@ export function buildSchedule(plan: ShowPlan): Cue[] {
     const [light,color] = performanceLights[p.id] ?? ["Уточнить","#777777"];
     add("act-"+p.id,p.title,"performance",p.duration,{light,color,audio:"Фонограмма",screen:"Графика номера",trigger:index===0?"auto":"manual"},p);
     if (index===0) {
-      add("gaga-interview","Интервью с Lady Gaga","interview",s.gagaInterview,host);
+      add("gaga-interview",`Интервью · ${p.title.split(" — ")[0]}`,"interview",s.gagaInterview,host);
       add("official-opening","Официальное открытие ведущими","host",s.officialOpening,host);
     }
     if (p.id===s.audienceAfter) add("audience","Интервью в зрительном зале","interview",s.audienceInterview,{light:"Приглушить сцену, включить свет зала",audio:"Микрофон корреспондента",screen:"Фирменная графика",trigger:"manual",color:"#b9c9b0"});
@@ -115,7 +114,8 @@ export function artistIntervals(plan: ShowPlan, schedule = buildSchedule(plan)) 
     const intervals = schedule.filter(cue => acts.includes(cue) || (cue.id==="gaga-interview" && plan.performances[0].roles.some(r=>r.artistId===artist.id&&r.role==="Главная")));
     return { artist, acts, intervals, total: intervals.reduce((sum,cue)=>sum+cue.duration,0), changes: acts.slice(1).map((next,index) => {
       const previous = acts[index];
-      const available = next.start-previous.end;
+      const interview = intervals.find(c => c.id==="gaga-interview" && c.start===previous.end);
+      const available = next.start-(interview?.end ?? previous.end);
       const required = (artist.minimumChange ?? plan.settings.minimumChange) + artist.preparation;
       return {artist,previous,next,available,required,conflict:available<required};
     }) };
@@ -134,4 +134,27 @@ export function durationLabel(value: number) {
 }
 export function clockLabel(value: number) {
   return [Math.floor(value/3600)%24,Math.floor(value/60)%60,value%60].map(n=>String(n).padStart(2,"0")).join(":");
+}
+
+export function splitTitle(title:string) {
+  const [name, ...song] = title.split(" — ");
+  return {title:name.trim(),song:song.join(" — ").trim()};
+}
+
+export function inShowOrder<T extends {showPerformanceId:string|null}>(acts:T[], plan:ShowPlan) {
+  const positions=new Map(plan.performances.map((p,i)=>[p.id,i]));
+  const order=(a:T)=>positions.get(a.showPerformanceId ?? "") ?? Infinity;
+  return [...acts].sort((a,b)=>order(a)-order(b));
+}
+
+export function withoutPerformance(plan: ShowPlan, id: string): ShowPlan {
+  const performances=plan.performances.filter(p=>p.id!==id);
+  if (!performances.length) return plan;
+  const settings=plan.settings.audienceAfter===id ? {...plan.settings,audienceAfter:performances[0].id} : plan.settings;
+  const scenes=plan.scenes.map(s=>s.target==="performance:"+id?{...s,target:null}:s);
+  const commands={...plan.commands}, overrides={...plan.overrides};
+  delete commands["act-"+id];
+  delete commands["intro-"+id];
+  delete overrides["intro-"+id];
+  return {...plan, performances,settings,scenes,commands,overrides};
 }

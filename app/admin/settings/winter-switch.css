@@ -1,0 +1,63 @@
+.admin-panel-card.winter-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.winter-setting h2 {
+  margin: 0 0 6px;
+}
+.winter-setting p {
+  margin: 0;
+  color: #b8b8bf;
+}
+.winter-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+.winter-control button[role="switch"] {
+  display: grid;
+  place-items: center start;
+  min-width: 56px;
+  width: 56px;
+  height: 44px;
+  padding: 0;
+  position: relative;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+.winter-control button[role="switch"]::before {
+  content: "";
+  position: absolute;
+  inset: 6px 0;
+  background: #606068;
+  border-radius: 20px;
+}
+.winter-control button[aria-checked="true"]::before {
+  background: #378560;
+}
+.winter-control button span {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  margin-left: 4px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 5px #0004;
+}
+.winter-control button[aria-checked="true"] span {
+  transform: translateX(24px);
+}
+.winter-control button:focus-visible {
+  outline: 2px solid #d5bcff;
+  border-radius: 22px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .winter-control button span {
+    transition: transform 0.18s ease;
+  }
+}

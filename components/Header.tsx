@@ -10,7 +10,9 @@ import { useEffect, useState, useRef } from "react";
 
 type Menu = "contests" | "learn" | null;
 
-export default function Header() {
+import Winter from "./Winter";
+
+export default function Header({winter}: {winter:boolean}) {
   const pathname = usePathname();
   const t=useTranslate();
   const contentRef = useRef<HTMLDivElement>(null);
@@ -38,6 +40,7 @@ export default function Header() {
   }, []);
   if (pathname.startsWith("/admin") || pathname.startsWith("/backstage")||pathname==="/maintenance") return null;
   return <>
+    {winter && <Winter/>}
     {menu && <button className="fv-menu-backdrop" type="button" aria-label={t("Закрыть меню","Close menu")} onClick={() => setMenu(null)} />}
     <header className={`fv-header ${china ? "fv-header--china" : archive ? "fv-header--archive" : "fv-header--base"} ${scrolled ? "fv-header--compact" : ""} ${menu ? "fv-header--open" : ""}`}>
       <div className="fv-header-inner">

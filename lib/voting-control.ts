@@ -113,13 +113,11 @@ export async function changeVoting(form: FormData, actor: string) {
         const guestSettings = await tx.siteSetting.findMany({
           where: { key: { in: event.participants.map((p) => guestKey(p.id)) } },
         });
-        const guests = new Set(
-          guestSettings.filter((g) => g.value === true).map((g) => g.key),
-        );
+        const guests = new Map(guestSettings.map(g=>[g.key,g.value]));
         const eligible = event.participants
           .filter(
             (p) =>
-              !guests.has(guestKey(p.id)) && !isKnownGuest(p.name, event.slug),
+              !isKnownGuest(p.name,event.slug,guests.get(guestKey(p.id))),
           )
           .map((p) => ({
             id: p.id,
@@ -140,7 +138,7 @@ export async function changeVoting(form: FormData, actor: string) {
             })
           : null;
         const parsedRoster = rosterSchema.safeParse(savedRoster?.value);
-        const roster = parsedRoster.success ? parsedRoster.data.filter(p => !guests.has(guestKey(p.id)) && !isKnownGuest(p.name, event.slug)) : eligible;
+        const roster = parsedRoster.success ? parsedRoster.data.filter(p => !isKnownGuest(p.name,event.slug,guests.get(guestKey(p.id)))) : eligible;
         const savedResult = actual
           ? await tx.siteSetting.findUnique({
               where: { key: resultKey(actual.id) },
@@ -377,16 +375,13 @@ export async function votingControlData() {
       ]);
       const roster = rosterSchema.safeParse(saved?.value),
         parsed = resultSchema.safeParse(snapshot?.value);
-      const guests = new Set(
-        guestSettings.filter((g) => g.value === true).map((g) => g.key),
-      );
+      const guests = new Map(guestSettings.map(g=>[g.key,g.value]));
       const people = roster.success
-        ? roster.data.filter(p => !guests.has(guestKey(p.id)) && !isKnownGuest(p.name, event.slug))
+        ? roster.data.filter(p => !isKnownGuest(p.name,event.slug,guests.get(guestKey(p.id))))
         : event.participants
             .filter(
               (p) =>
-                !guests.has(guestKey(p.id)) &&
-                !isKnownGuest(p.name, event.slug),
+                !isKnownGuest(p.name,event.slug,guests.get(guestKey(p.id))),
             )
             .map((p) => ({
               id: p.id,

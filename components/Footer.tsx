@@ -1,4 +1,5 @@
 "use client";
+import { Garland } from "./Winter";
 import CopySiteLink from "./CopySiteLink";
 import { SiteImage, SiteText, SiteValue } from "@/components/VisualContent";
 
@@ -14,7 +15,7 @@ const groups = [
   { title: "Информация", links: [["/privacy", "Конфиденциальность"], ["/terms", "Условия использования"]] },
 ];
 
-export default function Footer() {
+export default function Footer({winter}: {winter:boolean}) {
   const pathname = usePathname();
   const locale=useLocale();
   const translations:Record<string,string>={"О проекте":"About","История концертов":"Contest history","Путешествие Flyvision":"Flyvision Journey","Контакты":"Contact","Выпуски":"Contests","Все выпуски":"All contests","Разделы":"Explore","Новости":"News","Участники":"Participants","Медиа":"Media","Календарь":"Calendar","Площадка":"Venue","Видео и голосование":"Video and voting","Информация":"Information","Конфиденциальность":"Privacy","Условия использования":"Terms","О конкурсе":"About the contest","Информация о выпуске":"Contest information","Выпуск 2027":"2027 contest","Новости выпуска":"Contest news","Сувенирный билет":"Souvenir ticket","Администратор":"Administrator"};
@@ -36,6 +37,8 @@ export default function Footer() {
         <span><SiteText contentId="visual:text:components_Footer:2sc82w" fallback={"© Flyvision Song Contest"}/></span>
         <div className="fv-footer-controls"><Link href="/backstage"><SiteText contentId="visual:text:components_Footer:18avdzq" fallback={"Backstage"}/></Link><Link href="/admin/login"><SiteText contentId="visual:text:components_Footer:h95c5z" fallback={t("Администратор")}/></Link><LanguageSwitch /></div>
       </div>
-    <CopySiteLink/></footer>
+      <CopySiteLink/>
+      {winter && <Garland footer />}
+    </footer>
   );
 }

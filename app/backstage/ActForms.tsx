@@ -1,4 +1,4 @@
-import { isKnownGuest } from "@/lib/vote-results";
+import type { ShowPlan } from "@/lib/show-plan";
 import type { BackstageAct } from "@prisma/client";
 import type { Performance, StageScene } from "@/lib/show-plan";
 import { saveAct, updateActStatus } from "./actions";
@@ -9,68 +9,72 @@ import StageScenePreview from "@/components/StageScenePreview";
 import { readiness, categories } from "@/lib/concert-readiness";
 
 type Act = BackstageAct & {
-  materials: { id: string; name: string; bytes: number }[];
+  materials: { id: string; name: string; bytes: number; mediaType: string }[];
 };
 function ActForm({
   act,
+  organizer,
   performances,
 }: {
   act?: BackstageAct;
+  organizer: boolean;
   performances: Performance[];
 }) {
   return (
     <form action={saveAct} className="admin-form-grid backstage-act-edit">
       {act && <input type="hidden" name="id" value={act.id} />}
+      {(!act?.showPerformanceId || organizer) && (
+        <>
+          <label className="admin-field">
+            <span>Название / персонаж</span>
+            <input
+              name="title"
+              defaultValue={act?.title ?? ""}
+              required
+              maxLength={500}
+            />
+          </label>
+          <label className="admin-field">
+            <span>Страна</span>
+            <input name="country" defaultValue={act?.country ?? ""} />
+          </label>
+          <label className="admin-field">
+            <span>Код страны для голосования (например, RU)</span>
+            <input
+              name="countryCode"
+              defaultValue={act?.countryCode ?? ""}
+              maxLength={2}
+              pattern="[A-Za-z]{2}"
+            />
+          </label>
+          <label className="admin-field admin-field--check">
+            <input type="checkbox" name="guest" defaultChecked={!!act?.guest} />
+            <span>Гостевой номер</span>
+          </label>
+          <label className="admin-field">
+            <span>Песня</span>
+            <input name="song" defaultValue={act?.song ?? ""} />
+          </label>
+          {organizer && (
+            <label className="admin-field">
+              <span>Связь с концертным планом</span>
+              <select
+                name="showPerformanceId"
+                defaultValue={act?.showPerformanceId ?? ""}
+              >
+                <option value="">Отдельный рабочий номер</option>
+                {performances.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.country} · {p.title}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+        </>
+      )}
       <label className="admin-field">
-        <span>Название / персонаж</span>
-        <input
-          name="title"
-          defaultValue={act?.title ?? ""}
-          required
-          maxLength={500}
-        />
-      </label>
-      <label className="admin-field">
-        <span>Страна</span>
-        <input name="country" defaultValue={act?.country ?? ""} />
-      </label>
-      <label className="admin-field">
-        <span>Код страны для голосования (например, RU)</span>
-        <input
-          name="countryCode"
-          defaultValue={act?.countryCode ?? ""}
-          maxLength={2}
-          pattern="[A-Za-z]{2}"
-        />
-      </label>
-      <label className="admin-field admin-field--check">
-        <input
-          type="checkbox"
-          name="guest"
-          defaultChecked={!!act && (act.guest || isKnownGuest(act.title, "china-2027"))}
-        />
-        <span>Гостевой номер</span>
-      </label>
-      <label className="admin-field">
-        <span>Песня</span>
-        <input name="song" defaultValue={act?.song ?? ""} />
-      </label>
-      <label className="admin-field">
-        <span>Связь с концертным планом</span>
-        <select
-          name="showPerformanceId"
-          defaultValue={act?.showPerformanceId ?? ""}
-        >
-          <option value="">Отдельный рабочий номер</option>
-          {performances.map((p) => (
-            <option key={p.id} value={p.id}>
-              {p.country} · {p.title}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="admin-field">
-        <span>Состав и роли</span>
+        <span>Заметки о составе и ролях</span>
         <textarea name="people" defaultValue={act?.people ?? ""} />
       </label>
       <label className="admin-field">
@@ -87,12 +91,16 @@ function ActForm({
 }
 export default function ActForms({
   acts,
+  artists,
+  organizer,
   performances,
   scenes,
   selected,
   archive = false,
 }: {
   acts: Act[];
+  artists: ShowPlan["artists"];
+  organizer: boolean;
   performances: Performance[];
   scenes: StageScene[];
   selected?: string;
@@ -106,7 +114,12 @@ export default function ActForms({
       {!archive && (
         <details className="admin-panel-card backstage-add">
           <summary>＋ Добавить концертный номер</summary>
-          <ActForm performances={performances} />
+          <ActForm
+            organizer={organizer}
+            performances={performances.filter(
+              (p) => !acts.some((a) => a.showPerformanceId === p.id),
+            )}
+          />
         </details>
       )}
       {!visible.length && (
@@ -125,11 +138,29 @@ export default function ActForms({
             (s) => s.target === `performance:${act.showPerformanceId}`,
           );
         const score = readiness(act);
+        const index = performances.findIndex(
+          (p) => p.id === act.showPerformanceId,
+        );
+        const performance = performances[index];
+        const cast = performance?.roles
+          .map(
+            (r) =>
+              artists.find((a) => a.id === r.artistId)?.name + " — " + r.role,
+          )
+          .join(", ");
         return (
-          <details id={`act-${act.id}`} open={selected===act.id} className="admin-record backstage-work-act" key={act.id}>
+          <details
+            id={`act-${act.id}`}
+            open={selected === act.id}
+            className="admin-record backstage-work-act"
+            key={act.id}
+          >
             <summary>
               <span className="admin-record-title">
-                <strong>{act.title}</strong>
+                <strong>
+                  {index >= 0 ? index + 1 + ". " : ""}
+                  {act.title}
+                </strong>
                 <small>
                   {[act.country, act.song].filter(Boolean).join(" · ")}
                 </small>
@@ -142,14 +173,20 @@ export default function ActForms({
                       ? "В архиве"
                       : `${score}%`}
                 </strong>
-                {!archive && <progress aria-label={act.title} value={score} max={100} />}
+                {!archive && (
+                  <progress aria-label={act.title} value={score} max={100} />
+                )}
               </span>
             </summary>
             <div className="admin-record-body">
               <div className="backstage-info-grid">
                 <div>
                   <span>Состав и роли</span>
-                  <p>{act.people || "Не указан"}</p>
+                  <p>{cast || act.people || "Состав уточняется"}</p>
+                  {cast && act.people && <p>{act.people}</p>}
+                  {performance && !performance.castComplete && (
+                    <p>{performance.unknownRoles}</p>
+                  )}
                 </div>
                 <div>
                   <span>Описание</span>
@@ -184,33 +221,45 @@ export default function ActForms({
               {!archive && (
                 <details className="backstage-edit-panel">
                   <summary>Редактировать номер</summary>
-                  <ActForm act={act} performances={performances} />
+                  <ActForm
+                    act={act}
+                    organizer={organizer}
+                    performances={performances.filter(
+                      (p) =>
+                        p.id === act.showPerformanceId ||
+                        !acts.some((a) => a.showPerformanceId === p.id),
+                    )}
+                  />
                 </details>
               )}
-              <form
-                className="voting-button-row"
-                action={updateActStatus.bind(
-                  null,
-                  archive ? "restore" : "archive",
-                )}
-              >
-                <input type="hidden" name="id" value={act.id} />
-                {archive ? (
-                  <button className="admin-primary-button">
-                    Восстановить номер
-                  </button>
-                ) : (
-                  <>
-                    <button className="admin-secondary-button">В архив</button>
-                    <button
-                      className="admin-danger-button"
-                      formAction={updateActStatus.bind(null, "delete")}
-                    >
-                      В корзину
+              {(organizer || !performance) && (
+                <form
+                  className="voting-button-row"
+                  action={updateActStatus.bind(
+                    null,
+                    archive ? "restore" : "archive",
+                  )}
+                >
+                  <input type="hidden" name="id" value={act.id} />
+                  {archive ? (
+                    <button className="admin-primary-button">
+                      Восстановить номер
                     </button>
-                  </>
-                )}
-              </form>
+                  ) : (
+                    <>
+                      <button className="admin-secondary-button">
+                        В архив
+                      </button>
+                      <button
+                        className="admin-danger-button"
+                        formAction={updateActStatus.bind(null, "delete")}
+                      >
+                        В корзину
+                      </button>
+                    </>
+                  )}
+                </form>
+              )}
             </div>
           </details>
         );

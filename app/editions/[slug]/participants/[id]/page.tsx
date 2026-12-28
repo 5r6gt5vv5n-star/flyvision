@@ -19,7 +19,7 @@ export default async function ParticipantPage({params}:{params:Promise<{slug:str
  const p=await prisma.participant.findFirst({where:{id,visible:true,deletedAt:null,event:{slug,published:true,deletedAt:null}},include:{event:{include:{voting:true}}}});
  if(!p)notFound();
  const locale=await getLocale();const field=(property:string)=>recordVisualId("participant",p.id,property);
- const guest=(await prisma.siteSetting.findUnique({where:{key:guestKey(p.id)}}))?.value===true||isKnownGuest(p.name,slug);
+ const guest=isKnownGuest(p.name,slug,(await prisma.siteSetting.findUnique({where:{key:guestKey(p.id)}}))?.value);
  const china = slug === "china-2027";
  const back = china ? guest ? "/china-2027/guests" : "/china-2027/participants" : editionHref(slug);
  const backLabel = china

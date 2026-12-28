@@ -1,11 +1,16 @@
 "use server";
 import argon2 from "argon2";
-import { getConcertCategories, concertReadinessPrefix } from "@/lib/concert-readiness";
-import {canAccessAct,getRoom} from "@/lib/rooms";
+import {
+  getConcertCategories,
+  concertReadinessPrefix,
+} from "@/lib/concert-readiness";
+import { canAccessAct, getRoom } from "@/lib/rooms";
 import { prisma } from "@/lib/prisma";
-import { isKnownGuest } from "@/lib/vote-results";
+import { Prisma } from "@prisma/client";
 import { backstageSession, lookup, setBackstageSession } from "@/lib/backstage";
 import {
+  LIBRARY_ID,
+  withoutPerformance,
   initialShowPlan,
   SHOW_PLAN_KEY,
   showPlanSchema,
@@ -21,6 +26,7 @@ const str = (f: FormData, k: string, max = 500) =>
 function refresh() {
   revalidatePath("/backstage");
   revalidatePath("/admin/backstage");
+  revalidatePath("/admin/show");
 }
 
 export async function login(f: FormData) {
@@ -65,8 +71,13 @@ export async function nickname(f: FormData) {
   refresh();
 }
 export async function progress(f: FormData) {
-  const session=await backstageSession();
-  if(!session||!await canAccessAct(str(f,"id"),session.number))return;
+  const session = await backstageSession();
+  if (
+    !session ||
+    str(f, "id") === LIBRARY_ID ||
+    !(await canAccessAct(str(f, "id"), session.number))
+  )
+    return;
   const field = str(f, "field");
   if (!["music", "dance", "costume", "character"].includes(field)) return;
   const value = Number(f.get("value"));
@@ -81,7 +92,12 @@ export async function concertProgress(f: FormData) {
   const session = await backstageSession();
   if (session?.number !== 0) return;
   const field = str(f, "field");
-  if (!(await getConcertCategories()).some(category => category.key === field && category.enabled)) return;
+  if (
+    !(await getConcertCategories()).some(
+      (category) => category.key === field && category.enabled,
+    )
+  )
+    return;
   const raw = f.get("value");
   if (typeof raw !== "string" || !/^\d+$/.test(raw)) return;
   const value = Number(raw);
@@ -96,63 +112,135 @@ export async function concertProgress(f: FormData) {
   revalidatePath("/china-2027");
   revalidatePath("/admin/readiness");
 }
+async function currentPlan(tx: Prisma.TransactionClient) {
+  const saved = await tx.siteSetting.findUnique({
+    where: { key: SHOW_PLAN_KEY },
+  });
+  return showPlanSchema.parse(saved?.value ?? initialShowPlan());
+}
+async function writePlan(
+  tx: Prisma.TransactionClient,
+  plan: ReturnType<typeof initialShowPlan>,
+) {
+  const value = showPlanSchema.parse({ ...plan, revision: plan.revision + 1 });
+  await tx.siteSetting.upsert({
+    where: { key: SHOW_PLAN_KEY },
+    create: { key: SHOW_PLAN_KEY, value },
+    update: { value },
+  });
+}
 export async function saveAct(f: FormData) {
-  const session=await backstageSession();
-  if(!session)return;
-  const id=str(f,"id");
-  if(id&&!await canAccessAct(id,session.number))return;
-  const showPerformanceId = str(f, "showPerformanceId") || null;
+  const session = await backstageSession();
+  const id = str(f, "id");
+  if (!session || id === LIBRARY_ID) return;
+  const notes = {
+    people: str(f, "people", 2000),
+    description: str(f, "description", 2000),
+  };
+  const showPerformanceId =
+    session.number === 0 ? str(f, "showPerformanceId") || null : null;
   const data = {
     title: str(f, "title"),
     country: str(f, "country"),
     song: str(f, "song"),
-    people: str(f, "people", 2000),
-    description: str(f, "description", 2000),
-    showPerformanceId,
-    guest: f.get("guest") === "on" || isKnownGuest(str(f, "title"), "china-2027"),
     countryCode: str(f, "countryCode", 2).toUpperCase() || null,
+    guest: f.has("guest"),
+    showPerformanceId,
+    ...notes,
   };
-  if (!data.title || (data.countryCode && !/^[A-Z]{2}$/.test(data.countryCode)))
-    return;
-  if (showPerformanceId) {
-    const saved = await prisma.siteSetting.findUnique({
-      where: { key: SHOW_PLAN_KEY },
-    });
-    const plan = showPlanSchema.safeParse(saved?.value ?? initialShowPlan());
-    if (
-      !plan.success ||
-      !plan.data.performances.some((p) => p.id === showPerformanceId)
-    )
-      return;
-  }
-  if (id)
-    await prisma.backstageAct.updateMany({
-      where: { id, deletedAt: null, archived: false },
-      data,
-    });
-  else await prisma.backstageAct.create({ data });
+  const error = await prisma.$transaction(
+    async (tx) => {
+      const current = id
+        ? await tx.backstageAct.findFirst({
+            where: { id, archived: false, deletedAt: null },
+          })
+        : null;
+      if (id && (!current || !(await canAccessAct(id, session.number, tx))))
+        return "access";
+      if (current?.showPerformanceId && session.number !== 0) {
+        await tx.backstageAct.update({ where: { id }, data: notes });
+        return;
+      }
+      if (
+        !data.title ||
+        (data.countryCode && !/^[A-Z]{2}$/.test(data.countryCode))
+      )
+        return "fields";
+      if (showPerformanceId || current?.showPerformanceId) {
+        const plan = await currentPlan(tx);
+        if (showPerformanceId) {
+          const p = plan.performances.find((x) => x.id === showPerformanceId);
+          if (
+            !p ||
+            (await tx.backstageAct.findFirst({
+              where: {
+                showPerformanceId,
+                id: { not: id },
+                archived: false,
+                deletedAt: null,
+              },
+            }))
+          )
+            return "link";
+          p.title = [data.title, data.song].filter(Boolean).join(" — ");
+          p.country = data.country;
+          p.flag = data.countryCode ?? "";
+          p.guest = data.guest;
+          if (!showPlanSchema.safeParse(plan).success) return "fields";
+        }
+        await writePlan(tx, plan);
+      }
+      if (id) await tx.backstageAct.update({ where: { id }, data });
+      else await tx.backstageAct.create({ data });
+    },
+    { isolationLevel: "Serializable" },
+  );
+  if (error) redirect("/backstage?section=acts&error=" + error);
   refresh();
 }
 export async function updateActStatus(action: string, f: FormData) {
-  const session=await backstageSession();
-  if(!session)return;
-  const id=str(f,"id");
-  if(session.number!==0&&await getRoom(id))return;
-  if (!id) return;
-  if (action === "delete")
-    await prisma.backstageAct.updateMany({
-      where: { id, deletedAt: null },
-      data: { deletedAt: new Date() },
-    });
-  if (action === "restore")
-    await prisma.backstageAct.updateMany({
-      where: { id },
-      data: { archived: false, deletedAt: null },
-    });
-  if (action === "archive")
-    await prisma.backstageAct.updateMany({
-      where: { id, deletedAt: null },
-      data: { archived: true },
-    });
+  const session = await backstageSession();
+  const id = str(f, "id");
+  if (
+    !session ||
+    !id ||
+    id === LIBRARY_ID ||
+    !["restore", "archive", "delete"].includes(action)
+  )
+    return;
+  const error = await prisma.$transaction(
+    async (tx) => {
+      const act = await tx.backstageAct.findUnique({ where: { id } });
+      if (
+        !act ||
+        (session.number !== 0 &&
+          (act.showPerformanceId || (await getRoom(id, tx))))
+      )
+        return "access";
+      if (action === "restore") {
+        await tx.backstageAct.update({
+          where: { id },
+          data: { archived: false, deletedAt: null, showPerformanceId: null },
+        });
+        return;
+      }
+      if (act.showPerformanceId) {
+        const plan = await currentPlan(tx);
+        if (plan.performances.length === 1) return "last";
+        await writePlan(tx, withoutPerformance(plan, act.showPerformanceId));
+      }
+      await tx.backstageAct.update({
+        where: { id },
+        data: {
+          showPerformanceId: null,
+          ...(action === "delete"
+            ? { deletedAt: new Date() }
+            : { archived: true }),
+        },
+      });
+    },
+    { isolationLevel: "Serializable" },
+  );
+  if (error) redirect("/backstage?section=acts&error=" + error);
   refresh();
 }
