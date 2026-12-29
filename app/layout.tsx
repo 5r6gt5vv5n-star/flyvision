@@ -28,11 +28,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 export async function generateMetadata() {
   return localizePublicMetadata({
   icons: {
-    shortcut: "/favicon.ico?v=2",
-    icon: [
-      { url: "/favicon.ico?v=2", sizes: "16x16 32x32 48x48 64x64", type: "image/x-icon" },
-      { url: "/images/flyvision-tab-32.png", sizes: "32x32", type: "image/png" },
-    ],
+    icon: { url: "/favicon.png", sizes: "120x120", type: "image/png" },
     apple: { url: "/images/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
   },
   other: { "apple-mobile-web-app-title": "Flyvision" },

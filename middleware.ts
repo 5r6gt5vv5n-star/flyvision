@@ -6,7 +6,7 @@ import {prisma} from "@/lib/prisma";
 const encode=(value:string)=>value.replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[char]??char));
 export async function middleware(request:NextRequest){
  const pathname=request.nextUrl.pathname;
- if(/^\/(?:admin|backstage|maintenance|coming-soon|api\/admin|api\/backstage|_next|images|fonts|videos)(?:\/|$)/.test(pathname)||pathname==="/favicon.ico")return NextResponse.next();
+ if(/^\/(?:admin|backstage|maintenance|coming-soon|api\/admin|api\/backstage|_next|images|fonts|videos)(?:\/|$)/.test(pathname)||pathname==="/favicon.ico"||pathname==="/favicon.png")return NextResponse.next();
  if(!process.env.DATABASE_URL)return isBeijingSection(pathname)?NextResponse.rewrite(new URL("/coming-soon",request.url)):NextResponse.next();
  const pagePath=pathname==="/api/vote"?"/vote":pathname.replace(/\/$/,"")||"/";
  const settings=await prisma.siteSetting.findMany({where:{key:{in:["site.maintenance",visibilityKey(pagePath)]}}}).catch(()=>[]);
