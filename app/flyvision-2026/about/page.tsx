@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import LinkArrow from "@/components/LinkArrow";
 import MediaSlot from "@/components/MediaSlot";
@@ -6,12 +7,11 @@ import { archiveCards, overview } from "@/lib/archive-overview";
 import { getLocale } from "@/lib/locale";
 
 export async function generateMetadata() {
-  return {
-    title:
-      (await getLocale()) === "en"
-        ? "About the edition"
-        : "Информация о выпуске",
-  };
+  const locale = await getLocale();
+  return pageMetadata("/flyvision-2026/about", locale,
+    locale === "en" ? "About the first edition" : "О первом выпуске",
+    locale === "en" ? "The story and programme of the first Flyvision show at Kompas camp on 16 June 2026." : "Как прошёл первый концерт Flyvision в лагере «Компас» 16 июня 2026 года. Программа и история выпуска.",
+  );
 }
 function text(field: typeof overview.title) {
   return (

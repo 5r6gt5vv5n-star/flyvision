@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import { countryName } from "@/lib/countries";
 import CountryFlag from "@/components/CountryFlag";
 import {publicText} from "@/lib/public-language";
@@ -9,10 +10,23 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { localized } from "@/lib/site-content";
-import { editionHref } from "@/lib/editions";
+import { editionHref, participantHref } from "@/lib/editions";
 import { guestKey,isKnownGuest } from "@/lib/vote-results";
 import MediaSlot from "@/components/MediaSlot";
 export const dynamic="force-dynamic";
+export async function generateMetadata({ params }: { params: Promise<{ slug: string; id: string }> }) {
+  const { slug, id } = await params;
+  const participant = await prisma.participant.findFirst({
+    where: { id, visible: true, deletedAt: null, event: { slug, published: true, deletedAt: null } },
+    select: { name: true, song: true, event: { select: { year: true } } },
+  });
+  if (!participant) return { robots: { index: false } };
+  const locale = await getLocale();
+  const title = [participant.name, participant.song].filter(Boolean).join(" — ");
+  return pageMetadata(participantHref(slug, id), locale, title,
+    title + " · Flyvision Song Contest " + participant.event.year);
+}
+
 export default async function ParticipantPage({params}:{params:Promise<{slug:string;id:string}>}){
 
 

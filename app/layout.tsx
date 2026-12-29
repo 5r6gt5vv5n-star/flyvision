@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/seo";
 import { winterSettings } from "@/lib/winter";
 import {localizePublicMetadata} from "@/lib/public-metadata";
 import type { CSSProperties } from "react";
@@ -35,7 +36,11 @@ export async function generateMetadata() {
     apple: { url: "/images/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
   },
   other: { "apple-mobile-web-app-title": "Flyvision" },
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.flyvision-song.ru"),
+  metadataBase: siteUrl,
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    yandex: process.env.YANDEX_SITE_VERIFICATION || undefined,
+  },
   title: {
     default: "Flyvision — музыкальное шоу",
     template: "%s | Flyvision",

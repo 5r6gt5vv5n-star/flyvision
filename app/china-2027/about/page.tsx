@@ -1,5 +1,5 @@
+import { pageMetadata } from "@/lib/seo";
 import LinkArrow from "@/components/LinkArrow";
-import {localizePublicMetadata} from "@/lib/public-metadata";
 import {getLocale} from "@/lib/locale";
 
 import { SiteText, SiteValue } from "@/components/VisualContent";
@@ -7,9 +7,11 @@ import Link from "next/link";
 import MediaSlot from "@/components/MediaSlot";
 
 export async function generateMetadata() {
-  return localizePublicMetadata({
-  title: "О выпуске Flyvision China",
-  description: "Подтверждённая информация о выпуске Flyvision China в Пекине.",
+  const locale = await getLocale();
+  return pageMetadata("/china-2027/about", locale,
+    locale === "en" ? "About Flyvision China 2027" : "О выпуске Flyvision China 2027",
+    locale === "en" ? "Discover the Beijing inspiration behind Flyvision China 2027, meet the performers and follow the latest news." : "Чем Пекин вдохновил команду Flyvision China 2027. История выпуска, новости и участники концерта.",
+  );
 }, await getLocale());
 }
 

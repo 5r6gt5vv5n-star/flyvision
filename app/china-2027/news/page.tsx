@@ -1,4 +1,4 @@
-import {localizePublicMetadata} from "@/lib/public-metadata";
+import { pageMetadata } from "@/lib/seo";
 
 import {getLocale} from "@/lib/locale";
 
@@ -10,7 +10,11 @@ import { localized } from '@/lib/site-content';
 import MediaSlot from '@/components/MediaSlot';
 export const dynamic='force-dynamic';
 export async function generateMetadata() {
-  return localizePublicMetadata({title:'Новости Flyvision China 2027'}, await getLocale());
+  const locale = await getLocale();
+  return pageMetadata("/china-2027/news", locale,
+    locale === "en" ? "Flyvision China 2027 news" : "Новости Flyvision China 2027",
+    locale === "en" ? "Follow preparations for Flyvision China 2027 and explore stories about Beijing and the symbols of China." : "Новости подготовки Flyvision China 2027, истории о Пекине и символах Китая.",
+  );
 }
 export default async function ChinaNews(){
   const uiLocale=await getLocale();

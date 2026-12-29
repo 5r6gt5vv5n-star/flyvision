@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 
 import { SiteBox, SiteText, SiteValue, SiteImage } from "@/components/VisualContent";
 import {recordVisualId} from "@/lib/visual-content";
@@ -11,6 +12,16 @@ import { prisma } from "@/lib/prisma";
 import MediaSlot from "@/components/MediaSlot";
 import { resultKey,resultSchema } from "@/lib/vote-results";
 export const dynamic="force-dynamic";
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const event = await getPublicEvent(slug);
+  if (!event) return { robots: { index: false } };
+  const locale = await getLocale();
+  const title = localized(event.titleI18n, locale) || event.city;
+  return pageMetadata(editionHref(slug), locale, title,
+    localized(event.descriptionI18n, locale) || title + " · Flyvision Song Contest " + event.year);
+}
+
 export default async function EditionPage({params}:{params:Promise<{slug:string}>}){
   const {slug}=await params;
   const event=await getPublicEvent(slug);

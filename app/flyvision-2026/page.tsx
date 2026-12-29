@@ -1,5 +1,5 @@
+import { pageMetadata } from "@/lib/seo";
 import {archiveNav,archiveSummary} from "@/lib/archive-overview";
-import {localizePublicMetadata} from "@/lib/public-metadata";
 
 import {publicText} from "@/lib/public-language";
 import {getLocale} from "@/lib/locale";
@@ -13,9 +13,11 @@ import { getPublicEvent, localized } from "@/lib/site-content";
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata() {
-  return localizePublicMetadata({
-  title: "Первый концерт · 2026",
-  description: "Первый концерт Flyvision прошёл 16 июня 2026 года в Ульяновске.",
+  const locale = await getLocale();
+  return pageMetadata("/flyvision-2026", locale,
+    locale === "en" ? "Flyvision 2026 — the first show in Ulyanovsk" : "Flyvision 2026 — первый концерт в Ульяновске",
+    locale === "en" ? "Explore the nine teams and guest performances at the first Flyvision Song Contest, held on 16 June 2026 at Kompas camp in Ulyanovsk." : "16 июня 2026 года в лагере «Компас» прошёл первый Flyvision Song Contest. В архиве собраны выступления девяти отрядов и гостевые номера.",
+  );
 }, await getLocale());
 }
 

@@ -1,47 +1,46 @@
 import type { MetadataRoute } from "next";
+import { isBeijingSection } from "@/lib/beijing-sections";
+import { prisma } from "@/lib/prisma";
+import { publicPages, visibilityKey } from "@/lib/public-pages";
+import { siteUrl } from "@/lib/seo";
+import { publishedNewsWhere } from "@/lib/site-content";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.flyvision-song.ru";
-const routes = [
-  "",
-  "/about",
-  "/calendar",
-  "/china-2027",
-  "/china-2027/about",
-  "/china-2027/participants",
-  "/china-2027/guests",
-  "/contact",
-  "/editions",
-  "/flyvision-2026",
-  "/flyvision-2026/about",
-  "/flyvision-2026/akylas-ferto",
-  "/flyvision-2026/bzikebi",
-  "/flyvision-2026/groups",
-  "/flyvision-2026/guests",
-  "/flyvision-2026/lady-gaga",
-  "/flyvision-2026/map",
-  "/history-concerts",
-  "/journey",
-  "/media",
-  "/news",
-  "/news/beijing",
-  "/privacy",
-  "/terms",
-  "/tickets",
-  "/venue",
-  "/vote",
-];
-const participantRoutes = [
-  ...Array.from({ length: 9 }, (_, index) => `/flyvision-2026/team/team-${index + 1}`),
-  "/flyvision-2026/team/venue",
-  "/flyvision-2026/team/guest-1",
-  "/flyvision-2026/team/guest-2",
-  "/flyvision-2026/team/guest-3",
-];
+// Publication times and visibility switches can change without a deployment.
+export const dynamic = "force-dynamic";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return [...routes, ...participantRoutes].map((route) => ({
-    url: new URL(route, siteUrl).toString(),
-    changeFrequency: route === "/news" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : route.startsWith("/china-2027") || route.startsWith("/flyvision-2026") ? 0.8 : 0.6,
-  }));
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const paths = new Set<string>();
+  for (const [path] of publicPages) {
+    if (path !== "/search") paths.add(path);
+  }
+
+  const visibility = new Map<string, unknown>();
+  if (process.env.DATABASE_URL) {
+    const [news, settings] = await Promise.all([
+      prisma.news.findMany({
+        where: publishedNewsWhere(),
+        select: { slug: true, href: true },
+        orderBy: { slug: "asc" },
+      }),
+      prisma.siteSetting.findMany({
+        where: { key: { startsWith: visibilityKey("") } },
+        select: { key: true, value: true },
+      }),
+    ]);
+    for (const setting of settings) visibility.set(setting.key, setting.value);
+    for (const { slug, href } of news) {
+      // Only local article pages, never external links or arbitrary CMS URLs.
+      if (!slug || /[/?#\\]/.test(slug) || slug === "." || slug === "..") continue;
+      const path = "/news/" + encodeURIComponent(slug);
+      if (!href || href === path || href === "/news/" + slug) paths.add(path);
+    }
+  }
+
+  const entries: MetadataRoute.Sitemap = [];
+  for (const path of paths) {
+    const visible = visibility.get(visibilityKey(path));
+    if (isBeijingSection(path) ? visible !== true : visible === false) continue;
+    entries.push({ url: new URL(path, siteUrl).href });
+  }
+  return entries;
 }

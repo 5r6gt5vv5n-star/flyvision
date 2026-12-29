@@ -1,3 +1,4 @@
+import { homeMetadata, websiteSchema } from "@/lib/seo";
 import VoteNotice from "@/components/VoteNotice";
 import LinkArrow from "@/components/LinkArrow";
 
@@ -15,7 +16,9 @@ import HorizontalCarousel from "@/components/HorizontalCarousel";
 import { getPublicEvent, getPublishedNews, getPublishedParticipants, getSiteText, localImagePath, localized } from "@/lib/site-content";
 
 export const dynamic = "force-dynamic";
-export const metadata = {alternates:{canonical:"/"}};
+export async function generateMetadata() {
+  return homeMetadata(await getLocale());
+}
 
 export default async function Home() {
   const locale=await getLocale();
@@ -31,6 +34,7 @@ export default async function Home() {
   ]);
   const heroImage = localImagePath(active?.heroUrl, "/images/hero-bg-beijing.jpg");
   return <main className="fv-home">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema(locale)).replace(/</g, "\\u003c") }} />
     <SiteBox contentId="visual:image:home.hero.image" as="section" className="fv-hero" style={{ backgroundImage: `linear-gradient(90deg, rgba(14,9,16,.76), rgba(14,9,16,.1)), url("${heroImage}")` }}>
       <div className="fv-hero-content"><SiteImage contentId="visual:image:home.hero.logo" className="fv-hero-logo" src={localImagePath(active?.logoUrl,activeSlug==="china-2027"?"/images/china-2027-logo.png":activeSlug==="flyvision-2026"?"/images/flyvision-2026-logo.png":"/images/flyvision-header-logo.png")} alt={heroTitle} /><p className="fv-hero-kicker"><SiteText contentId="visual:text:app_page:bm6fzy" fallback={t("Новая глава Flyvision","A new chapter of Flyvision")}/></p><h1><SiteText contentId="visual:text:home.hero.title" fallback={defaultTitle}/></h1><p className="fv-hero-subtitle"><SiteText contentId="visual:text:home.hero.subtitle" fallback={activeSlug==="china-2027"?t("Добро пожаловать в Азию","Welcome to Asia"):""}/></p><div className="hero-actions"><Link className="fv-button fv-button--china" href={editionHref(activeSlug)}><SiteText contentId="visual:text:app_page:1wkyo9q" fallback={t("О выпуске","About the contest")}/> <span aria-hidden="true"><LinkArrow/></span></Link><VoteNotice initial={voting?.state==="OPEN"}><SiteText contentId="visual:text:app_page:iixboq" fallback={t("Голосование открыто · Голосовать ↗","Voting is open · Vote ↗")}/></VoteNotice></div></div>
       {activeSlug==="china-2027"&&<span className="fv-hero-caption"><SiteText contentId="visual:text:app_page:191wcxt" fallback={t("Пекин, Китай · 2027","Beijing, China · 2027")}/></span>}

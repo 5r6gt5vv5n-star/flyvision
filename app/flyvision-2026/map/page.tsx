@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 
 import {publicText} from "@/lib/public-language";
 import {getLocale} from "@/lib/locale";
@@ -7,6 +8,14 @@ import MediaSlot from "@/components/MediaSlot";
 import ConcertGlobe from "@/components/ConcertGlobe";
 
 import {getAtlas} from "@/lib/atlas-server";
+export async function generateMetadata() {
+  const locale = await getLocale();
+  return pageMetadata("/flyvision-2026/map", locale,
+    locale === "en" ? "First concert map" : "География первого концерта",
+    locale === "en" ? "Explore the cities and countries represented by the nine teams at the first Flyvision concert on the interactive globe." : "Какие города и страны представили девять отрядов на первом концерте Flyvision. Выберите выступление на интерактивном глобусе.",
+  );
+}
+
 export default async function MapPage() {
   const uiLocale=await getLocale();
 

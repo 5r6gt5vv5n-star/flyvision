@@ -1,4 +1,4 @@
-import {localizePublicMetadata} from "@/lib/public-metadata";
+import { pageMetadata } from "@/lib/seo";
 
 import { SiteText } from "@/components/VisualContent";
 import { getLocale } from "@/lib/locale";
@@ -8,7 +8,11 @@ import { getPublishedNews, localized, localImagePath } from "@/lib/site-content"
 
 export const dynamic = "force-dynamic";
 export async function generateMetadata() {
-  return localizePublicMetadata({ title: "Новости", description: "Опубликованные новости Flyvision." }, await getLocale());
+  const locale = await getLocale();
+  return pageMetadata("/news", locale,
+    locale === "en" ? "Flyvision Song Contest news" : "Новости Flyvision Song Contest",
+    locale === "en" ? "Follow Flyvision Song Contest news, preparations for upcoming shows and stories from the performers." : "Новости музыкального конкурса Flyvision, подготовка новых выпусков и истории участников.",
+  );
 }
 
 export default async function NewsPage() {

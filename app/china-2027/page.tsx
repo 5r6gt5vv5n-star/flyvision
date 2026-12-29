@@ -1,17 +1,19 @@
+import { pageMetadata } from "@/lib/seo";
 import {beijingSections} from "@/lib/beijing-sections";
 import {visibilityKey} from "@/lib/public-pages";
 import {prisma} from "@/lib/prisma";
 import LinkArrow from "@/components/LinkArrow";
-import {localizePublicMetadata} from "@/lib/public-metadata";
 import {getLocale} from "@/lib/locale";
 
 import { SiteBox, SiteImage, SiteText } from "@/components/VisualContent";
 import Link from "next/link";
 
 export async function generateMetadata() {
-  return localizePublicMetadata({
-  title: "Flyvision China · Пекин 2027",
-  description: "Информация о следующем выпуске Flyvision China · Пекин 2027.",
+  const locale = await getLocale();
+  return pageMetadata("/china-2027", locale,
+    locale === "en" ? "Flyvision China 2027 — Beijing" : "Flyvision China 2027 — Пекин",
+    locale === "en" ? "Beijing inspires the next Flyvision Song Contest in Ulyanovsk. Explore the show, its lineup and the concert programme." : "Пекин стал темой нового выпуска Flyvision Song Contest в Ульяновске. Узнайте о подготовке шоу, участниках и программе концерта.",
+  );
 }, await getLocale());
 }
 

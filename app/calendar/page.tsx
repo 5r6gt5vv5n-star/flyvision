@@ -1,5 +1,5 @@
+import { pageMetadata } from "@/lib/seo";
 import {publicText} from "@/lib/public-language";
-import {localizePublicMetadata} from "@/lib/public-metadata";
 
 import {getLocale} from "@/lib/locale";
 
@@ -8,7 +8,11 @@ import Link from 'next/link';
 import { getUpcomingEvents, localized } from '@/lib/site-content';
 export const dynamic='force-dynamic';
 export async function generateMetadata() {
-  return localizePublicMetadata({title:'Календарь Flyvision'}, await getLocale());
+  const locale = await getLocale();
+  return pageMetadata("/calendar", locale,
+    locale === "en" ? "Flyvision calendar" : "Календарь Flyvision",
+    locale === "en" ? "Concert dates and upcoming events at the Flyvision Song Contest." : "Расписание концертов и ближайшие события Flyvision Song Contest.",
+  );
 }
 export default async function CalendarPage(){
   const uiLocale=await getLocale();
