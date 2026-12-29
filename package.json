@@ -10,29 +10,28 @@
     "db:local": "node scripts/local-db.mjs",
     "concert:import": "node --env-file=.env --experimental-strip-types scripts/import-concert.mjs",
     "db:seed": "node --env-file=.env scripts/seed-local.mjs",
-    "db:backup": "node --env-file=.env scripts/backup.mjs"
+    "db:backup": "node --env-file=.env scripts/backup.mjs",
+    "test:security": "node --experimental-strip-types --test scripts/security.test.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1194.0",
     "@aws-sdk/s3-request-presigner": "^3.1194.0",
-    "@fontsource/akt": "^5.3.0",
     "@fontsource/inter": "^5.3.2",
     "@fontsource/montserrat": "^5.3.1",
     "@phosphor-icons/react": "^2.1.10",
     "@prisma/client": "^6.0.0",
     "argon2": "^0.41.0",
-    "embedded-postgres": "^18.1.0-beta.16",
     "jose": "^5.9.0",
     "next": "^15.0.0",
     "qrcode": "^1.5.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "resend": "^4.0.0",
     "zod": "^3.23.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
+    "embedded-postgres": "^18.1.0-beta.16",
     "prisma": "^6.0.0",
     "typescript": "^5.6.0"
   }

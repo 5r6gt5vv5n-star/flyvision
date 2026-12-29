@@ -1,3 +1,4 @@
+import { throttle } from "@/lib/access-control";
 import { sameOrigin } from "@/lib/request-security";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
@@ -78,6 +79,8 @@ export async function POST(request: NextRequest) {
   const session = await backstageSession();
   if (!session) return reply({ error: "Доступ закрыт" }, 401);
   if (!sameOrigin(request)) return reply({ error: "Недопустимый запрос" }, 403);
+  const limited = await throttle("chat", String(session.number));
+  if (limited) return limited;
   const parsed = actionSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return reply({ error: "Проверьте данные" }, 400);
   const data = parsed.data;

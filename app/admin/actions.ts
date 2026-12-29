@@ -1,5 +1,6 @@
 "use server";
 
+import { loginAttempt, throttle } from "@/lib/access-control";
 import argon2 from "argon2";
 import { Prisma } from "@prisma/client";
 import { revalidatePath } from "next/cache";
@@ -29,24 +30,33 @@ export async function loginAction(form: FormData) {
   let destination = "/admin/login?error=setup";
   if (!adminEnvironmentReady()) redirect(destination);
   try {
-    const user=await prisma.$transaction(async tx=>{
-      await tx.$queryRaw`SELECT id FROM "AdminUser" WHERE role='ADMIN' FOR UPDATE`;
-      const current=await tx.adminUser.findFirst({where:{role:"ADMIN"}});
-      if(!current)return null;
-      const locked=!!(current.lockedUntil&&current.lockedUntil>new Date());
-      if(locked)return null;
-      const valid=password.length<=200&&await argon2.verify(current.passwordHash,password);
-      if(!valid){
-        const failures=current.failedLoginCount+1;
-        await tx.adminUser.update({where:{id:current.id},data:{failedLoginCount:failures,lockedUntil:failures>=5?new Date(Date.now()+15*60*1000):null}});
-        if(failures>=5)await tx.adminAuditLog.create({data:{actorEmail:current.email,action:"login-lock",entity:"security",entityId:current.id}});
-        return null;
+    const attempt = await loginAttempt("admin");
+    if (!attempt.allowed) destination = "/admin/login?error=limit";
+    else {
+      const result = await prisma.$transaction(async tx => {
+        await tx.$queryRaw`SELECT id FROM "AdminUser" WHERE role='ADMIN' FOR UPDATE`;
+        const current = await tx.adminUser.findFirst({ where: { role: "ADMIN" } });
+        if (!current) return "failed" as const;
+        if (current.lockedUntil && current.lockedUntil > new Date()) return "locked" as const;
+        if (!password || password.length > 200 || !await argon2.verify(current.passwordHash, password)) {
+          const failures = (current.lockedUntil ? 0 : current.failedLoginCount) + 1;
+          await tx.adminUser.update({ where: { id: current.id }, data: {
+            failedLoginCount: failures, lockedUntil: failures >= 5 ? new Date(Date.now()+15*60*1000) : null,
+          } });
+          return failures >= 5 ? "locked" as const : "failed" as const;
+        }
+        await tx.adminUser.update({ where: { id: current.id }, data: { failedLoginCount: 0, lockedUntil: null } });
+        return current;
+      });
+      if (typeof result === "string") {
+        await attempt.record(result);
+        destination = "/admin/login?error=invalid";
+      } else {
+        await attempt.record("success");
+        await createAdminSession(result);
+        destination = "/admin";
       }
-      await tx.adminUser.update({where:{id:current.id},data:{failedLoginCount:0,lockedUntil:null}});
-      return current;
-    });
-    if(user){await createAdminSession({id:user.id,email:user.email});destination="/admin";}
-    else destination="/admin/login?error=invalid";
+    }
   } catch {
     destination = "/admin/login?error=setup";
   }
@@ -64,9 +74,15 @@ export async function changePasswordAction(form: FormData) {
   const next = String(form.get("newPassword") ?? "");
   if (next.length < 12 || next.length > 200) redirect("/admin/settings?error=length");
   const user = await prisma.adminUser.findUnique({ where: { id: admin.id } });
-  if (!user || !(await argon2.verify(user.passwordHash, current))) redirect("/admin/settings?error=current");
+  if (await throttle("password", admin.id)) redirect("/admin/settings?error=limit");
+  if (!user || current.length > 200 || !(await argon2.verify(user.passwordHash, current))) redirect("/admin/settings?error=current");
   const passwordHash = await argon2.hash(next, { type: argon2.argon2id });
-  await prisma.adminUser.update({ where: { id: admin.id }, data: { passwordHash } });
+  const saved = await prisma.adminUser.updateMany({
+    where: { id: admin.id, role: "ADMIN", passwordHash: user.passwordHash },
+    data: { passwordHash, failedLoginCount: 0, lockedUntil: null },
+  });
+  if (!saved.count) redirect("/admin/login");
+  await createAdminSession({ id: admin.id, passwordHash });
   await audit(admin.email, "changed-password", "admin-user", admin.id);
   redirect("/admin/settings?saved=1");
 }

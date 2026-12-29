@@ -1,3 +1,4 @@
+import {isPhoto} from "@/lib/upload-policy";
 import {NextResponse} from "next/server";
 import {prisma} from "@/lib/prisma";
 import {getAdminSession} from "@/lib/admin-auth";
@@ -9,9 +10,8 @@ export async function GET(_request:Request,{params}:{params:Promise<{id:string}>
  const {id}=await params;
  const url="/api/media/"+id;
  const asset=await prisma.mediaAsset.findUnique({where:{id}}).catch(()=>null);
- if(!asset||!isCloudStorageKey(asset.storageKey)&&! /^[a-f0-9-]{36}$/.test(asset.storageKey))return new NextResponse(null,{status:404});
- const session=await getAdminSession();
- const admin=session&&await prisma.adminUser.findFirst({where:{id:session.id,role:"ADMIN"},select:{id:true}});
+ if(!asset||!isPhoto(asset.mimeType)||!isCloudStorageKey(asset.storageKey)&&! /^[a-f0-9-]{36}$/.test(asset.storageKey))return new NextResponse(null,{status:404});
+ const admin=await getAdminSession();
  if(!admin){
    const references=await Promise.all([
      prisma.siteSetting.findFirst({where:{OR:[{key:{in:["home.hero.image","home.hero.logo","home.card.2026.image","concert.2026.image"]}},{key:{startsWith:"visual:image:"}}],value:{equals:url}},select:{key:true}}),

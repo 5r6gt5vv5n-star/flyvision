@@ -1,4 +1,6 @@
 import 'server-only';
+import { sessionKey as secret } from "@/lib/admin-env";
+import { allowed, matches, sampleSize } from "@/lib/upload-policy";
 import { CopyObjectCommand, DeleteObjectCommand, GetObjectCommand, HeadObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { randomUUID } from 'node:crypto';
@@ -7,7 +9,6 @@ import { z } from 'zod';
 
 const bucket = 'flyvision-files';
 const keyPattern = /^[a-f0-9-]{36}$/;
-const secret = () => new TextEncoder().encode(process.env.SESSION_SECRET);
 const storageConfig = () => ({endpoint:process.env.AWS_ENDPOINT_URL_S3,region:process.env.AWS_REGION,accessKeyId:process.env.AWS_ACCESS_KEY_ID,secretAccessKey:process.env.AWS_SECRET_ACCESS_KEY});
 export const objectStorageReady = () => Object.values(storageConfig()).every(Boolean);
 let client: S3Client | undefined;
@@ -30,7 +31,7 @@ const inputSchema=infoSchema.omit({id:true,owner:true,kind:true});
 export const uploadInput=(value:unknown)=>inputSchema.safeParse(value);
 
 export async function beginObjectUpload(input:Omit<UploadInfo,'id'>) {
-  if(!process.env.SESSION_SECRET||process.env.SESSION_SECRET.length<32)throw Error('Session secret is not configured');
+  secret();
   const info:UploadInfo={...input,id:randomUUID()};
   const url=await getSignedUrl(s3(),new PutObjectCommand({Bucket:bucket,Key:pendingKey(info.id),ContentType:info.mimeType}),{expiresIn:900,signableHeaders:new Set(['content-type'])});
   const token=await new SignJWT(info).setProtectedHeader({alg:'HS256'}).setAudience('flyvision-upload').setExpirationTime('20m').sign(secret());
@@ -40,11 +41,22 @@ export async function authorizeObjectUpload(token:unknown,owner:string,kind:'med
   if(typeof token!=='string'||token.length>3000||!process.env.SESSION_SECRET)return null;
   try {const {payload}=await jwtVerify(token,secret(),{audience:'flyvision-upload',algorithms:['HS256']});const parsed=infoSchema.safeParse(payload);return parsed.success&&parsed.data.owner===owner&&parsed.data.kind===kind?parsed.data:null;}catch{return null;}
 }
-export async function completeObjectUpload(info:UploadInfo,validate?: (bytes:Uint8Array)=>boolean) {
+export async function completeObjectUpload(info:UploadInfo) {
+  if (!allowed(info,info.kind)) throw Error('Invalid upload');
   const pending=pendingKey(info.id);
   const meta=await s3().send(new HeadObjectCommand({Bucket:bucket,Key:pending}));
   if(meta.ContentLength!==info.bytes||meta.ContentType!==info.mimeType)throw Error('Uploaded file does not match the request');
-  if(validate){const first=await s3().send(new GetObjectCommand({Bucket:bucket,Key:pending,Range:'bytes=0-11'}));if(!first.Body||!validate(await first.Body.transformToByteArray()))throw Error('Invalid file contents');}
+  if (!meta.ETag) throw Error('Missing object version');
+  async function part(first: number, last: number) {
+    const response = await s3().send(new GetObjectCommand({
+      Bucket: bucket, Key: pending, Range: "bytes="+first+"-"+last, IfMatch: meta.ETag,
+    }));
+    if (!response.Body || response.ContentLength !== last-first+1 || response.ETag !== meta.ETag) throw Error('Invalid object range');
+    return response.Body.transformToByteArray();
+  }
+  const head = await part(0, Math.min(info.bytes, sampleSize)-1);
+  const tail = info.bytes <= sampleSize ? head : await part(info.bytes-sampleSize, info.bytes-1);
+  if (!matches(info.mimeType,info.bytes,head,tail)) throw Error('Invalid file contents');
   // Copy to a key that is never writable using the browser's temporary upload URL.
   await s3().send(new CopyObjectCommand({Bucket:bucket,Key:objectKey(info.kind,info.id),CopySource:`${bucket}/${pending}`,CopySourceIfMatch:meta.ETag}));
   return cloudStorageKey(info.id);

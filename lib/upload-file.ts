@@ -35,7 +35,7 @@ async function preparePhoto(file: File): Promise<File> {
     }
     throw Error("Не удалось уменьшить фотографию до допустимого размера.");
   } catch (error) {
-    if (allowedImages.has(file.type) && file.size <= 12 * 1024 * 1024) return file;
+    if (allowedImages.has(file.type) && file.size <= 5 * 1024 * 1024) return file;
     throw Error("Не удалось открыть фото. Выберите JPG, PNG или WebP.");
   } finally { URL.revokeObjectURL(url); }
 }
@@ -43,6 +43,8 @@ async function preparePhoto(file: File): Promise<File> {
 export async function uploadFile(endpoint: string, original: File, actId?: string) {
   const photo = endpoint === "/api/admin/media";
   const file = photo ? await preparePhoto(original) : original;
+  if (file.name.length > 200) throw Error("Сократите имя файла до 200 символов.");
+  if (allowedImages.has(file.type) && file.size > 5 * 1024 * 1024) throw Error("Фото должно быть до 5 МБ.");
   const multipart = async () => {
     const form = new FormData();
     form.append("file", file);

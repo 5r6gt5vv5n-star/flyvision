@@ -1,3 +1,5 @@
+import { allowed, matches } from "@/lib/upload-policy";
+import { throttle } from "@/lib/access-control";
 import { LIBRARY_ID } from "@/lib/show-plan";
 import { sameOrigin } from '@/lib/request-security';
 import { NextRequest,NextResponse } from 'next/server';
@@ -9,7 +11,6 @@ import { prisma } from '@/lib/prisma';
 import { authorizeObjectUpload,beginObjectUpload,cloudStorageKey,completeObjectUpload,deleteCloudFile,objectStorageReady,putCloudFile,removePendingUpload,uploadInput } from '@/lib/object-storage';
 
 const MAX=100*1024*1024;
-const types=new Set(['image/jpeg','image/png','image/webp','audio/mpeg','audio/wav','audio/mp4','audio/x-wav','video/mp4','video/quicktime','application/pdf','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/vnd.openxmlformats-officedocument.presentationml.presentation']);
 const response=(body:object,status=200)=>NextResponse.json(body,{status,headers:{'Cache-Control':'private, no-store'}});
 const cleanName=(name:string)=>name.replace(/[\u0000-\u001f]/g,'').slice(0,200)||'Материал';
 type Access=NonNullable<Awaited<ReturnType<typeof materialAccess>>>;
@@ -26,11 +27,13 @@ export async function POST(request:NextRequest){
   if(!access)return response({error:'Доступ закрыт'},401);
   if(!sameOrigin(request))return response({error:'Недопустимый запрос'},403);
   const owner=access.member?`member:${access.member.number}:${access.member.version}`:'admin';
+  const limited = await throttle("upload", owner);
+  if (limited) return limited;
   if(request.headers.get('content-type')?.includes('application/json')){
     const body=await request.json().catch(()=>null);
     if(body?.mode==='prepare'){
       const input=uploadInput(body);
-      if(!input.success||!input.data.actId||!types.has(input.data.mimeType)||input.data.bytes>MAX)return response({error:'Выберите поддерживаемый файл до 100 МБ'},400);
+      if(!input.success||!input.data.actId||!allowed(input.data,"material"))return response({error:'Фото до 5 МБ, остальные поддерживаемые файлы до 100 МБ'},400);
       if(!await prisma.backstageAct.findFirst({where:{id:input.data.actId,archived:false,deletedAt:null},select:{id:true}}))return response({error:'Номер не найден или в архиве'},409);
       if(access.member&&(input.data.actId===LIBRARY_ID||!await canAccessAct(input.data.actId,access.member.number)))return response({error:"Доступ к комнате закрыт"},403);
       if(!objectStorageReady())return response({local:true});
@@ -38,7 +41,7 @@ export async function POST(request:NextRequest){
     }
     if(body?.mode==='complete'){
       const info=await authorizeObjectUpload(body.token,owner,'material');
-      if(!info||!info.actId||!types.has(info.mimeType)||info.bytes>MAX)return response({error:'Загрузка недействительна'},400);
+      if(!info||!info.actId||!allowed(info,"material"))return response({error:'Загрузка недействительна'},400);
       if(access.member&&!await canAccessAct(info.actId,access.member.number))return response({error:"Доступ к комнате закрыт"},403);
       const storageKey=cloudStorageKey(info.id);
       try{
@@ -55,9 +58,10 @@ export async function POST(request:NextRequest){
   const length=Number(request.headers.get('content-length')||0);
   if(length>MAX+65536)return response({error:'Максимальный размер — 100 МБ'},413);
   const form=await request.formData().catch(()=>null),actId=form?.get('actId'),file=form?.get('file');
-  if(typeof actId!=='string'||actId.length>100||!(file instanceof File)||!file.size||file.size>MAX||!types.has(file.type))return response({error:'Выберите поддерживаемый файл до 100 МБ'},400);
+  if(typeof actId!=='string'||actId.length>100||!(file instanceof File)||!file.size||file.size>MAX||!allowed({name:file.name,mimeType:file.type,bytes:file.size},"material"))return response({error:'Фото до 5 МБ, остальные поддерживаемые файлы до 100 МБ'},400);
   if(access.member&&!await canAccessAct(actId,access.member.number))return response({error:"Доступ к комнате закрыт"},403);
   const id=randomUUID(),destination=materialPath(id),bytes=new Uint8Array(await file.arrayBuffer());
+  if(!matches(file.type,file.size,bytes))return response({error:'Формат файла не соответствует содержимому'},400);
   let storageKey:string=id;
   try{
     if(objectStorageReady())storageKey=await putCloudFile('material',id,bytes,file.type);

@@ -27,7 +27,7 @@ async function slotAction(action: string, f: FormData) {
     const password = String(f.get("password") || "");
     if (password.length < 16 || password.length > 200) return;
     const data = {
-      passwordHash: await argon2.hash(password),
+      passwordHash: await argon2.hash(password, { type: argon2.argon2id }),
       lookupHash: lookup(password),
       enabled: true,
     };

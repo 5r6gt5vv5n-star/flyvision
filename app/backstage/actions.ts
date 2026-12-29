@@ -1,4 +1,5 @@
 "use server";
+import { loginAttempt } from "@/lib/access-control";
 import { countryCode } from "@/lib/countries";
 import argon2 from "argon2";
 import {
@@ -31,8 +32,14 @@ function refresh() {
 }
 
 export async function login(f: FormData) {
-  const password = str(f, "password", 200),
+  const attempt = await loginAttempt("backstage");
+  if (!attempt.allowed) redirect("/backstage?error=limit");
+  const password = String(f.get("password") ?? ""),
     nick = str(f, "nickname", 40);
+  if (!password || password.length > 200) {
+    await attempt.record("failed");
+    redirect("/backstage?error=1");
+  }
   const slot = await prisma.backstageSlot.findUnique({
     where: { lookupHash: lookup(password) },
   });
@@ -42,8 +49,10 @@ export async function login(f: FormData) {
     slot.number > 50 ||
     !slot.passwordHash ||
     !(await argon2.verify(slot.passwordHash, password))
-  )
+  ) {
+    await attempt.record("failed");
     redirect("/backstage?error=1");
+  }
   if (!slot.nickname && !nick) redirect("/backstage?error=nickname");
   const updated = await prisma.backstageSlot.updateMany({
     where: { number: slot.number, version: slot.version, enabled: true },
@@ -53,6 +62,7 @@ export async function login(f: FormData) {
     },
   });
   if (!updated.count) redirect("/backstage?error=1");
+  await attempt.record("success");
   await setBackstageSession(slot.number, slot.version);
   refresh();
   redirect("/backstage");

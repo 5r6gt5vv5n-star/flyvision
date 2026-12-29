@@ -1,3 +1,4 @@
+import { throttle } from "@/lib/access-control";
 import { sameOrigin } from "@/lib/request-security";
 import { NextRequest, NextResponse } from "next/server";
 import { createHash, randomBytes } from "node:crypto";
@@ -11,12 +12,17 @@ function reply(body:object,status=200){return NextResponse.json(body,{status,hea
 export async function POST(request:NextRequest) {
   if(!process.env.DATABASE_URL)return reply({error:"Недоступно"},503);
   if(!sameOrigin(request))return reply({error:"Недопустимый запрос"},403);
+  const busy = await throttle("audience");
+  if (busy) return busy;
+  if (Number(request.headers.get("content-length")) > 8192) return reply({error:"Проверьте выбор"},413);
   const parsed=params.safeParse(await request.json().catch(()=>null));
   if(!parsed.success)return reply({error:"Проверьте выбор"},400);
   const {participantId,votingId}=parsed.data;
   const token=request.cookies.get("fv-voter")?.value;
   if(!token||!tokenPattern.test(token))return reply({error:"Обновите страницу"},400);
   const hash=createHash("sha256").update(token).digest("hex");
+  const limited = await throttle("vote", hash);
+  if (limited) return limited;
   try{
     await prisma.$transaction(async tx=>{
       await tx.$queryRaw`SELECT id FROM "Voting" WHERE id = ${votingId} FOR UPDATE`;
@@ -28,7 +34,7 @@ export async function POST(request:NextRequest) {
       const saved=await tx.siteSetting.findUnique({where:{key:rosterKey(votingId)}});
       const roster=rosterSchema.safeParse(saved?.value);
       const guest=await tx.siteSetting.findUnique({where:{key:guestKey(participantId)}});
-      if(!participant||isKnownGuest(participant.name,voting.event.slug,guest?.value)||(roster.success?!roster.data.some(p=>p.id===participantId):(!participant.visible||!!participant.deletedAt)))throw new Error("invalid");
+      if(!participant||participant.deletedAt||!participant.visible||isKnownGuest(participant.name,voting.event.slug,guest?.value)||(roster.success&&!roster.data.some(p=>p.id===participantId)))throw new Error("invalid");
       await tx.vote.upsert({where:{votingId_emailHash:{votingId,emailHash:hash}},create:{votingId,participantId,emailHash:hash,tokenHash:hash,confirmedAt:new Date()},update:{participantId,tokenHash:hash,confirmedAt:new Date()}});
     });
     return reply({ok:true});

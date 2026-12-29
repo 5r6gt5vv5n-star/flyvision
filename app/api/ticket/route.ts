@@ -1,3 +1,4 @@
+import { throttle } from "@/lib/access-control";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { localized } from "@/lib/site-content";
@@ -5,6 +6,8 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 const XML=(value:string)=>value.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]??c));
 export async function GET(){
+  const limited = await throttle("ticket");
+  if (limited) return limited;
   const event=await prisma.event.findFirst({where:{slug:"china-2027",published:true,deletedAt:null,status:{not:"PAST"}}}).catch(()=>null);
   const enabled=await prisma.siteSetting.findUnique({where:{key:"ticket.china-2027.enabled"}}).catch(()=>null);
   if(!event||enabled?.value!==true||!event.startsAt||!event.venue)return new NextResponse("Билет недоступен",{status:404});

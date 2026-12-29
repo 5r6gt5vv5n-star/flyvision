@@ -82,7 +82,7 @@ export default async function Backstage({
             <button className="fv-button">Войти</button>
             {error && (
               <p role="alert">
-                {error === "nickname" ? "При первом входе укажите имя." : "Проверьте пароль и повторите вход."}
+                {error === "limit" ? "Слишком много попыток. Повторите через минуту." : error === "nickname" ? "При первом входе укажите имя." : "Проверьте пароль и повторите вход."}
               </p>
             )}
           </form>

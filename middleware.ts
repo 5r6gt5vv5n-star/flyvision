@@ -1,6 +1,6 @@
 import {isBeijingSection} from "@/lib/beijing-sections";
 import {NextRequest,NextResponse} from "next/server";
-import {jwtVerify} from "jose";
+import {verifyAdmin} from "@/lib/admin-session";
 import {visibilityKey} from "@/lib/public-pages";
 import {prisma} from "@/lib/prisma";
 const encode=(value:string)=>value.replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[char]??char));
@@ -16,12 +16,7 @@ export async function middleware(request:NextRequest){
  const maintenance=typeof state?.value==="string"&&!!state.value.trim();
  if(!maintenance&&!hidden)return NextResponse.next();
  const token=request.cookies.get("flyvision_admin")?.value;
- if(token&&process.env.SESSION_SECRET){
-   try{
-     const {payload}=await jwtVerify(token,new TextEncoder().encode(process.env.SESSION_SECRET),{algorithms:["HS256"]});
-     if(payload.sub&&await prisma.adminUser.findFirst({where:{id:payload.sub,role:"ADMIN"},select:{id:true}})&&(request.nextUrl.searchParams.get("preview")==="1"||pathname.startsWith("/api/media/")))return NextResponse.next();
-   }catch{}
- }
+ if((request.nextUrl.searchParams.get("preview")==="1"||pathname.startsWith("/api/media/"))&&await verifyAdmin(token))return NextResponse.next();
  if(hidden&&!maintenance){
    if(pathname.startsWith("/api/"))return NextResponse.json({error:"Скоро информация появится"},{status:403,headers:{"Cache-Control":"no-store"}});
    return NextResponse.rewrite(new URL("/coming-soon",request.url),{headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex"}});

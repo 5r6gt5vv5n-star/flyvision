@@ -179,7 +179,7 @@ export default function Materials({
           }}
         >
           <label>
-            {audioOnly ? "Добавить музыку" : "Добавить материалы"} · до 100 МБ
+            {audioOnly ? "Добавить музыку" : "Добавить материалы"} · {audioOnly ? "до 100 МБ" : "фото до 5 МБ, остальное до 100 МБ"}
             на файл
             <input
               type="file"
