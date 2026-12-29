@@ -19,6 +19,15 @@ pnpm-debug.log*
 
 # Резервные копии — оставляем на компьютере, не добавляем в Git
 *.backup
+*.tar.gz.enc
+*.tar.gz.enc.partial
+*.dump
+*.sql.gz
+*.pem
+*.p12
+*.pfx
+*.key
+.envrc
 *.save
 *.before-full-restore
 *.before-home-design

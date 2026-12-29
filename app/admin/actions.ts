@@ -373,7 +373,7 @@ export async function saveTicketAvailabilityAction(form:FormData){
 
 export async function createBackupAction(){
  const admin=await requireAdmin();
- if(!process.env.BACKUP_DIR||!process.env.BACKUP_SECRET)redirect("/admin/settings?backup=config");
+ if(process.env.VERCEL==="1"||!process.env.BACKUP_DIR||!process.env.BACKUP_SECRET)redirect("/admin/settings?backup=config");
  const {execFile}=await import("node:child_process");
  const {promisify}=await import("node:util");
  let success=false;

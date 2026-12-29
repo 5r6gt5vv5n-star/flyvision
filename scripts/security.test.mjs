@@ -1,3 +1,4 @@
+import { storageStatus, backupStatus } from "../lib/security-status.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
@@ -77,4 +78,24 @@ test("protected pages have a server guard and noindex headers", async () => {
     assert.ok(rules.find(r=>r.source==="/"+section+"/:path*").headers.some(h=>h.key==="X-Robots-Tag" && h.value.includes("noindex")));
   }
   assert.ok(rules[0].headers.some(h=>h.key==="X-Content-Type-Options" && h.value==="nosniff"));
+});
+
+test("admin status never includes environment values", () => {
+  const values = {
+    AWS_ENDPOINT_URL_S3: "https://example.org", AWS_ACCESS_KEY_ID: "sample-id",
+    AWS_REGION: "sample-region", AWS_SECRET_ACCESS_KEY: randomBytes(32).toString("hex"),
+  };
+  const message = storageStatus(values);
+  for (const value of Object.values(values)) assert.ok(!message.includes(value));
+  assert.match(message,/HTTPS/);
+  assert.match(storageStatus({VERCEL:"1"}),/не настроено/);
+  assert.match(storageStatus({...values,AWS_REGION:""}),/не все/);
+  assert.match(storageStatus({...values,AWS_ENDPOINT_URL_S3:"http://example.org"}),/Проверьте/);
+});
+
+test("backup status distinguishes missing and stale records", () => {
+  const now=Date.now(), week=7*86400000;
+  assert.match(backupStatus(null,now),/нет записей/);
+  assert.match(backupStatus(new Date(now-week),now),/расписание/);
+  assert.doesNotMatch(backupStatus(new Date(now-1),now),/расписание/);
 });
