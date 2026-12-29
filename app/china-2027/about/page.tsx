@@ -12,7 +12,6 @@ export async function generateMetadata() {
     locale === "en" ? "About Flyvision China 2027" : "О выпуске Flyvision China 2027",
     locale === "en" ? "Discover the Beijing inspiration behind Flyvision China 2027, meet the performers and follow the latest news." : "Чем Пекин вдохновил команду Flyvision China 2027. История выпуска, новости и участники концерта.",
   );
-}, await getLocale());
 }
 
 const sections = [

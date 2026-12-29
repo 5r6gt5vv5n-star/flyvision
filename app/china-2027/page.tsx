@@ -14,7 +14,6 @@ export async function generateMetadata() {
     locale === "en" ? "Flyvision China 2027 — Beijing" : "Flyvision China 2027 — Пекин",
     locale === "en" ? "Beijing inspires the next Flyvision Song Contest in Ulyanovsk. Explore the show, its lineup and the concert programme." : "Пекин стал темой нового выпуска Flyvision Song Contest в Ульяновске. Узнайте о подготовке шоу, участниках и программе концерта.",
   );
-}, await getLocale());
 }
 
 export const dynamic = "force-dynamic";

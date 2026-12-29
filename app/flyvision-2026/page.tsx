@@ -18,7 +18,6 @@ export async function generateMetadata() {
     locale === "en" ? "Flyvision 2026 — the first show in Ulyanovsk" : "Flyvision 2026 — первый концерт в Ульяновске",
     locale === "en" ? "Explore the nine teams and guest performances at the first Flyvision Song Contest, held on 16 June 2026 at Kompas camp in Ulyanovsk." : "16 июня 2026 года в лагере «Компас» прошёл первый Flyvision Song Contest. В архиве собраны выступления девяти отрядов и гостевые номера.",
   );
-}, await getLocale());
 }
 
 export default async function Flyvision2026() {

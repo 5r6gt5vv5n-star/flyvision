@@ -11,7 +11,6 @@ export async function generateMetadata() {
     locale === "en" ? "About Flyvision Song Contest" : "О конкурсе Flyvision Song Contest",
     locale === "en" ? "How the Flyvision Song Contest began, who created the show and how the first concert came together in Ulyanovsk." : "Как появился музыкальный конкурс Flyvision (Флайвижн), кто придумал шоу и как прошёл первый концерт в Ульяновске.",
   );
-}, await getLocale());
 }
 
 function StoryText({field}: {field: (typeof story)[number][number]}) {
