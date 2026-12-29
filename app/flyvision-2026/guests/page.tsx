@@ -1,3 +1,4 @@
+import ConcertNote from "@/components/ConcertNote";
 import {localizePublicMetadata} from "@/lib/public-metadata";
 import {getLocale} from "@/lib/locale";
 
@@ -5,8 +6,8 @@ import { SiteText, SiteValue } from "@/components/VisualContent";
 import GuestTile from "@/components/GuestTile";
 export async function generateMetadata() {
   return localizePublicMetadata({
-  title: "Пародийные номера",
-  description: "Музыкальные номера первого концерта Flyvision, вдохновлённые артистами из разных стран.",
+  title: "Гости концерта",
+  description: "Гостевая программа Flyvision 2026. Номера от Греции, Грузии и США.",
 }, await getLocale());
 }
 
@@ -29,7 +30,7 @@ const guests = [
   },
   {
     id: 3,
-    name: "Lady Gaga",
+    name: "Lady Gaga · Bad Romance",
     href: "/flyvision-2026/lady-gaga",
     photo: "/images/guest-usa-2.jpg",
     color: "green",
@@ -42,22 +43,22 @@ export default function GuestsPage() {
     <main className="groups-page archive-guests">
       <section className="groups-hero">
         <div className="groups-hero-content">
-        <h1 className="groups-hero-title"><SiteText contentId="visual:text:app_flyvision-2026_guests_page:1txf3sk" fallback={"Пародийные номера"}/></h1>
+        <h1 className="groups-hero-title"><SiteText contentId="visual:text:app_flyvision-2026_guests_page:1txf3sk" fallback={"Гости концерта"}/></h1>
         <p className="groups-hero-sub"><SiteText contentId="visual:text:app_flyvision-2026_guests_page:vbxrm1" fallback={"FLYVISION SONG CONTEST 2026"}/></p>
-        <p className="guests-disclosure"><SiteText contentId="visual:text:app_flyvision-2026_guests_page:jd0nxn" fallback={"Номера исполнили участники проекта. Артисты, чьи образы использованы, на концерте не выступали."}/></p>
         </div>
       </section>
 
       <section className="groups-content">
         <div className="guests-tiles-grid">
           {guests.map((g) => (
-            <GuestTile key={g.id} href={g.href} photo={g.photo} position={g.position} color={g.color}
+            <GuestTile priority={g.id === 1} key={g.id} href={g.href} photo={g.photo} position={g.position} color={g.color}
               name={<SiteValue scope="app_flyvision-2026_guests_page" value={g.name}/>}
               label={<SiteText contentId="visual:text:app_flyvision-2026_guests_page:b14zky" fallback="О номере" english="About the act"/>}
             />
           ))}
         </div>
       </section>
+      <ConcertNote/>
     </main>
   );
 }

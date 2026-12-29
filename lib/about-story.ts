@@ -8,8 +8,8 @@ const sections: [string, string][][] = [
     ],
     ["Всё началось с одной идеи.", "It all started with a single idea."],
     [
-      "В лагере «Огонёк», во время подготовки музыкальной смены, Екатерине Тарасовой пришла мысль создать необычный пародийный концерт. Необычное музыкальное шоу, в котором можно было бы соединить музыку, юмор, танцы, сценические образы и творчество детей.",
-      "At Ogonyok camp, while preparing for a music-themed camp session, Ekaterina Tarasova had the idea of putting on an unusual parody concert. A musical show unlike any other, one that would bring together music, humour, dance, stage personas and the children’s creativity.",
+      "Во время подготовки музыкальной смены в лагере «Огонёк» Екатерина Тарасова предложила устроить концерт. В одном шоу дети могли бы петь, танцевать, шутить и придумывать собственные сценические образы.",
+      "While planning a music session at Ogonyok camp, Ekaterina Tarasova suggested putting on a concert. In a single show, the children could sing, dance, tell jokes and create their own stage personas.",
     ],
     [
       "На тот момент это была всего лишь идея.",
@@ -28,8 +28,8 @@ const sections: [string, string][][] = [
       "The name was no accident. “Fly” comes from the name of the camp counsellors’ team, “Letet”, which means “to fly”, while “vision” means a way of seeing. The project went on to take the form of a televised music show inspired by the atmosphere and scale of Eurovision, but with a concept all its own.",
     ],
     [
-      "Так простая идея пародийного концерта начала превращаться в отдельную вселенную.",
-      "That was how a simple idea for a parody concert began to grow into a universe of its own.",
+      "Так из идеи одного концерта вырос Flyvision.",
+      "That was how the idea for a single concert grew into Flyvision.",
     ],
   ],
   [

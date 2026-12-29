@@ -1,3 +1,4 @@
+import ConcertNote from "@/components/ConcertNote";
 import { pageMetadata } from "@/lib/seo";
 import {getLocale} from "@/lib/locale";
 
@@ -47,7 +48,7 @@ export default function AboutPage() {
       <section className="page-section">
         <div className="about-block">
           <StorySection number={1} />
-          <MediaSlot contentId="visual:image:app_about_page:1dnohjb" className="about-image" src="/images/about-1.jpg" sizes="(max-width: 760px) 94vw, 48vw" />
+          <MediaSlot priority contentId="visual:image:app_about_page:1dnohjb" className="about-image" src="/images/about-1.jpg" sizes="(max-width: 760px) 94vw, 48vw" />
         </div>
       </section>
 
@@ -91,7 +92,8 @@ export default function AboutPage() {
           <MediaSlot contentId="visual:image:app_about_page:1azwobt" className="about-image" src="/images/about-7.jpg" sizes="(max-width: 760px) 94vw, 48vw" />
         </div>
       </section>
-      <section className="fv-origin-end fv-container"><SiteImage contentId="visual:image:app_about_page:d232e7" src="/images/flyvision-header-logo.png" alt="Flyvision"/><Link className="fv-button" href="/history-concerts"><SiteText contentId="visual:text:app_about_page:1ku962v" fallback={"История конкурсов ↗"}/></Link></section>
+      <section className="fv-origin-end fv-container"><SiteImage sizes="300px" loading="lazy" contentId="visual:image:app_about_page:d232e7" src="/images/flyvision-header-logo.png" alt="Flyvision"/><Link className="fv-button" href="/history-concerts"><SiteText contentId="visual:text:app_about_page:1ku962v" fallback={"История конкурсов ↗"}/></Link></section>
+      <ConcertNote/>
     </main>
   );
 }

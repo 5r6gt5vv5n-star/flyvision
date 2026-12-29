@@ -1,3 +1,4 @@
+import { backgroundPhoto } from "./photos";
 export type VisualContent = Record<string,string>;
 export type VisualField = {
   id:string;
@@ -30,13 +31,13 @@ export function resolveVisualImage(content:VisualContent,src:string|null|undefin
 }
 
 export function replaceBackgroundUrls(content:VisualContent, value:string|undefined, id?:string){
-  if(!value)return id&&content[id]?`url("${content[id]}")`:value;
+  if(!value)return id&&content[id]?backgroundPhoto(content[id]):value;
   let replaced=false;
   return value.replace(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)/g,(match,quoted,single,bare)=>{
     const source=(quoted??single??bare??"").trim();
     const next=resolveVisualImage(content,source,!replaced?id:undefined);
     replaced=true;
-    return next?`url("${next.replaceAll('"','%22')}")`:"none";
+    return next?backgroundPhoto(next):"none";
   });
 }
 

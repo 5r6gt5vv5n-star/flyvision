@@ -1,5 +1,6 @@
 "use client";
 import { createContext,useContext,useEffect,useState,type ReactNode,type ComponentProps,type CSSProperties } from "react";
+import { backgroundPhoto, photoSources } from "@/lib/photos";
 import LinkArrow from "./LinkArrow";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
@@ -44,10 +45,10 @@ export function VisualContentProvider({content,children,pages,canPreview=false}:
     ];
     for(const [section,key,variable] of shared){const color=resolved[pageAppearanceId(section,key)];if(color&&/^#[0-9a-f]{6}$/i.test(color))properties[variable]=color;}
     const background=resolved[pageBackgroundId(pathname)]??resolved[pageBackgroundId(page)];
-    if(background)properties["--fv-page-photo"]=`url("${background.replaceAll('"','%22')}")`;
+    if(background)properties["--fv-page-photo"]=backgroundPhoto(background);
     root.toggleAttribute("data-visual-page-photo",!!background);
     for(const [id,value] of Object.entries(resolved)){
-      if(id.startsWith("visual:image:asset:"))properties["--fv-asset-"+id.slice("visual:image:asset:".length)]=value?`url("${value.replaceAll('"','%22')}")`:"none";
+      if(id.startsWith("visual:image:asset:"))properties["--fv-asset-"+id.slice("visual:image:asset:".length)]=value?backgroundPhoto(value):"none";
     }
     // Reset server-rendered asset variables during a draft reset as well.
     for(const id of Object.keys(draft))if(id.startsWith("visual:image:asset:")&&draft[id]===null)root.style.removeProperty("--fv-asset-"+id.slice("visual:image:asset:".length));
@@ -91,7 +92,8 @@ export function useSiteImage(src:string|null|undefined,contentId?:string){
 export function SiteImage({src,contentId,...props}:ComponentProps<"img">&{contentId?:string}){
   const actual=useSiteImage(typeof src==="string"?src:undefined,contentId);
   const locale=useLocale();
-  return actual||src instanceof Blob?<img {...props} alt={props.alt?publicText(props.alt,locale):props.alt} src={actual||src}/>:null;
+  const sources = actual && !props.srcSet ? photoSources(actual, props.sizes ?? "100vw") : undefined;
+  return actual||src instanceof Blob?<img {...props} {...sources} alt={props.alt?publicText(props.alt,locale):props.alt} src={sources?.src || actual || src}/>:null;
 }
 
 function useBackground(style:CSSProperties|undefined,contentId?:string,colorId?:string):CSSProperties|undefined{

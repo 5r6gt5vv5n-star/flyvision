@@ -22,7 +22,7 @@ export default async function ChinaCalendar() {
   const venue = en ? await getSiteText("visual:text:venue.address.english","Ulyanovsk, Center for Children’s Creativity No. 2") : event?.venue;
   return <main className="concert-calendar fv-edition-china">
     <article className="fv-container">
-      <MediaSlot contentId="visual:image:app_china-2027_calendar_page:16ncos0" src="/images/china-venue-1.jpg" ratio="16 / 9" sizes="100vw" />
+      <MediaSlot priority contentId="visual:image:app_china-2027_calendar_page:16ncos0" src="/images/china-venue-1.jpg" ratio="16 / 9" sizes="100vw" />
       <div className="concert-details">
         <p className="fv-eyebrow"><SiteText contentId="visual:text:app_china-2027_calendar_page:1we7wkn" fallback="Flyvision China · 2027"/></p>
         <h1><SiteText contentId="visual:text:app_china-2027_calendar_page:aa11t4" fallback="Календарь"/></h1>

@@ -37,7 +37,7 @@ export default async function VenuePage(){
   return <main className="fv-edition-china host-city">
     <div className="fv-container">
       <section className="host-hero">
-        <MediaSlot contentId="visual:image:app_venue_page:16ncos0" src="/images/venue-bg-new.jpg" alt={en?"Beijing":"Пекин"} ratio="16 / 9"/>
+        <MediaSlot priority sizes="100vw" contentId="visual:image:app_venue_page:16ncos0" src="/images/venue-bg-new.jpg" alt={en?"Beijing":"Пекин"} ratio="16 / 9"/>
         <div className="host-title">
           <p className="fv-eyebrow"><CountryFlag code="CN"/> <SiteText contentId="visual:text:app_venue_page:1we7wkn" fallback="Flyvision China · 2027"/></p>
           <h1><SiteText contentId="visual:text:app_venue_page:me67ai" fallback="Место проведения"/></h1>

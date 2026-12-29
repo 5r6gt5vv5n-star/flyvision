@@ -25,7 +25,7 @@ export default function Footer({winter}: {winter:boolean}) {
     <footer className="site-footer signature-footer">
       <div className="signature-container signature-footer-grid">
         <div className="signature-footer-brand">
-          <Link href="/" aria-label={locale === "en" ? "Flyvision home" : "Flyvision — главная"}><SiteImage src="/images/flyvision-logo.png" alt="Flyvision Song Contest" /></Link>
+          <Link href="/" aria-label={locale === "en" ? "Flyvision home" : "Flyvision — главная"}><SiteImage sizes="155px" loading="lazy" src="/images/flyvision-logo.png" alt="Flyvision Song Contest" /></Link>
           <p><SiteValue scope="components_Footer" value={locale==="en"?"Flyvision is an original music project.":"Flyvision — авторский музыкальный проект."}/></p>
         </div>
         {groups.map(group => <div key={group.title} className="signature-footer-group">

@@ -670,8 +670,8 @@
     "id": "visual:text:value:app_flyvision-2026_akylas-ferto_page:8ievif",
     "kind": "text",
     "page": "/flyvision-2026/akylas-ferto",
-    "label": "Пародийный музыкальный номер первого концерта Flyvision.",
-    "initial": "Пародийный музыкальный номер первого концерта Flyvision."
+    "label": "Музыкальный номер первого концерта Flyvision в Ульяновске.",
+    "initial": "Музыкальный номер первого концерта Flyvision в Ульяновске."
   },
   {
     "id": "visual:image:app_flyvision-2026_akylas-ferto_page:qsinap",
@@ -698,15 +698,15 @@
     "id": "visual:text:app_flyvision-2026_akylas-ferto_page:vmt13k",
     "kind": "text",
     "page": "/flyvision-2026/akylas-ferto",
-    "label": "В программе первого Flyvision прозвучал пародийный номер «Ferto», вдохновлённый образом и музыкой Ak",
-    "initial": "В программе первого Flyvision прозвучал пародийный номер «Ferto», вдохновлённый образом и музыкой Akylas. Его исполнили участники проекта; сам артист на концерте не выступал."
+    "label": "Грецию в гостевой программе первого Flyvision представил номер «Ferto» на музыку Akylas.",
+    "initial": "Грецию в гостевой программе первого Flyvision представил номер «Ferto» на музыку Akylas."
   },
   {
     "id": "visual:text:app_flyvision-2026_akylas-ferto_page:1t888vo",
     "kind": "text",
     "page": "/flyvision-2026/akylas-ferto",
-    "label": "На этой странице собраны материалы номера из архива выпуска.",
-    "initial": "На этой странице собраны материалы номера из архива выпуска."
+    "label": "16 июня 2026 года · Ульяновск, лагерь «Компас»",
+    "initial": "16 июня 2026 года · Ульяновск, лагерь «Компас»"
   },
   {
     "id": "visual:text:app_flyvision-2026_akylas-ferto_page:1f1dy0n",
@@ -726,8 +726,8 @@
     "id": "visual:text:value:app_flyvision-2026_bzikebi_page:8ievif",
     "kind": "text",
     "page": "/flyvision-2026/bzikebi",
-    "label": "Пародийный музыкальный номер первого концерта Flyvision.",
-    "initial": "Пародийный музыкальный номер первого концерта Flyvision."
+    "label": "Музыкальный номер первого концерта Flyvision в Ульяновске.",
+    "initial": "Музыкальный номер первого концерта Flyvision в Ульяновске."
   },
   {
     "id": "visual:image:app_flyvision-2026_bzikebi_page:47k5cj",
@@ -754,15 +754,15 @@
     "id": "visual:text:app_flyvision-2026_bzikebi_page:14wi00b",
     "kind": "text",
     "page": "/flyvision-2026/bzikebi",
-    "label": "В программе первого Flyvision был пародийный номер «On Replay», вдохновлённый сценическим образом Bz",
-    "initial": "В программе первого Flyvision был пародийный номер «On Replay», вдохновлённый сценическим образом Bzikebi. Его исполнили участники проекта; группа Bzikebi на концерте не выступала."
+    "label": "В гостевой программе Flyvision прозвучала «On Replay» группы Bzikebi. Этот номер представлял Грузию.",
+    "initial": "В гостевой программе Flyvision прозвучала «On Replay» группы Bzikebi. Этот номер представлял Грузию."
   },
   {
     "id": "visual:text:app_flyvision-2026_bzikebi_page:1t888vo",
     "kind": "text",
     "page": "/flyvision-2026/bzikebi",
-    "label": "На этой странице собраны материалы номера из архива выпуска.",
-    "initial": "На этой странице собраны материалы номера из архива выпуска."
+    "label": "16 июня 2026 года · Ульяновск, лагерь «Компас»",
+    "initial": "16 июня 2026 года · Ульяновск, лагерь «Компас»"
   },
   {
     "id": "visual:text:app_flyvision-2026_bzikebi_page:1f1dy0n",
@@ -957,15 +957,15 @@
     "id": "visual:text:value:app_flyvision-2026_guests_page:1mwft0e",
     "kind": "text",
     "page": "/flyvision-2026/guests",
-    "label": "Пародийные номера",
-    "initial": "Пародийные номера"
+    "label": "Гости концерта",
+    "initial": "Гости концерта"
   },
   {
     "id": "visual:text:value:app_flyvision-2026_guests_page:1ua7v3k",
     "kind": "text",
     "page": "/flyvision-2026/guests",
-    "label": "Музыкальные номера первого концерта Flyvision, вдохновлённые артистами из разных стран.",
-    "initial": "Музыкальные номера первого концерта Flyvision, вдохновлённые артистами из разных стран."
+    "label": "Гостевая программа Flyvision 2026. Номера от Греции, Грузии и США.",
+    "initial": "Гостевая программа Flyvision 2026. Номера от Греции, Грузии и США."
   },
   {
     "id": "visual:text:value:app_flyvision-2026_guests_page:1ky2u70",
@@ -992,8 +992,8 @@
     "id": "visual:text:app_flyvision-2026_guests_page:1txf3sk",
     "kind": "text",
     "page": "/flyvision-2026/guests",
-    "label": "ПАРОДИЙНЫЕ НОМЕРА",
-    "initial": "ПАРОДИЙНЫЕ НОМЕРА"
+    "label": "Гости концерта",
+    "initial": "Гости концерта"
   },
   {
     "id": "visual:text:app_flyvision-2026_guests_page:vbxrm1",
@@ -1001,13 +1001,6 @@
     "page": "/flyvision-2026/guests",
     "label": "FLYVISION SONG CONTEST 2026",
     "initial": "FLYVISION SONG CONTEST 2026"
-  },
-  {
-    "id": "visual:text:app_flyvision-2026_guests_page:jd0nxn",
-    "kind": "text",
-    "page": "/flyvision-2026/guests",
-    "label": "Номера исполнили участники проекта. Артисты, чьи образы использованы, на концерте не выступали.",
-    "initial": "Номера исполнили участники проекта. Артисты, чьи образы использованы, на концерте не выступали."
   },
   {
     "id": "visual:text:app_flyvision-2026_guests_page:b14zky",
@@ -1027,8 +1020,8 @@
     "id": "visual:text:value:app_flyvision-2026_lady-gaga_page:8ievif",
     "kind": "text",
     "page": "/flyvision-2026/lady-gaga",
-    "label": "Пародийный музыкальный номер первого концерта Flyvision.",
-    "initial": "Пародийный музыкальный номер первого концерта Flyvision."
+    "label": "Музыкальный номер первого концерта Flyvision в Ульяновске.",
+    "initial": "Музыкальный номер первого концерта Flyvision в Ульяновске."
   },
   {
     "id": "visual:image:app_flyvision-2026_lady-gaga_page:hoim41",
@@ -1055,15 +1048,15 @@
     "id": "visual:text:app_flyvision-2026_lady-gaga_page:1vymn7w",
     "kind": "text",
     "page": "/flyvision-2026/lady-gaga",
-    "label": "В программе первого Flyvision был пародийный номер «Bad Romance», вдохновлённый сценическим образом ",
-    "initial": "В программе первого Flyvision был пародийный номер «Bad Romance», вдохновлённый сценическим образом Lady Gaga. Его исполнили участники проекта; сама певица на концерте не выступала."
+    "label": "Для номера от США в гостевой программе выбрали «Bad Romance» Леди Гаги.",
+    "initial": "Для номера от США в гостевой программе выбрали «Bad Romance» Леди Гаги."
   },
   {
     "id": "visual:text:app_flyvision-2026_lady-gaga_page:1t888vo",
     "kind": "text",
     "page": "/flyvision-2026/lady-gaga",
-    "label": "На этой странице собраны материалы номера из архива выпуска.",
-    "initial": "На этой странице собраны материалы номера из архива выпуска."
+    "label": "16 июня 2026 года · Ульяновск, лагерь «Компас»",
+    "initial": "16 июня 2026 года · Ульяновск, лагерь «Компас»"
   },
   {
     "id": "visual:text:app_flyvision-2026_lady-gaga_page:1f1dy0n",
@@ -1349,8 +1342,8 @@
     "id": "visual:text:app_flyvision-2026_map_page:rh268z",
     "kind": "text",
     "page": "/flyvision-2026/map",
-    "label": "Автор проекта — Екатерина Тарасова. Генеральный продюсер — Михаил Бабаев. Образы гостей из Греции, Грузии и США исполнили",
-    "initial": "Автор проекта — Екатерина Тарасова. Генеральный продюсер — Михаил Бабаев. Образы гостей из Греции, Грузии и США исполнили участники Flyvision."
+    "label": "Автор проекта — Екатерина Тарасова. Генеральный продюсер — Михаил Бабаев.",
+    "initial": "Автор проекта — Екатерина Тарасова. Генеральный продюсер — Михаил Бабаев."
   },
   {
     "id": "visual:text:app_flyvision-2026_map_page:19tv4mh",
@@ -1363,8 +1356,8 @@
     "id": "visual:text:app_flyvision-2026_map_page:8lxclf",
     "kind": "text",
     "page": "/flyvision-2026/map",
-    "label": "В первом концерте Flyvision были представлены пародийные сценические образы ведущих. Их исполнили уч",
-    "initial": "В первом концерте Flyvision были представлены пародийные сценические образы ведущих. Их исполнили участники проекта; Сергей Лазарев и Лера Кудрявцева на концерте не выступали."
+    "label": "Ведущие открыли первый Flyvision и представили зрителям девять отрядов лагеря «Компас».",
+    "initial": "Ведущие открыли первый Flyvision и представили зрителям девять отрядов лагеря «Компас»."
   },
   {
     "id": "visual:image:app_flyvision-2026_map_page:zm6h8z",
@@ -1391,8 +1384,8 @@
     "id": "visual:text:app_flyvision-2026_map_page:ikn9ko",
     "kind": "text",
     "page": "/flyvision-2026/map",
-    "label": "В выпуске были представлены пародийные сценические образы членов жюри. Их исполнили участники проект",
-    "initial": "В выпуске были представлены пародийные сценические образы членов жюри. Их исполнили участники проекта; перечисленные артисты на концерте не выступали."
+    "label": "В конкурсную программу вошли девять номеров. Выступления гостей прошли вне конкурса.",
+    "initial": "В конкурсную программу вошли девять номеров. Выступления гостей прошли вне конкурса."
   },
   {
     "id": "visual:text:value:app_flyvision-2026_page:1atljx4",
@@ -1864,32 +1857,18 @@
     "initial": "← ВЕРНУТЬСЯ К ГЛОБУСУ"
   },
   {
-    "id": "visual:text:app_flyvision-2026_team_id_page:15erjs6",
-    "kind": "text",
-    "page": "/flyvision-2026/team/[id]",
-    "label": "Номер по мотивам:",
-    "initial": "Номер по мотивам:"
-  },
-  {
     "id": "visual:text:app_flyvision-2026_team_id_page:8re82b",
     "kind": "text",
     "page": "/flyvision-2026/team/[id]",
-    "label": "Материал первого выпуска об отряде, представлявшем",
-    "initial": "Материал первого выпуска об отряде, представлявшем"
-  },
-  {
-    "id": "visual:text:app_flyvision-2026_team_id_page:j9vye7",
-    "kind": "text",
-    "page": "/flyvision-2026/team/[id]",
-    "label": ". Указанный артист — источник музыкального или сценического образа; оригинальный исполнитель в конце",
-    "initial": ". Указанный артист — источник музыкального или сценического образа; оригинальный исполнитель в концерте не участвовал."
+    "label": "16 июня 2026 года отряд выступил на первом Flyvision в лагере «Компас» в Ульяновске.",
+    "initial": "16 июня 2026 года отряд выступил на первом Flyvision в лагере «Компас» в Ульяновске."
   },
   {
     "id": "visual:text:app_flyvision-2026_team_id_page:1wrw8pl",
     "kind": "text",
     "page": "/flyvision-2026/team/[id]",
-    "label": "Пародийный сценический номер, вдохновлённый этим музыкальным образом. Его исполнили участники Flyvis",
-    "initial": "Пародийный сценический номер, вдохновлённый этим музыкальным образом. Его исполнили участники Flyvision, а не оригинальный артист."
+    "label": "Номер из гостевой программы первого Flyvision. Концерт прошёл 16 июня 2026 года в Ульяновске.",
+    "initial": "Номер из гостевой программы первого Flyvision. Концерт прошёл 16 июня 2026 года в Ульяновске."
   },
   {
     "id": "visual:text:app_flyvision-2026_team_id_page:z9bypu",

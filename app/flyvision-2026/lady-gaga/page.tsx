@@ -1,3 +1,4 @@
+import ConcertNote from "@/components/ConcertNote";
 import {localizePublicMetadata} from "@/lib/public-metadata";
 import {getLocale} from "@/lib/locale";
 
@@ -7,7 +8,7 @@ import Link from "next/link";
 export async function generateMetadata() {
   return localizePublicMetadata({
   title: "Lady Gaga · Bad Romance",
-  description: "Пародийный музыкальный номер первого концерта Flyvision.",
+  description: "Музыкальный номер первого концерта Flyvision в Ульяновске.",
 }, await getLocale());
 }
 
@@ -27,8 +28,8 @@ export default function LadyGagaPage() {
             <h1 className="team-title"><SiteText contentId="visual:text:app_flyvision-2026_lady-gaga_page:kkxvrf" fallback={"LADY GAGA — BAD ROMANCE"}/></h1>
 
             <div className="team-description-block">
-              <p className="team-description"><SiteText contentId="visual:text:app_flyvision-2026_lady-gaga_page:1vymn7w" fallback={"В программе первого Flyvision был пародийный номер «Bad Romance», вдохновлённый сценическим образом Lady Gaga. Его исполнили участники проекта; сама певица на концерте не выступала."}/></p>
-              <p className="team-description"><SiteText contentId="visual:text:app_flyvision-2026_lady-gaga_page:1t888vo" fallback={"На этой странице собраны материалы номера из архива выпуска."}/></p>
+              <p className="team-description"><SiteText contentId="visual:text:app_flyvision-2026_lady-gaga_page:1vymn7w" fallback={"Для номера от США в гостевой программе выбрали «Bad Romance» Леди Гаги."}/></p>
+              <p className="team-description"><SiteText contentId="visual:text:app_flyvision-2026_lady-gaga_page:1t888vo" fallback={"16 июня 2026 года · Ульяновск, лагерь «Компас»"}/></p>
             </div>
             <div className="team-buttons">
               <Link className="team-back-btn" href="/flyvision-2026/guests">← <SiteText contentId="visual:text:archive.guest.back" fallback="Гости концерта"/></Link>
@@ -37,6 +38,7 @@ export default function LadyGagaPage() {
         </div>
       </section>
 
+      <ConcertNote single/>
     </main>
   );
 }

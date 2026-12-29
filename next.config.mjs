@@ -17,6 +17,7 @@ export default {
     }
     return [
       { source: "/:path*", headers: security },
+      { source: "/photos/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       ...["admin", "backstage", "api/admin", "api/backstage"].map(section => ({
         source: "/" + section + "/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Cache-Control", value: "private, no-store" }],

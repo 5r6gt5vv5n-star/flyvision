@@ -1,3 +1,4 @@
+import ConcertNote from "@/components/ConcertNote";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import LinkArrow from "@/components/LinkArrow";
@@ -61,6 +62,7 @@ export default function ArchiveOverview() {
           ))}
         </div>
       </div>
+      <ConcertNote/>
     </main>
   );
 }

@@ -1,4 +1,5 @@
 "use client";
+import ConcertNote from "@/components/ConcertNote";
 import LinkArrow from "@/components/LinkArrow";
 import {publicText} from "@/lib/public-language";
 import {useLocale} from "@/components/LocaleProvider";
@@ -70,7 +71,7 @@ export default function GroupsPage({atlas}:{atlas:import("@/lib/atlas").Atlas}) 
           {filtered.map((g) => (
             <div key={g.num} className="group-entry">
             <Link href={archiveTeamHref(g.num)} className="group-tile" style={{ ["--accent" as string]: "rgba(56,36,95,.65)" }}>
-              <MediaSlot src={g.photo} ratio="5 / 4" className="group-tile-bg"/>
+              <MediaSlot priority={g === filtered[0]} src={g.photo} ratio="5 / 4" className="group-tile-bg"/>
               <div className="group-tile-overlay" />
 
               <div className="group-tile-content">
@@ -100,6 +101,7 @@ export default function GroupsPage({atlas}:{atlas:import("@/lib/atlas").Atlas}) 
           ))}
         </div>}
       </section>
+      <ConcertNote/>
     </main>
   );
 }

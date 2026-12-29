@@ -1,3 +1,4 @@
+import { backgroundPhoto } from "./photos";
 import {visibilityKey} from "./public-pages";
 import {beijingSections,sectionFields} from "./beijing-sections";
 import {archiveFields} from "./archive-overview";
@@ -96,7 +97,7 @@ export function visualCssVariables(content:VisualContent){
   for(const field of visualFields){
     if(!field.id.startsWith("visual:image:asset:"))continue;
     const value=content[field.id];
-    if(value!==undefined)variables[assetVariable(field.initial)]=value?`url("${value.replaceAll('"','%22')}")`:"none";
+    if(value!==undefined)variables[assetVariable(field.initial)]=value?backgroundPhoto(value):"none";
   }
   return variables;
 }

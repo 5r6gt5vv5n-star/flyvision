@@ -45,3 +45,8 @@ pnpm-debug.log*
 .local-backstage-passwords.txt
 
 Flyvision-access-private.txt
+
+# Generated WebP variants and responsive indexes
+/public/photos/
+/app/photos.generated.css
+/lib/photos.generated.json

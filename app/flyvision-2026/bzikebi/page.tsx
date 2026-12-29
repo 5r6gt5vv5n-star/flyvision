@@ -1,3 +1,4 @@
+import ConcertNote from "@/components/ConcertNote";
 import {localizePublicMetadata} from "@/lib/public-metadata";
 import {getLocale} from "@/lib/locale";
 
@@ -7,7 +8,7 @@ import Link from "next/link";
 export async function generateMetadata() {
   return localizePublicMetadata({
   title: "Bzikebi · On Replay",
-  description: "Пародийный музыкальный номер первого концерта Flyvision.",
+  description: "Музыкальный номер первого концерта Flyvision в Ульяновске.",
 }, await getLocale());
 }
 
@@ -27,8 +28,8 @@ export default function BzikebiPage() {
             <h1 className="team-title"><SiteText contentId="visual:text:app_flyvision-2026_bzikebi_page:m8lpmn" fallback={"BZIKEBI — ON REPLAY"}/></h1>
 
             <div className="team-description-block">
-              <p className="team-description"><SiteText contentId="visual:text:app_flyvision-2026_bzikebi_page:14wi00b" fallback={"В программе первого Flyvision был пародийный номер «On Replay», вдохновлённый сценическим образом Bzikebi. Его исполнили участники проекта; группа Bzikebi на концерте не выступала."}/></p>
-              <p className="team-description"><SiteText contentId="visual:text:app_flyvision-2026_bzikebi_page:1t888vo" fallback={"На этой странице собраны материалы номера из архива выпуска."}/></p>
+              <p className="team-description"><SiteText contentId="visual:text:app_flyvision-2026_bzikebi_page:14wi00b" fallback={"В гостевой программе Flyvision прозвучала «On Replay» группы Bzikebi. Этот номер представлял Грузию."}/></p>
+              <p className="team-description"><SiteText contentId="visual:text:app_flyvision-2026_bzikebi_page:1t888vo" fallback={"16 июня 2026 года · Ульяновск, лагерь «Компас»"}/></p>
             </div>
             <div className="team-buttons">
               <Link className="team-back-btn" href="/flyvision-2026/guests">← <SiteText contentId="visual:text:archive.guest.back" fallback="Гости концерта"/></Link>
@@ -37,6 +38,7 @@ export default function BzikebiPage() {
         </div>
       </section>
 
+      <ConcertNote single/>
     </main>
   );
 }

@@ -1,3 +1,4 @@
+import ConcertNote from "@/components/ConcertNote";
 import { pageMetadata } from "@/lib/seo";
 
 import {publicText} from "@/lib/public-language";
@@ -21,12 +22,12 @@ export default async function MapPage() {
 
   return <>
     <main className="concert-orbit"><ConcertGlobe atlas={await getAtlas("archive")} primary title={publicText("География первого концерта",uiLocale)} intro={publicText("16 июня 2026 года в Ульяновске девять отрядов представили музыкальные номера. Выберите точку, чтобы познакомиться с её историей.",uiLocale)} />
-    <p className="orbit-credit"><SiteText contentId="visual:text:app_flyvision-2026_map_page:rh268z" fallback={"Автор проекта — Екатерина Тарасова. Генеральный продюсер — Михаил Бабаев. Образы гостей из Греции, Грузии и США исполнили участники Flyvision."}/></p></main>
+    <p className="orbit-credit"><SiteText contentId="visual:text:app_flyvision-2026_map_page:rh268z" fallback={"Автор проекта — Екатерина Тарасова. Генеральный продюсер — Михаил Бабаев."}/></p></main>
       <section className="after-map">
         <div className="hosts-section">
           <div className="hosts-text">
             <h3 className="hosts-title"><SiteText contentId="visual:text:app_flyvision-2026_map_page:19tv4mh" fallback={"ВЕДУЩИЕ"}/></h3>
-            <p className="hosts-text-p"><SiteText contentId="visual:text:app_flyvision-2026_map_page:8lxclf" fallback={"В первом концерте Flyvision были представлены пародийные сценические образы ведущих. Их исполнили участники проекта; Сергей Лазарев и Лера Кудрявцева на концерте не выступали."}/></p>
+            <p className="hosts-text-p"><SiteText contentId="visual:text:app_flyvision-2026_map_page:8lxclf" fallback={"Ведущие открыли первый Flyvision и представили зрителям девять отрядов лагеря «Компас»."}/></p>
           </div>
 
           <div className="hosts-photo-frame">
@@ -41,9 +42,10 @@ export default async function MapPage() {
 
           <div className="judges-text">
             <h3 className="judges-title"><SiteText contentId="visual:text:app_flyvision-2026_map_page:kpbxjb" fallback={"ЖЮРИ"}/></h3>
-            <p className="judges-text-p"><SiteText contentId="visual:text:app_flyvision-2026_map_page:ikn9ko" fallback={"В выпуске были представлены пародийные сценические образы членов жюри. Их исполнили участники проекта; перечисленные артисты на концерте не выступали."}/></p>
+            <p className="judges-text-p"><SiteText contentId="visual:text:app_flyvision-2026_map_page:ikn9ko" fallback={"В конкурсную программу вошли девять номеров. Выступления гостей прошли вне конкурса."}/></p>
           </div>
         </div>
+        <ConcertNote/>
       </section>
     </>;
 }

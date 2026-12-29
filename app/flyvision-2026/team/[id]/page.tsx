@@ -1,4 +1,5 @@
 "use client";
+import ConcertNote from "@/components/ConcertNote";
 import { SiteText, SiteValue } from "@/components/VisualContent";
 
 
@@ -167,15 +168,15 @@ export default function TeamPage() {
           )}
           <h1 className="team-title"><SiteValue scope="app_flyvision-2026_team_id_page" value={team.country}/></h1>
           {team.type !== "venue" && (
-            <p className="team-artist"><SiteText contentId="visual:text:app_flyvision-2026_team_id_page:15erjs6" fallback={"Номер по мотивам: "}/><SiteValue scope="app_flyvision-2026_team_id_page" value={team.artist}/></p>
+            <p className="team-artist"><SiteValue scope="app_flyvision-2026_team_id_page" value={team.artist}/></p>
           )}
 
           <div className="team-description-block">
             {team.type === "team" && (
-              <p className="team-description"><SiteText contentId="visual:text:app_flyvision-2026_team_id_page:8re82b" fallback={"Материал первого выпуска об отряде, представлявшем "}/><SiteValue scope="app_flyvision-2026_team_id_page" value={team.country}/><SiteText contentId="visual:text:app_flyvision-2026_team_id_page:j9vye7" fallback={". Указанный артист — источник музыкального или сценического образа; оригинальный исполнитель в концерте не участвовал."}/></p>
+              <p className="team-description"><SiteText contentId="visual:text:app_flyvision-2026_team_id_page:8re82b" fallback={"16 июня 2026 года отряд выступил на первом Flyvision в лагере «Компас» в Ульяновске."}/></p>
             )}
             {team.type === "guest" && (
-              <p className="team-description"><SiteText contentId="visual:text:app_flyvision-2026_team_id_page:1wrw8pl" fallback={"Пародийный сценический номер, вдохновлённый этим музыкальным образом. Его исполнили участники Flyvision, а не оригинальный артист."}/></p>
+              <p className="team-description"><SiteText contentId="visual:text:app_flyvision-2026_team_id_page:1wrw8pl" fallback={"Номер из гостевой программы первого Flyvision. Концерт прошёл 16 июня 2026 года в Ульяновске."}/></p>
             )}
             {team.type === "venue" && (
               <p className="team-description"><SiteText contentId="visual:text:app_flyvision-2026_team_id_page:z9bypu" fallback={"Первый концерт Flyvision состоялся 16 июня 2026 года в Ульяновске, в лагере «Компас»."}/></p>
@@ -208,6 +209,7 @@ export default function TeamPage() {
           />
         </div>
       )}
+      {team.type !== "venue" && <ConcertNote single/>}
     </main>
   );
 }
