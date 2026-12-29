@@ -1,4 +1,4 @@
-.host-city {padding:clamp(104px,11vw,154px) 0 80px;background:radial-gradient(ellipse at top right,#61232a66,transparent 65%),var(--bg)}
+.host-city {padding:clamp(104px,11vw,154px) 0 80px;background:radial-gradient(ellipse at top right,#61232a66,transparent 65%)}
 .host-hero {position:relative;isolation:isolate;border-radius:26px;overflow:hidden;min-height:clamp(340px,38vw,505px);display:flex;align-items:flex-end;color:white}
 .host-hero>.fv-media-slot,.host-hero::after {position:absolute;inset:0;width:100%;height:100%;z-index:-2}
 .host-hero::after {content:"";z-index:-1;background:linear-gradient(0deg,#1b0c11fa,transparent 90%),linear-gradient(90deg,#24121988,transparent)}

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import LinkArrow from "./LinkArrow";
 import Link from "next/link";
 import MediaSlot from "./MediaSlot";
 
@@ -9,18 +10,17 @@ type Props = {
   name: ReactNode;
   label: ReactNode;
   color: string;
+  position?: string;
 };
 
-export default function GuestTile({href, photo, photoId, name, label, color}: Props) {
+export default function GuestTile({href, photo, photoId, name, label, color, position}: Props) {
   return (
     <Link href={href} className={`guest-tile guest-tile--${color}`}>
-      <MediaSlot contentId={photoId} src={photo} ratio="1 / 1" className="guest-tile-bg"/>
-      <div className="guest-tile-shape guest-tile-shape-1" />
-      <div className="guest-tile-shape guest-tile-shape-2" />
+      <MediaSlot contentId={photoId} src={photo} position={position} ratio="1 / 1" className="guest-tile-bg"/>
       <div className="guest-tile-content">
         <h3 className="guest-tile-name">{name}</h3>
         <span className="guest-tile-label">{label}</span>
-        <span className="guest-tile-line" />
+        <span className="guest-arrow" aria-hidden="true"><LinkArrow/></span>
       </div>
     </Link>
   );

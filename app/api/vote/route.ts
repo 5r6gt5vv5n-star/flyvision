@@ -1,9 +1,10 @@
+import { voteRevision } from "@/lib/live";
 import { throttle } from "@/lib/access-control";
 import { sameOrigin } from "@/lib/request-security";
 import { NextRequest, NextResponse } from "next/server";
 import { createHash, randomBytes } from "node:crypto";
 import { prisma } from "@/lib/prisma";
-import { guestKey, isKnownGuest, rosterKey, rosterSchema } from "@/lib/vote-results";
+import { resultKey, resultSchema, guestKey, isKnownGuest, rosterKey, rosterSchema } from "@/lib/vote-results";
 import { z } from "zod";
 
 const params=z.object({participantId:z.string().min(1).max(100),votingId:z.string().min(1).max(100)});
@@ -41,19 +42,29 @@ export async function POST(request:NextRequest) {
   }catch(error){return reply({error:error instanceof Error&&error.message==="already"?"Ваш голос уже принят.":"Голосование закрыто или выбор недоступен"},409);}
 }
 export async function GET(request:NextRequest){
-  if(request.nextUrl.searchParams.has("notice")){
+  const status=request.nextUrl.searchParams.has("status");
+  if(request.nextUrl.searchParams.has("notice")||status){
+    if(!process.env.DATABASE_URL)return reply({open:false,revision:voteRevision(null)});
+    try{
     const current=await prisma.voting.findFirst({
       where:{state:{in:["OPEN","CLOSED","RESULTS"]},event:{status:"LIVE",published:true,deletedAt:null}},
-      orderBy:{opensAt:"desc"},select:{state:true}
+      orderBy:{opensAt:"desc"},select:{id:true,state:true,resultsPublishedAt:true}
     });
-    return reply({open:current?.state==="OPEN"});
+    if(!status)return reply({open:current?.state==="OPEN"});
+    let version;
+    if(current?.state==="RESULTS" && current.resultsPublishedAt && current.resultsPublishedAt.getTime()<=Date.now()){
+      const snapshot=await prisma.siteSetting.findUnique({where:{key:resultKey(current.id)}});
+      version=resultSchema.safeParse(snapshot?.value).data?.version??1;
+    }
+    return reply({revision:voteRevision(current,version)});
+    }catch{return reply({error:"Недоступно"},500)}
   }
   const token=request.cookies.get("fv-voter")?.value;
   const votingId=request.nextUrl.searchParams.get("voting");
   let voted=false;
   if(token&&tokenPattern.test(token)&&votingId&&votingId.length<=100&&process.env.DATABASE_URL){
     const hash=createHash("sha256").update(token).digest("hex");
-    voted=!!await prisma.vote.findUnique({where:{votingId_emailHash:{votingId,emailHash:hash}},select:{confirmedAt:true}}).then(v=>v?.confirmedAt).catch(()=>null);
+    try{voted=!!await prisma.vote.findUnique({where:{votingId_emailHash:{votingId,emailHash:hash}},select:{confirmedAt:true}}).then(v=>v?.confirmedAt);}catch{return reply({error:"Недоступно"},503)}
   }
   const response=reply({ok:true,voted});
   if(!token||!tokenPattern.test(token))response.cookies.set("fv-voter",randomBytes(32).toString("hex"),{httpOnly:true,sameSite:"lax",secure:process.env.NODE_ENV==="production",path:"/",maxAge:31536000});

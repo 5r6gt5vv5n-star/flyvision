@@ -1,12 +1,10 @@
-import { countryName } from "@/lib/countries";
-import CountryFlag from "@/components/CountryFlag";
+import { newsHref } from "@/lib/news-href";
+import { groups } from "@/lib/archive-groups";
+import { archiveTeamHref } from "@/lib/archive-teams";
+import Search from "./Search";
 import {localizePublicMetadata} from "@/lib/public-metadata";
-
-import {publicText} from "@/lib/public-language";
 import {getLocale} from "@/lib/locale";
 
-import { SiteText, SiteValue } from "@/components/VisualContent";
-import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { visibilityKey } from "@/lib/public-pages";
 import { participantHref } from "@/lib/editions";
@@ -51,23 +49,20 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
 
   const { q } = await searchParams;
   const query = typeof q === "string" ? q.trim().slice(0, 100) : "";
-  const words = query.toLocaleLowerCase("ru").split(/\s+/).filter(Boolean);
-  const [news, participants, chinaParticipants, chinaGuests] = query ? await Promise.all([getPublishedNews(), getPublishedParticipants(), getPublishedParticipants("china-2027"), getPublishedParticipants("china-2027", "guest")]) : [[], [], [], []];
-  const entries: { href: string; title: string; kind: string; code?: string }[] = [...pages, ...news.map(item => ({ href: `/news/${encodeURIComponent(item.slug)}`, title: localized(item.titleI18n,uiLocale), kind: "Новости" })), ...participants.map(item => ({ href: participantHref("flyvision-2026", item.id), title: `${item.name} · ${item.song}`, kind: "Участник" })), ...chinaParticipants.map(item => ({ href: participantHref("china-2027", item.id), code: item.countryCode, title: `${item.name} · ${item.song}`, kind: "Участник" })), ...chinaGuests.map(item => ({ href: participantHref("china-2027", item.id), code: item.countryCode, title: `${item.name} · ${item.song}`, kind: "Гость концерта" }))];
-  const hidden = new Set(query && process.env.DATABASE_URL ? (await prisma.siteSetting.findMany({
-    where:{key:{startsWith:"site.page.visible:"}},select:{key:true,value:true}
-  })).filter(item=>item.value===false).map(item=>item.key) : []);
-  const results = query ? entries.filter(item => !hidden.has(visibilityKey(item.href.split("#")[0])) && words.every(word => `${item.title} ${item.kind} ${item.code ? [item.code,countryName(item.code,"ru"),countryName(item.code,"en")].join(" ") : ""} ${publicText(item.title,"en")} ${publicText(item.kind,"en")}`.toLocaleLowerCase(uiLocale).includes(word))) : [];
-  return <main className="signature-page signature-container">
-    <h1 className="signature-page-title"><SiteText contentId="visual:text:app_search_page:czr7rn" fallback={"Поиск по Flyvision"}/></h1>
-    <form className="signature-search-form" action="/search" method="get">
-      <label htmlFor="search-query"><SiteText contentId="visual:text:app_search_page:r8veht" fallback={"Что вы ищете?"}/></label>
-      <div><input id="search-query" name="q" type="search" defaultValue={query} maxLength={100} placeholder={publicText("Выпуски, участники, новости",uiLocale)} required/><button type="submit"><SiteText contentId="visual:text:app_search_page:a8u9f" fallback={"Найти"}/></button></div>
-    </form>
-    {query && <section className="signature-search-results" aria-live="polite">
-      <h2>{results.length ? `${publicText("Результаты",uiLocale)} (${results.length})` : publicText("Ничего не найдено",uiLocale)}</h2>
-      {results.map((entry, index) => <Link key={`${entry.href}-${index}`} href={entry.href}><span>{publicText(entry.kind,uiLocale)}</span><strong>{entry.code && <><CountryFlag code={entry.code}/> {countryName(entry.code,uiLocale)} · </>}<SiteValue scope="app_search_page" value={entry.title}/></strong></Link>)}
-      {!results.length && <p><SiteText contentId="visual:text:app_search_page:1xj3uzz" fallback={"Попробуйте изменить запрос."}/></p>}
-    </section>}
-  </main>;
+  const [news, participants, chinaParticipants, chinaGuests, settings] = await Promise.all([
+    getPublishedNews(), getPublishedParticipants(), getPublishedParticipants("china-2027"),
+    getPublishedParticipants("china-2027", "guest"),
+    process.env.DATABASE_URL ? prisma.siteSetting.findMany({
+      where:{key:{startsWith:"site.page.visible:"}},select:{key:true,value:true}
+    }).catch(()=>[]) : [],
+  ]);
+  const hidden = new Set(settings.filter(item=>item.value===false).map(item=>item.key));
+  const entries = [
+    ...pages,
+    ...groups.map(g=>({href:archiveTeamHref(g.num),title:g.city,kind:"Участники",tags:g.country+" 2026 отряд команда team "+g.num})),
+    ...news.map(item=>({href:newsHref(item), title:localized(item.titleI18n,uiLocale), kind:"Новости"})),
+    ...participants.map(item=>({href:participantHref("flyvision-2026",item.id), title:item.name+" · "+item.song, kind:"Участник", tags:"2026"})),
+    ...[...chinaParticipants,...chinaGuests].map(item=>({href:participantHref("china-2027",item.id), title:item.name+" · "+item.song, code:item.countryCode, kind:chinaGuests.includes(item)?"Гость концерта":"Участник",tags:"2027 Пекин Beijing"}))
+  ].filter(item=>!hidden.has(visibilityKey(item.href.split(/[?#]/)[0])));
+  return <Search initial={query} key={query} entries={Array.from(new Map(entries.map(e=>[e.href,e])).values())}/>;
 }

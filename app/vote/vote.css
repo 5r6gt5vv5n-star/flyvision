@@ -151,3 +151,6 @@ body main.vote-screen :is(.vote-waiting,.vote-dialog,.vote-result-row,.vote-cand
 }
 body main.vote-screen .vote-dialog {background:rgba(43,39,56,.92)}
 body main.vote-screen .vote-dialog button.vote-action {border:none}
+.vote-screen dialog.vote-dialog {margin:auto;max-height:calc(100dvh - 40px);width:min(440px,calc(100% - 32px));overflow:auto}
+.vote-screen .vote-dialog::backdrop {background:#0f0d1abe;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+html:has(dialog.vote-dialog[open]) {overflow:hidden}

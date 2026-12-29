@@ -18,3 +18,7 @@ export async function activeVoting() {
     return {...voting,event:{...voting.event,participants:eligible}};
   } catch {return null;}
 }
+
+export function voteRevision(vote:{id:string;state:string;resultsPublishedAt:Date|null}|null,version?:number){
+  return vote ? [vote.id,vote.state,vote.resultsPublishedAt?.getTime(),version].join("/") : "idle";
+}

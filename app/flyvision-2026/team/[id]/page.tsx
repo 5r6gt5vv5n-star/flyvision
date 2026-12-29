@@ -52,7 +52,7 @@ const teams: TeamData[] = [
     type: "team",
     number: "ОТРЯД 4",
     country: "Россия, Сибирь",
-    artist: "Диско,тека Авария",
+    artist: "Дискотека Авария",
     photo: "/images/team-4-siberia.jpg",
     vkLink: archiveTeamVkUrl(4),
   },

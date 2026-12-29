@@ -47,7 +47,7 @@ export default function AboutPage() {
       <section className="page-section">
         <div className="about-block">
           <StorySection number={1} />
-          <SiteBox contentId="visual:image:app_about_page:1dnohjb" as="div" className="about-image" style={{ backgroundImage: 'url("/images/about-1.jpg")' }} />
+          <MediaSlot contentId="visual:image:app_about_page:1dnohjb" className="about-image" src="/images/about-1.jpg" sizes="(max-width: 760px) 94vw, 48vw" />
         </div>
       </section>
 
@@ -55,7 +55,7 @@ export default function AboutPage() {
       <section className="page-section">
         <div className="about-block about-reverse">
           <StorySection number={2} />
-          <SiteBox contentId="visual:image:app_about_page:1al0zka" as="div" className="about-image" style={{ backgroundImage: 'url("/images/about-2.jpg")' }} />
+          <MediaSlot contentId="visual:image:app_about_page:1al0zka" className="about-image" src="/images/about-2.jpg" sizes="(max-width: 760px) 94vw, 48vw" />
         </div>
       </section>
 
@@ -64,7 +64,7 @@ export default function AboutPage() {
       <section className="page-section">
         <div className="about-block">
           <StorySection number={3} />
-          <SiteBox contentId="visual:image:app_about_page:d2oycz" as="div" className="about-image" style={{ backgroundImage: 'url("/images/about-5.jpg")' }} />
+          <MediaSlot contentId="visual:image:app_about_page:d2oycz" className="about-image" src="/images/about-5.jpg" sizes="(max-width: 760px) 94vw, 48vw" />
         </div>
       </section>
 
@@ -72,7 +72,7 @@ export default function AboutPage() {
       <section className="page-section">
         <div className="about-block about-reverse">
           <StorySection number={4} />
-          <SiteBox contentId="visual:image:app_about_page:11hcdrc" as="div" className="about-image" style={{ backgroundImage: 'url("/images/about-4.jpg")' }} />
+          <MediaSlot contentId="visual:image:app_about_page:11hcdrc" className="about-image" src="/images/about-4.jpg" sizes="(max-width: 760px) 94vw, 48vw" />
         </div>
       </section>
 
@@ -80,7 +80,7 @@ export default function AboutPage() {
       <section className="page-section">
         <div className="about-block">
           <StorySection number={5} />
-          <SiteBox contentId="visual:image:app_about_page:zao63h" as="div" className="about-image" style={{ backgroundImage: 'url("/images/about-3.jpg")' }} />
+          <MediaSlot contentId="visual:image:app_about_page:zao63h" className="about-image" src="/images/about-3.jpg" sizes="(max-width: 760px) 94vw, 48vw" />
         </div>
       </section>
 
@@ -88,7 +88,7 @@ export default function AboutPage() {
       <section className="page-section" style={{ paddingBottom: "120px" }}>
         <div className="about-block about-reverse">
           <StorySection number={6} />
-          <SiteBox contentId="visual:image:app_about_page:1azwobt" as="div" className="about-image" style={{ backgroundImage: 'url("/images/about-7.jpg")' }} />
+          <MediaSlot contentId="visual:image:app_about_page:1azwobt" className="about-image" src="/images/about-7.jpg" sizes="(max-width: 760px) 94vw, 48vw" />
         </div>
       </section>
       <section className="fv-origin-end fv-container"><SiteImage contentId="visual:image:app_about_page:d232e7" src="/images/flyvision-header-logo.png" alt="Flyvision"/><Link className="fv-button" href="/history-concerts"><SiteText contentId="visual:text:app_about_page:1ku962v" fallback={"История конкурсов ↗"}/></Link></section>

@@ -144,6 +144,7 @@ const codes: Record<string, string> = {
   "guest-3": "US",
 };
 export async function editions() {
+  if (!process.env.DATABASE_URL) return [];
   const events = await prisma.event.findMany({
     where: { published: true, deletedAt: null },
     orderBy: [{ year: "asc" }, { startsAt: "asc" }],
@@ -274,7 +275,7 @@ export const atlasKey = (scope: Scope) => "private:atlas:" + scope;
 export async function readAtlas(scope: Scope, preview = false) {
   const [base, row] = await Promise.all([
     defaults(scope, preview),
-    prisma.siteSetting.findUnique({ where: { key: atlasKey(scope) } }),
+    process.env.DATABASE_URL ? prisma.siteSetting.findUnique({ where: { key: atlasKey(scope) } }) : null,
   ]);
   const saved = settings.safeParse(row?.value);
   const { changes, ...style } = saved.success

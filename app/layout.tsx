@@ -19,6 +19,7 @@ import "./signature.css";
 import "./design-3.css";
 import "./interface.css";
 import "./typography.css";
+import "./audience.css";
 import { getLocale } from "@/lib/locale";
 import { LocaleProvider } from "@/components/LocaleProvider";
 import Header from "@/components/Header";

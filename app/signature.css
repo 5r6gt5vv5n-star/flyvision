@@ -153,7 +153,7 @@ body { background:var(--bg); color:var(--text); font-family:var(--font); }
 .group-detail p { margin:0 0 12px; color:#ddd1ed; }
 .group-detail a { font-weight:700; text-decoration:underline; }
 .group-tile-num { font-size:clamp(16px,2vw,24px)!important; }
-@media(max-width:600px) { .groups-cards-grid { grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:10px!important; } .group-tile-city { font-size:clamp(15px,4vw,22px)!important; } .group-detail { padding:12px; } }
+@media(max-width:600px) { .group-detail { padding:12px; } }
 .groups-hero-glow,.groups-hero-side { display:none; }
 .groups-hero-title { text-transform:none; }
 .groups-tab.active { background:#7653a8; box-shadow:none; }
