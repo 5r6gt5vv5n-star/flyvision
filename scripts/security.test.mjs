@@ -1,4 +1,4 @@
-import { storageStatus, backupStatus } from "../lib/security-status.ts";
+import { storageStatus, backupStatus, databaseStatus } from "../lib/security-status.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
@@ -98,4 +98,18 @@ test("backup status distinguishes missing and stale records", () => {
   assert.match(backupStatus(null,now),/нет записей/);
   assert.match(backupStatus(new Date(now-week),now),/расписание/);
   assert.doesNotMatch(backupStatus(new Date(now-1),now),/расписание/);
+});
+
+test("client TLS policy stays separate from the last hop and never prints database details", () => {
+  const host = "fictional-test.neon.tech";
+  const base = "postgresql://" + host + "/sample";
+  const result = databaseStatus(base + "?sslmode=require", false);
+  assert.match(result, /требует TLS/);
+  assert.match(result, /Прокси Neon/);
+  assert.ok(!result.includes(host));
+  assert.match(databaseStatus(base, undefined), /предпочитает/);
+  assert.match(databaseStatus(base + "?sslmode=disable", false), /отключён/);
+  assert.match(databaseStatus("postgresql://example.org/db?sslmode=require", true), /подтверждает/);
+  assert.doesNotMatch(databaseStatus("postgresql://example.org/db", false), /подтверждает/);
+  assert.doesNotMatch(databaseStatus(base+"?host=example.org",false),/Прокси Neon/);
 });

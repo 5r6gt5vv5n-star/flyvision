@@ -1,4 +1,4 @@
-import { storageStatus, backupStatus } from "@/lib/security-status";
+import { storageStatus, backupStatus, databaseStatus } from "@/lib/security-status";
 import ConfirmSubmitButton from "@/components/admin/ConfirmSubmitButton";
 import { winterSettings, winterKey } from "@/lib/winter";
 import { revalidatePath } from "next/cache";
@@ -30,9 +30,7 @@ export default async function AdminSettingsPage({ searchParams }: { searchParams
   const [connection] = await prisma.$queryRaw<{ssl:boolean}[]>`
     SELECT ssl FROM pg_catalog.pg_stat_ssl WHERE pid = pg_backend_pid()
   `.catch(() => []);
-  const tls = connection?.ssl === true ? "PostgreSQL подтверждает TLS для текущего соединения."
-    : connection?.ssl === false ? "PostgreSQL не видит TLS на последнем участке соединения. Проверьте настройки базы и прокси."
-    : "Не удалось получить статус TLS от PostgreSQL.";
+  const tls = databaseStatus(process.env.DATABASE_URL, connection?.ssl);
   const ticketEnabled=await prisma.siteSetting.findUnique({where:{key:"ticket.china-2027.enabled"}});
   return (
     <AdminShell active="settings" email={admin.email}>
