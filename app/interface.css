@@ -108,7 +108,7 @@
 .admin-brand { display:grid; gap:10px; align-items:start; justify-items:start; }
 .admin-brand-logo,.admin-login-brand img { width:150px; height:45px; object-fit:contain; object-position:left; }
 .admin-brand small { letter-spacing:0; text-transform:none; font-size:12px; color:#d5c6e8; }
-.signature-footer-brand img { filter:none; object-fit:contain; }
+.signature-footer .signature-footer-brand img { filter:brightness(0) invert(1); object-fit:contain; }
 .admin-login-brand { display:block; }
 .admin-login-card h1 { font-family:var(--font-display);font-weight:700;letter-spacing:-.04em; }
 /* Edition palettes are inherited by every component in its own route. */
