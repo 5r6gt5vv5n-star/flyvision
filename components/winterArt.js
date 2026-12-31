@@ -74,7 +74,7 @@ export function animate(canvas, scene, revealAt = 0) {
     g.beginPath();
     for (let x = 0; x < W; x++) g.lineTo(x, Y(x));
     g.stroke();
-    if (!scene) g.restore();
+    g.restore();
     let count = Math.ceil(W / 54),
       bulbs = [
         "#ffaf39",

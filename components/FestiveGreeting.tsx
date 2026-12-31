@@ -6,14 +6,15 @@ import { useTranslate } from "./LocaleProvider";
 import { animate } from "./winterArt";
 
 const seen = new Set<string>();
-function claim(id: string) {
+const cutoff = () => new Date(2027, 0, 4).getTime();
+function claim(id: string, mark = true) {
   const key = "flyvision:winter:2027:" + id;
   if (seen.has(key)) return false;
-  seen.add(key);
+  if (mark) seen.add(key);
   for (const storage of ["localStorage", "sessionStorage"] as const) {
     try {
       if (window[storage].getItem(key)) return false;
-      window[storage].setItem(key, "1");
+      if (mark) window[storage].setItem(key, "1");
       return true;
     } catch {}
   }
@@ -34,6 +35,15 @@ export default function FestiveGreeting() {
     canvas = useRef<HTMLCanvasElement>(null),
     song = useRef<HTMLAudioElement>(null);
   const muted = useRef(false);
+  // The countdown holds a temporary Web Lock. Only the greeting or an
+  // explicit dismissal is permanent, so a reload before midnight can resume.
+  const release = useRef<(() => void) | null>(null);
+  function finishCountdown(mark: boolean) {
+    if (!release.current) return;
+    if (mark) claim("greeting");
+    release.current();
+    release.current = null;
+  }
   function play(offset = 0) {
     const audio = song.current;
     if (!audio || muted.current) return;
@@ -41,6 +51,7 @@ export default function FestiveGreeting() {
     void audio.play().catch(() => {});
   }
   function close() {
+    finishCountdown(true);
     song.current?.pause();
     setScene(null);
   }
@@ -66,12 +77,21 @@ export default function FestiveGreeting() {
       if (stopped) return;
       const now = Date.now(),
         target = new Date(2027, 0, 1).getTime(),
-        end = new Date(2027, 0, 4).getTime();
+        end = cutoff();
       const left = target - now;
       setRemaining(Math.max(0, left));
       if (now >= end) {
-        close();
+        finishCountdown(false);
         return;
+      }
+      if (release.current) {
+        if (document.hidden || left > 5000) {
+          finishCountdown(false);
+          done = false;
+          close();
+        } else if (left <= 0) {
+          finishCountdown(true);
+        }
       }
       if (!document.hidden && !requesting && !done) {
         const show = left <= 5000;
@@ -81,10 +101,17 @@ export default function FestiveGreeting() {
             requesting = false;
             if (stopped || document.hidden) return;
             if (show) {
+              const start = Date.now();
+              const counting = start < target;
               done = true;
-              if (claim("greeting")) {
-                setScene(Math.max(now, target));
-                play(Math.min(5, Math.max(0, 5 - left / 1000)));
+              if (!claim("greeting", !counting)) return;
+              setRemaining(Math.max(0, target - start));
+              setScene(Math.max(start, target));
+              play(Math.min(5, Math.max(0, 5 + (start - target) / 1000)));
+              if (counting) {
+                return new Promise<void>((resolve) => {
+                  release.current = resolve;
+                });
               }
             } else {
               entryChecked = true;
@@ -127,10 +154,13 @@ export default function FestiveGreeting() {
     }
     timer = window.setTimeout(tick, 0);
     document.addEventListener("visibilitychange", wake);
+    window.addEventListener("pageshow", wake);
     return () => {
       stopped = true;
+      finishCountdown(false);
       clearTimeout(timer);
       document.removeEventListener("visibilitychange", wake);
+      window.removeEventListener("pageshow", wake);
     };
   }, []);
   useEffect(() => {
@@ -138,9 +168,12 @@ export default function FestiveGreeting() {
     const box = dialog.current;
     box.showModal();
     const dispose = animate(canvas.current, true, scene);
+    const now = Date.now();
+    const duration = Math.max(0, scene - now) + 10000;
+    const untilCutoff = cutoff() - now;
     const timeout = window.setTimeout(
       close,
-      Math.max(0, scene - Date.now()) + 10000,
+      untilCutoff > 0 ? Math.min(duration, untilCutoff) : duration,
     );
     return () => {
       clearTimeout(timeout);
