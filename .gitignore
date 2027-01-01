@@ -50,3 +50,6 @@ Flyvision-access-private.txt
 /public/photos/
 /app/photos.generated.css
 /lib/photos.generated.json
+
+# IndexNow verification file generated from the deployment environment
+/public/indexnow-*.txt
